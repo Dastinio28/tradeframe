@@ -1,0 +1,17 @@
+name = "tf-billing"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[vars]
+FIREBASE_PROJECT_ID = "mon-trading-journal"
+ALLOWED_ORIGINS = "https://tradeframe.web.app,https://mon-trading-journal.web.app,http://localhost:5000,http://127.0.0.1:5000"
+# Optional: variant id of a one-time "lifetime" product in Lemon Squeezy.
+# Leave empty for a normal recurring subscription.
+LEMON_LIFETIME_VARIANT_ID = ""
+
+# Secrets (never in this file) — set with:
+#   wrangler secret put FIREBASE_CLIENT_EMAIL
+#   wrangler secret put FIREBASE_PRIVATE_KEY
+#   wrangler secret put LEMON_WEBHOOK_SECRET
+# setup/finish.mjs does this for you.

@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "mon-trading-journal"
+  },
+  "targets": {
+    "mon-trading-journal": {
+      "hosting": {
+        "main": [
+          "mon-trading-journal"
+        ],
+        "tradeframe": [
+          "tradeframe"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

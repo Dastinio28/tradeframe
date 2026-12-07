@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tradeframe — Free Trading Journal (No Card Needed)</title>
+<meta name="description" content="Tradeframe is a free trading journal: free forever, no credit card. Log every trade, see your real edge in R-multiples, and keep your data — CSV export is always free.">
+<meta name="application-name" content="Tradeframe">
+<meta name="theme-color" content="#0d0f15">
+<script>(function(){try{var t=localStorage.getItem('tf_theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(t==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#f4f6f9');}}catch(e){}})();</script>
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tradeframe">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tradeframe">
+<meta property="og:title" content="Tradeframe — Free Trading Journal">
+<meta property="og:description" content="A free trading journal: free forever, no card. Log every trade, see your real edge in R-multiples, and pressure-test a prop-firm challenge before you pay for one.">
+<meta property="og:url" content="https://tradeframe.web.app/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tradeframe.web.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tradeframe — Free Trading Journal">
+<meta name="twitter:description" content="A free, private trading journal that shows you the edge hiding in your own numbers. free forever, no card.">
+<meta name="twitter:image" content="https://tradeframe.web.app/assets/og-image.png">
+<link rel="canonical" href="https://tradeframe.web.app/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tradeframe.web.app/#website","name":"Tradeframe","alternateName":["Tradeframe Trading Journal","Tradeframe Journal"],"url":"https://tradeframe.web.app/","inLanguage":["en"],"publisher":{"@id":"https://tradeframe.web.app/#organization"},"description":"Tradeframe is a free trading journal: free forever, no credit card."},{"@type":"Organization","@id":"https://tradeframe.web.app/#organization","name":"Tradeframe","url":"https://tradeframe.web.app/","logo":{"@type":"ImageObject","@id":"https://tradeframe.web.app/#logo","url":"https://tradeframe.web.app/assets/icons/icon-512.png","contentUrl":"https://tradeframe.web.app/assets/icons/icon-512.png","width":512,"height":512,"caption":"Tradeframe"},"image":{"@id":"https://tradeframe.web.app/#logo"},"sameAs":["https://www.instagram.com/tradeframe.trading/"]},{"@type":"WebPage","@id":"https://tradeframe.web.app/#webpage","url":"https://tradeframe.web.app/","name":"Tradeframe — Free Trading Journal (No Card Needed)","isPartOf":{"@id":"https://tradeframe.web.app/#website"},"about":{"@id":"https://tradeframe.web.app/#app"},"primaryImageOfPage":{"@id":"https://tradeframe.web.app/#logo"},"inLanguage":"en","description":"Tradeframe is a free trading journal: free forever, no credit card. Log every trade, see your real edge in R-multiples, and keep your data — CSV export is always free."},{"@type":"SoftwareApplication","name":"Tradeframe","url":"https://tradeframe.web.app/","applicationCategory":"FinanceApplication","operatingSystem":"Web, Android","downloadUrl":"https://github.com/Dastinio28/tradeframe-android/releases/latest/download/tradeframe.apk","installUrl":"https://tradeframe.web.app/#app","description":"Tradeframe is a free, private trading journal: log every trade, see your real edge in R-multiples, and pressure-test a prop-firm challenge before you pay for one. free forever, no credit card.","image":"https://tradeframe.web.app/assets/og-image.png","sameAs":["https://www.instagram.com/tradeframe.trading/"],"offers":[{"@type":"Offer","name":"Free plan","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://tradeframe.web.app/app.html","description":"free forever, no credit card: trade journal, dashboard, calendar, statistics, risk rules, multiple accounts and CSV export."}],"author":{"@id":"https://tradeframe.web.app/#organization"},"@id":"https://tradeframe.web.app/#app","publisher":{"@id":"https://tradeframe.web.app/#organization"},"featureList":["Trade journal with stop loss, take profit and live R:R preview","Dashboard with 7D/30D/90D/YTD/All period selector, win rate, expectancy, drawdown and equity curve","R-multiple statistics and P&L distribution in R","Calendar with weekly totals and year view","Risk rules","Prop firm challenge simulator","CSV export (free) and CSV/JSON import","automated insights","Command palette (Ctrl+K) and keyboard shortcuts","Mobile layout with bottom tab bar and trade cards","Android app (APK) and installable web app for iPhone, Android and desktop"],"screenshot":"https://tradeframe.web.app/assets/og-image.png","applicationSubCategory":"Trading journal","isAccessibleForFree":true,"inLanguage":["en"]},{"@type":"FAQPage","@id":"https://tradeframe.web.app/#faq","mainEntity":[{"@type":"Question","name":"Is my trading data private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your trades live in your own account, isolated from every other user at the database level. No ad trackers, no third-party analytics, nothing sold to third parties — Tradeframe makes money from subscriptions, not from your data."}},{"@type":"Question","name":"Is the free plan really free forever?","acceptedAnswer":{"@type":"Answer","text":"Yes — the full dashboard, calendar and stats, no credit card and no trial countdown. CSV export is never gated behind a paywall, even on the free plan; your data is always yours to take out."}},{"@type":"Question","name":"What does the free trading journal include?","acceptedAnswer":{"@type":"Answer","text":"The free plan covers the trade journal (tags, notes, screenshots, emotions), the live dashboard (win rate, expectancy, drawdown, equity curve), R-multiple tracking, the calendar and year view, advanced statistics, custom risk rules, multiple accounts and CSV export. Pro adds automated insights, the prop firm simulator, trade import and the pre-trade checklist."}},{"@type":"Question","name":"Do I need a credit card to sign up?","acceptedAnswer":{"@type":"Answer","text":"No. You create an account with an email or a Google account and start logging trades straight away. There is no card to enter and no trial that turns into a charge."}},{"@type":"Question","name":"Does Tradeframe connect directly to my broker?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Today you log trades manually or import them from a CSV/JSON export (Pro). Direct broker sync is on the roadmap but not live — we'd rather ship it right than promise it early."}},{"@type":"Question","name":"Can I use it to prep for a prop firm challenge?","acceptedAnswer":{"@type":"Answer","text":"Yes — the Prop Firm Challenge simulator (Pro) lets you pressure-test a challenge's rules against your own trading history before you pay the entry fee."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. In a phone browser you get a bottom tab bar with a central + to log a trade, the journal as cards, and the dashboard and calendar sized for the small screen. You can also install it: download the Android app (APK), or add Tradeframe to your home screen on iPhone, Android or your computer — free, no store account needed."}},{"@type":"Question","name":"How do I get a free month of Pro?","acceptedAnswer":{"@type":"Answer","text":"Open \"Invite friends\" in the app to get your personal link. Every 3 friends who create an account with it and confirm their email add one month of Pro to your account — months stack, up to 12."}}]}]}
+</script>
+<link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png?v=3">
+<link rel="shortcut icon" href="/favicon.ico?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#0d0f15;--bg2:rgba(255,255,255,0.035);--bg3:rgba(255,255,255,0.06);--bg4:rgba(255,255,255,0.09);--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);--text:#f4f5f7;--text2:#9199ac;--text3:#7f8799;--green:#10b981;--red:#f87171;--accent:#5eead4;--accent-b:#a78bfa;--accent-grad:linear-gradient(90deg,#5eead4,#a78bfa);--font-ui:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-display:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-mono:'Roboto Mono','SF Mono',Consolas,monospace;--r:16px;--rs:10px;color-scheme:dark}
+:root[data-theme="light"]{--bg:#edf0f4;--bg2:#ffffff;--bg3:#eef1f5;--bg4:#e3e8ef;--border:rgba(15,23,42,0.10);--border2:rgba(15,23,42,0.18);--text:#0f1420;--text2:#4d5766;--text3:#606b7a;--green:#059669;--red:#d1435b;--accent:#0d9488;--accent-b:#7c3aed;--accent-grad:linear-gradient(90deg,#0d9488,#7c3aed);color-scheme:light}
+:root{--ease:cubic-bezier(0.22,1,0.36,1);--spring:cubic-bezier(0.32,0.72,0,1);--lift:0 2px 4px rgba(0,0,0,.04),0 30px 80px -34px rgba(0,0,0,.55);--nav-h:63px;--gutter:max(24px,env(safe-area-inset-left),env(safe-area-inset-right))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:radial-gradient(ellipse 900px 500px at 15% -5%,rgba(167,139,250,0.16),transparent 60%),radial-gradient(ellipse 900px 600px at 90% 10%,rgba(94,234,212,0.13),transparent 55%),var(--bg);color:var(--text);font-family:var(--font-ui);font-size:15px;line-height:1.6;min-width:320px;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:rgba(94,234,212,0.28);color:var(--text)}
+img,svg{max-width:100%}
+a{color:inherit}
+a,button,summary,[role="tab"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{border-radius:8px}
+.btn:focus-visible{border-radius:999px}
+section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--gutter)}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;letter-spacing:-0.01em;text-rendering:optimizeLegibility}
+body.nav-locked{overflow:hidden}
+.grad-text{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* ── NAV ───────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border)}
+.nav::before{content:'';position:absolute;inset:0;z-index:-1;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.nav-inner{position:relative;max-width:1180px;margin:0 auto;padding:14px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:17px;flex-shrink:0}
+.brand-badge{width:30px;height:30px;border-radius:9px;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;color:#04211c;font-weight:800;font-size:15px;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:13.5px;font-weight:600;color:var(--text2)}
+.nav-links a{text-decoration:none;transition:color .2s var(--ease)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.btn{font-family:inherit;font-weight:700;font-size:13.5px;border-radius:999px;padding:9px 18px;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),color .2s var(--ease),border-color .2s var(--ease);white-space:nowrap;min-height:38px}
+.btn-ghost{color:var(--text2);border-color:var(--border2)}
+.btn-primary{background:var(--accent-grad) border-box;color:#04211c;box-shadow:0 8px 24px -8px rgba(94,234,212,0.45);overflow:hidden;isolation:isolate}
+@media (hover:hover){
+  .btn-ghost:hover{color:var(--text);border-color:var(--accent)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 30px -8px rgba(94,234,212,0.6)}
+}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+.btn-lg{padding:13px 26px;font-size:14.5px}
+.nav-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:-5px -8px -5px 0;padding:0;background:none;border:none;border-radius:10px;color:var(--text);cursor:pointer;flex-shrink:0}
+.nav-burger svg{width:20px;height:20px}
+.nav-burger .ic-close{display:none}
+.nav-burger[aria-expanded="true"] .ic-open{display:none}
+.nav-burger[aria-expanded="true"] .ic-close{display:block}
+
+/* ── HERO ──────────────────────────────────────────────── */
+.hero{padding:88px 0 60px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:var(--bg2);border:1px solid var(--border2);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-b)}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;line-height:1.06;margin-bottom:20px}
+.hero-sub{font-size:16.5px;color:var(--text2);max-width:46ch;margin-bottom:32px}
+.hero-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.hero-cta-note{font-size:12px;color:var(--text3)}
+.trust-row{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:var(--text3)}
+.trust-row span{display:flex;align-items:center;gap:6px}
+.trust-row svg{width:14px;height:14px;color:var(--green);flex-shrink:0}
+
+/* ── HERO MOCKUP (interactive tilt card) ──────────────── */
+.tilt-stage{position:relative;isolation:isolate;border-radius:20px;perspective:1400px}
+@media (hover:none){.tilt-stage{perspective:none}}
+.mockup{position:relative;border-radius:20px;background:var(--bg2);border:1px solid var(--border2);box-shadow:0 40px 80px -30px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.04) inset;padding:18px;backface-visibility:hidden;transition:transform .5s var(--ease)}
+.mockup-glow{position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(135deg,rgba(94,234,212,.35),rgba(167,139,250,.35));opacity:0;filter:blur(18px);z-index:-1;transition:opacity .4s var(--ease);pointer-events:none}
+@media (hover:hover){.tilt-stage:hover .mockup-glow{opacity:.55}}
+.mockup-bar{display:flex;align-items:center;gap:6px;padding:2px 4px 14px}
+.mockup-bar span{width:9px;height:9px;border-radius:50%;background:var(--bg4);flex-shrink:0}
+.mockup-bar .title{width:auto;height:auto;border-radius:0;background:none;flex-shrink:1;margin-left:8px;font-family:var(--font-mono);font-size:11px;color:var(--text3);white-space:nowrap}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat-tile{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:10px 11px}
+.stat-tile .l{font-size:9.5px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.stat-tile .v{font-family:var(--font-mono);font-weight:700;font-size:15px}
+.stat-tile .v.pos{color:var(--pos)}
+.stat-tile .v.neg{color:var(--neg)}
+.chart-panel{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:12px;margin-bottom:10px}
+.chart-panel .l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.draw-line{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.8s .3s cubic-bezier(.2,.7,.2,1) forwards}
+.draw-fill{opacity:0;animation:fadein 1s 1.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.mockup-lower{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.donut-panel,.cal-panel{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.donut-panel .l,.cal-panel .l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.donut-row{display:flex;align-items:center;gap:10px}
+.donut-num{font-family:var(--font-mono);font-weight:700;font-size:18px}
+/* Hero build (~2.3s): the window rises, the stat tiles pop in one by one while their
+   numbers count up (JS), the equity line draws and its fill fades in, the donut arc
+   sweeps to its value and the 14-day bars grow from the baseline as a wave. Played on load and
+   replayed by a click on the mockup. Reduced motion collapses it to the final state. */
+.tilt-stage.is-building{animation:heroRise .9s var(--ease) both}
+.is-building .mockup-bar{animation:heroFade .6s ease-out .15s both}
+.is-building .stat-tile{animation:heroPop .7s cubic-bezier(.34,1.35,.55,1) calc(.28s + var(--k,0)*90ms) both}
+.is-building .chart-panel{animation:heroUp .7s var(--ease) .55s both}
+.is-building .draw-line{animation:draw 1.3s cubic-bezier(.45,.05,.2,1) .7s both}
+.is-building .draw-fill{animation:fadein .8s ease-out 1.55s both}
+.is-building .donut-panel{animation:heroUp .7s var(--ease) .8s both}
+.is-building .cal-panel{animation:heroUp .7s var(--ease) .9s both}
+.is-building .donut-arc{animation:donutSweep 1.2s var(--ease) 1.05s both}
+@keyframes heroRise{from{opacity:0;transform:translateY(22px) scale(.985)}}
+@keyframes heroFade{from{opacity:0}}
+@keyframes heroPop{from{opacity:0;transform:translateY(10px) scale(.92)}}
+@keyframes heroUp{from{opacity:0;transform:translateY(12px)}}
+@keyframes donutSweep{from{stroke-dasharray:0 100}}
+/* While the numbers count up the card gets its own layer, so each new digit repaints the card
+   only (not the hero and its gradient backdrop); the hint is dropped once counting ends. */
+.tilt-stage.is-counting .mockup{will-change:transform}
+
+/* ── SECTIONS ─────────────────────────────────────────── */
+section{padding:78px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 48px}
+.sec-eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;overflow:hidden;transition:border-color .25s var(--ease)}
+.faq-item[open]{border-color:color-mix(in srgb,var(--accent) 35%,var(--border2))}
+.faq-item summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:var(--font-display);font-weight:600;font-size:15px;user-select:none;-webkit-user-select:none;transition:color .2s var(--ease)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{outline-offset:-3px;border-radius:14px}
+.faq-item summary .faq-plus{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease),color .2s,border-color .2s;color:var(--text2)}
+.faq-item[open] summary .faq-plus{transform:rotate(45deg);color:var(--accent);border-color:var(--accent)}
+@media (hover:hover){.faq-item summary:hover{color:var(--accent)}}
+.faq-a{padding:0 22px 18px;color:var(--text2);font-size:13.5px;line-height:1.6}
+/* Smooth open/close where supported (Chromium 131+); other browsers keep the instant toggle. */
+.faq-item::details-content{block-size:0;overflow:hidden;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
+.faq-item[open]::details-content{block-size:auto;block-size:calc-size(auto,size)}
+.review-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.review-track{display:flex;gap:14px;width:max-content}
+.review-track.anim{animation-name:reviewScroll;animation-timing-function:linear;animation-iteration-count:infinite}
+.review-track.anim.paused{animation-play-state:paused}
+@media (hover:hover){.review-track.anim:hover{animation-play-state:paused}}
+@keyframes reviewScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.review-card{flex:0 0 300px;width:300px;background:var(--bg2);border:1px solid rgba(94,234,212,.32);border-radius:var(--r);padding:20px;transition:border-color .25s var(--ease)}
+@media (hover:hover){.review-card:hover{border-color:rgba(94,234,212,.65)}}
+.review-stars{display:flex;gap:2px;margin-bottom:12px}
+.review-stars svg{width:14px;height:14px;fill:var(--accent);flex-shrink:0}
+.review-quote{font-size:13px;color:var(--text);line-height:1.55;margin-bottom:16px;min-height:57px}
+.review-who{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--text3);letter-spacing:.03em}
+.review-who b{color:var(--text2);font-weight:600}
+@media (max-width:640px){.review-card{flex-basis:260px;width:260px}}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:14px}
+.sec-head p{color:var(--text2);font-size:15px}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:26px;transition:transform .35s var(--ease),border-color .25s var(--ease),background-color .25s var(--ease);display:block;text-decoration:none;color:inherit;cursor:pointer}
+div.feat-card{cursor:default}
+a.feat-card:focus-visible{border-radius:var(--r)}
+a.feat-card:active{transform:scale(.985);transition-duration:.1s}
+.feat-ico{width:42px;height:42px;border-radius:11px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--accent)}
+.feat-ico svg{width:20px;height:20px}
+.feat-card h3{font-size:16.5px;font-weight:700;margin-bottom:8px}
+.feat-card p{color:var(--text2);font-size:13.8px;line-height:1.6}
+.feat-card .tag{display:inline-block;margin-top:12px;font-family:var(--font-mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-b);background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.25);padding:3px 9px;border-radius:999px}
+.feat-more{display:flex;align-items:center;gap:5px;margin-top:16px;font-size:12.5px;font-weight:700;color:var(--accent);transition:opacity .25s var(--ease),transform .3s var(--ease)}
+.feat-more svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+/* The "Learn more" hint only hides behind hover where hover exists — on touch it is always shown. */
+@media (hover:hover){
+  .feat-more{opacity:0;transform:translateX(-4px)}
+  .feat-card:hover{transform:translateY(-3px);border-color:var(--border2);background-color:var(--bg3)}
+  .feat-card:hover .feat-more,.feat-card:focus-visible .feat-more{opacity:1;transform:translateX(0)}
+  .feat-card:hover .feat-more svg{transform:translateX(3px)}
+}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
+.step{position:relative;padding-left:2px}
+.step-num{font-family:var(--font-display);font-size:34px;font-weight:800;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px;display:block}
+.step h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.step p{color:var(--text2);font-size:13.8px}
+
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px;margin:0 auto}
+.price-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:30px}
+.price-card.hl{border-color:rgba(167,139,250,.4);background:linear-gradient(155deg,rgba(94,234,212,0.06),rgba(167,139,250,0.08))}
+.price-card .pname{font-family:var(--font-display);font-weight:700;font-size:17px;margin-bottom:4px}
+.price-card .ptag{font-size:12px;color:var(--text3);margin-bottom:18px}
+.price-card .pamount{font-family:var(--font-mono);font-size:32px;font-weight:700;margin-bottom:20px}
+.price-card .pamount small{font-size:13px;color:var(--text3);font-weight:500}
+.plist{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:24px}
+.plist li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--text2)}
+.plist svg{width:16px;height:16px;color:var(--green);flex-shrink:0;margin-top:1px}
+.badge-soon{font-family:var(--font-mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);background:var(--bg3);border:1px solid var(--border2);padding:3px 9px;border-radius:999px;margin-left:8px}
+
+/* ── AUTHENTIC PRODUCT COMPONENTS ─────────────────────────
+   Copied 1:1 from the real app's CSS (colors, radii, spacing) so this
+   section is a true likeness of the interface, not an approximation. */
+.tour-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+.tour-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:0 24px 48px -28px rgba(0,0,0,.5)}
+.tour-panel .l{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;font-weight:600}
+.trow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.trow:last-child{border:none;padding-bottom:0}
+.trow .tasset{font-weight:700;min-width:52px}
+.trow .tpnl{margin-left:auto;font-family:var(--font-mono);font-weight:700}
+.trow .tpnl.pos{color:var(--pos)}
+.trow .tpnl.neg{color:var(--neg)}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600;letter-spacing:.02em;background:var(--neutral-bg);color:var(--text2);white-space:nowrap;flex-shrink:0}
+.bwin{background:var(--pos-bg);color:var(--pos)}
+.bloss{background:var(--neg-bg);color:var(--neg)}
+.blong{background:var(--long-bg);color:var(--long)}
+.bshort{background:var(--short-bg);color:var(--short)}
+/* Direction: own hue pair (sky / violet), never green / red, plus an arrow so it never relies on colour alone (as in the app). */
+.blong::before,.bshort::before{content:'';width:9px;height:9px;margin-right:3px;flex-shrink:0;background:currentColor;-webkit-mask:var(--dir-ico) center/contain no-repeat;mask:var(--dir-ico) center/contain no-repeat}
+.blong{--dir-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.5 3H9v4.5'/%3E%3C/svg%3E")}
+.bshort{--dir-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l6 6M9 4.5V9H4.5'/%3E%3C/svg%3E")}
+.tag-chip{display:inline-block;padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:600;background:var(--neutral-bg);border:1px solid var(--border);color:var(--text2)}
+
+.ai-item{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--border)}
+.ai-item:last-child{border:none;padding-bottom:0}
+.ai-item-icon{width:26px;height:26px;border-radius:8px;background:var(--pos-bg);color:var(--pos);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ai-item-icon svg{width:14px;height:14px}
+.ai-item-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.ai-item-text{font-size:12px;color:var(--text2);line-height:1.6}
+.ai-item-stat{display:inline-block;background:var(--bg4);border-radius:4px;padding:2px 7px;font-size:10.5px;font-weight:600;margin-top:7px;margin-right:4px;color:var(--text2)}
+
+.cal-mini{grid-column:1 / -1;margin-top:22px}
+.cal-grid-real{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
+.cal-cell-real{aspect-ratio:1;min-width:0;overflow:hidden;border-radius:8px;padding:6px;font-size:10px;color:var(--text3);position:relative;border:1px solid var(--border)}
+.cal-cell-real.win{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.4);color:rgba(16,185,129,1)}
+.cal-cell-real.loss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.4);color:rgba(248,113,113,1)}
+.cal-cell-real.empty{background:var(--bg3);border-color:transparent}
+.cal-cell-real b{display:block;font-family:var(--font-mono);font-size:9px;margin-top:8px;opacity:.9}
+
+@media (max-width:860px){.tour-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.cal-cell-real{padding:4px;border-radius:6px}.cal-cell-real b{font-size:8px;margin-top:4px;letter-spacing:-.02em}}
+
+/* ── CAROUSEL (coverflow) ──────────────────────────────── */
+.carousel{position:relative;padding:36px 0 8px;overflow:hidden}
+.car-track{position:relative;height:400px;max-width:1180px;margin:0 auto;touch-action:pan-y}
+/* Neighbour slides are dimmed by a black overlay whose opacity fades (compositor-only, no
+   filter repaint), and slides two steps away are visibility:hidden once faded out so
+   they are never rasterised. */
+.car-slide{position:absolute;top:0;left:50%;width:min(640px,86vw);height:100%;background:linear-gradient(var(--bg3),var(--bg3)),var(--bg);border:1px solid var(--border2);border-radius:20px;padding:22px;box-shadow:0 40px 80px -28px rgba(0,0,0,.55);transition:transform 1s var(--ease),opacity 1s var(--ease),visibility 1s;will-change:transform,opacity;backface-visibility:hidden}
+.car-slide::after{content:'';position:absolute;inset:-1px;z-index:30;border-radius:inherit;background:#000;opacity:0;pointer-events:none;transition:opacity 1s var(--ease)}
+.car-slide.is-dim::after{opacity:.45}
+.car-eyebrow{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;font-weight:700;margin-bottom:14px}
+.car-caption{position:absolute;left:14px;right:14px;bottom:14px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--border2);border-radius:14px;padding:14px 16px}
+.car-caption h4{font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:4px}
+.car-caption p{font-size:12.5px;color:var(--text2);line-height:1.5}
+.car-arrow{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:var(--bg2);border:1px solid var(--border2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .25s var(--ease)}
+@media (hover:hover){.car-arrow:hover{background:var(--bg3);border-color:var(--accent)}}
+.car-arrow:active{transform:scale(.92);transition-duration:.08s}
+.car-arrow:focus-visible{border-radius:50%}
+.car-arrow svg{width:18px;height:18px}
+.car-arrow.left{left:max(8px,env(safe-area-inset-left))}
+.car-arrow.right{right:max(8px,env(safe-area-inset-right))}
+.car-dots{display:flex;justify-content:center;gap:0;padding-bottom:52px}
+.car-dot{position:relative;width:30px;height:30px;border:none;background:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.car-dot::before{content:'';width:7px;height:7px;border-radius:4px;background:var(--bg4);transition:width .35s var(--ease),background-color .25s}
+.car-dot.active::before{width:22px;background:var(--accent-grad)}
+.car-dot:focus-visible{border-radius:999px}
+@media (max-width:640px){
+  .car-track{height:460px}
+  .car-arrow{width:40px;height:40px;top:calc(50% - 20px)}
+  .car-arrow.left{left:max(2px,env(safe-area-inset-left))}
+  .car-arrow.right{right:max(2px,env(safe-area-inset-right))}
+}
+
+/* ── FEATURES MEGA-MENU ───────────────────────────────── */
+/* The panel is positioned against .nav-inner (not the trigger) so it stays centred and
+   inside the viewport at every width; the wrap's padding bridges the hover gap down to it. */
+.mega-wrap{position:static;padding-block:22px;margin-block:-22px}
+.mega-wrap:focus-visible{outline:none}
+.mega-wrap:focus-visible .mega-trigger{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.mega-trigger{display:flex;align-items:center;gap:5px;cursor:pointer;transition:color .2s var(--ease)}
+.mega-trigger svg{width:12px;height:12px;transition:transform .3s var(--ease)}
+.mega-wrap:hover .mega-trigger,.mega-wrap:focus-within .mega-trigger{color:var(--text)}
+.mega-wrap:hover .mega-trigger svg,.mega-wrap:focus-within .mega-trigger svg{transform:rotate(180deg)}
+.mega-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(6px);width:min(860px,calc(100% - 2 * var(--gutter)));padding-top:6px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),transform .3s var(--ease),visibility 0s linear .2s;z-index:60;isolation:isolate}
+.mega-wrap:hover .mega-panel,.mega-wrap:focus-within .mega-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);transition-delay:0s}
+.mega-wrap.mega-closed .mega-panel{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(6px)}
+.mega-wrap.mega-closed .mega-trigger svg{transform:none}
+.mega-inner{background:linear-gradient(var(--bg3),var(--bg3)),var(--bg);border:1px solid var(--border2);border-radius:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px}
+.mega-cat{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:14px 0 8px;grid-column:1/-1}
+.mega-cat:first-child{margin-top:0}
+.mega-item{display:flex;gap:10px;padding:9px 8px;border-radius:10px;text-decoration:none;color:inherit;transition:background-color .2s var(--ease)}
+.mega-item:hover,.mega-item:focus-visible{background:var(--bg3)}
+.mega-item:focus-visible{outline-offset:0;border-radius:10px}
+.mega-item-ico{width:30px;height:30px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent)}
+.mega-item-ico svg{width:15px;height:15px}
+.mega-item-title{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.mega-item-desc{font-size:11px;color:var(--text3);line-height:1.4;margin-top:2px}
+.mega-pro-chip{font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.04em;color:var(--accent-b);background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.3);padding:1px 5px;border-radius:99px}
+
+.foot{border-top:1px solid var(--border);padding:40px 0 max(28px,env(safe-area-inset-bottom))}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:12.5px;color:var(--text3)}
+.foot-links a{text-decoration:none;padding-block:6px;transition:color .2s var(--ease)}
+.foot-links a:hover{color:var(--text2)}
+.foot-note{font-size:11.5px;color:var(--text3);margin-top:18px;max-width:640px;line-height:1.6}
+
+/* Mobile drawer: kept rendered but hidden (visibility) so it can fade/slide in; top is
+   synced to the real nav height by JS (--nav-h) instead of a hard-coded 63px. */
+.mobile-drawer{display:none;position:fixed;inset:0;top:var(--nav-h);background:var(--bg);z-index:55;overflow-y:auto;overscroll-behavior:contain;padding:8px var(--gutter) max(40px,calc(env(safe-area-inset-bottom) + 24px));-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s linear .35s}
+.mobile-drawer.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.mdrawer-link{display:block;padding:13px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text);font-weight:700;font-size:14.5px}
+.mdrawer-cat{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin:18px 0 2px}
+.mdrawer-feat{display:flex;align-items:center;gap:6px;padding:11px 0;min-height:44px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2);text-decoration:none}
+.mdrawer-link:focus-visible,.mdrawer-feat:focus-visible{outline-offset:-2px}
+.mdrawer-cta{display:flex;gap:10px;margin-top:20px}
+.mdrawer-cta .btn{flex:1;justify-content:center;min-height:44px}
+/* ── DESKTOP + MOBILE ─────────────────────────────────── */
+/* Real screenshots of the app (rendered with demo data) inside a browser window and a
+   phone, SnapWeek-style: the phone overlaps the browser's bottom-right corner and the
+   stage padding reserves its room. Each slot carries a dark and a light capture; the
+   one matching the landing theme is shown, the other stays display:none (and, being
+   lazy, is never downloaded). */
+#devices .sec-head{margin-bottom:0}
+.dev-tabs{--i:0;position:relative;display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,520px);margin:34px auto 30px;padding:5px;border-radius:999px;background:var(--bg2);box-shadow:0 0 0 1px var(--border2),0 18px 40px -26px rgba(0,0,0,.55)}
+.dev-tabs::before{content:'';position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:999px;background:var(--accent-grad);box-shadow:0 8px 22px -10px rgba(94,234,212,.7);transform:translateX(calc(var(--i)*100%));transition:transform .6s var(--spring)}
+.dev-tabs button{position:relative;min-height:46px;padding:0 6px;border:0;border-radius:999px;background:none;font-family:var(--font-ui);font-weight:600;font-size:14.5px;color:var(--text2);cursor:pointer;white-space:nowrap;transition:color .35s var(--ease),transform .25s var(--ease);-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.dev-tabs button:hover{color:var(--text)}}
+.dev-tabs button:active{transform:scale(.96);transition-duration:.08s}
+.dev-tabs button[aria-selected="true"]{color:#04211c}
+:root[data-theme="light"] .dev-tabs button[aria-selected="true"]{color:#fff}
+.dev-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dev-shell{position:relative;padding:60px 56px;border-radius:30px;border:1px solid var(--border2);background:radial-gradient(ellipse 520px 320px at 88% 0%,rgba(167,139,250,.14),transparent 70%),radial-gradient(ellipse 460px 300px at 0% 100%,rgba(94,234,212,.10),transparent 70%),var(--bg2);box-shadow:0 2px 4px rgba(0,0,0,.04),0 26px 50px -30px rgba(0,0,0,.55);overflow:hidden}
+/* All four panels share one grid cell, so the shell is always as tall as the tallest
+   panel: switching tabs (or the auto-advance) never makes the page below jump. Inactive
+   panels stay hidden from view, focus and assistive tech via visibility, and their
+   decorative animations are switched off. */
+.dev-shell{display:grid}
+.dev-shell>.dev-panel{grid-area:1/1}
+.dev-panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,10fr);gap:40px;align-items:center}
+.dev-panel[hidden]{display:grid;visibility:hidden;pointer-events:none}
+.dev-panel[hidden] *,.dev-panel[hidden] *::before,.dev-panel[hidden] *::after{animation:none!important}
+.dev-kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.dev-copy h3{font-size:clamp(24px,2.9vw,34px);font-weight:700;line-height:1.14;margin-bottom:16px}
+.dev-copy>p{color:var(--text2);font-size:16px;line-height:1.65;margin-bottom:24px;max-width:430px}
+.dev-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.dev-list li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500}
+.dev-list .ck{width:24px;height:24px;border-radius:50%;background:rgba(94,234,212,.14);border:1px solid rgba(94,234,212,.3);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dev-list .ck svg{width:12px;height:12px}
+/* Frame tokens: window chrome and hairlines follow the landing theme. */
+#devices{--dev-chrome:#181b23;--dev-pill:rgba(255,255,255,.07);--dev-pill-text:#9aa3b5;--dev-hair:rgba(255,255,255,.10);--dev-status:#1b1e29;--dev-status-ink:#f4f5f7;--dev-lift:0 2px 4px rgba(0,0,0,.08),0 26px 48px -24px rgba(0,0,0,.7)}
+:root[data-theme="light"] #devices{--dev-chrome:#f7f7f5;--dev-pill:#ebecef;--dev-pill-text:#5d6270;--dev-hair:rgba(15,23,42,.10);--dev-status:#ffffff;--dev-status-ink:#0f1420;--dev-lift:0 2px 4px rgba(23,23,26,.04),0 24px 48px -26px rgba(23,23,26,.38)}
+.dev-stage{--pw:clamp(124px,12.4vw,172px);position:relative;margin-right:-30px;padding:0 calc(var(--pw)*.82) 34px 0}
+.dev-shots img{display:block;width:100%;height:auto}
+.dev-shots .is-light{display:none}
+:root[data-theme="light"] .dev-shots .is-light{display:block}
+:root[data-theme="light"] .dev-shots .is-dark{display:none}
+.dev-browser{position:relative;overflow:hidden;border-radius:14px;background:var(--dev-chrome);box-shadow:0 0 0 1px var(--dev-hair),var(--dev-lift)}
+.dev-bbar{position:relative;display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-bottom:1px solid var(--dev-hair);background:var(--dev-chrome)}
+.dev-bbar>i{width:11px;height:11px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.dev-bbar>i:nth-child(1){background:#ff5f57}
+.dev-bbar>i:nth-child(2){background:#febc2e}
+.dev-bbar>i:nth-child(3){background:#28c840}
+.dev-url{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;max-width:calc(100% - 150px);padding:4px 16px;border-radius:999px;background:var(--dev-pill);font-family:var(--font-ui);font-size:12px;font-weight:500;color:var(--dev-pill-text);white-space:nowrap;overflow:hidden}
+.dev-url svg{width:10px;height:10px;flex-shrink:0;opacity:.8}
+.dev-browser .dev-shots{aspect-ratio:16/10;background:var(--dev-status)}
+.dev-browser .dev-shots img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+/* Laptop (front view): aluminium lid, black glass with webcam, hinge, base — sized in container units. */
+#devices{--lap-lid:linear-gradient(180deg,#7a7d86 0%,#55585f 38%,#3c3e44 100%);--lap-edge:rgba(255,255,255,.08);--lap-base:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 7%,rgba(0,0,0,0) 93%,rgba(0,0,0,.28)),linear-gradient(180deg,#8a8d95 0,#62656c .55cqw,#34363b .62cqw,#7b7e86 .72cqw,#5a5d64 1.2cqw,#43454b 1.9cqw,#2e3035 100%);--lap-notch:linear-gradient(180deg,#26272c,#3d3f45 70%,#4a4c53);--lap-floor:rgba(0,0,0,.55)}
+:root[data-theme="light"] #devices{--lap-lid:linear-gradient(180deg,#e6e7ea 0%,#c3c4c8 38%,#a9aaaf 100%);--lap-edge:rgba(40,40,46,.22);--lap-base:linear-gradient(90deg,rgba(30,30,36,.2),rgba(30,30,36,0) 7%,rgba(30,30,36,0) 93%,rgba(30,30,36,.2)),linear-gradient(180deg,#f1f2f4 0,#d6d7db .55cqw,#aeafb4 .62cqw,#eceef0 .72cqw,#d3d4d8 1.2cqw,#aaabb0 1.9cqw,#86878c 100%);--lap-notch:linear-gradient(180deg,#9d9ea3,#c9cace 70%,#d9dade);--lap-floor:rgba(20,20,26,.36)}
+.dev-laptop{position:relative;isolation:isolate;container-type:inline-size}
+.dev-lid{position:relative;width:88cqw;margin:0 auto;padding:.3cqw .3cqw .15cqw;border-radius:2.5cqw 2.5cqw .6cqw .6cqw;background:var(--lap-lid);box-shadow:0 0 0 1px var(--lap-edge)}
+/* The lid's soft drop shadow lives on a uniform-radius layer behind it: a blurred shadow on the
+   lid's mixed-radius outline (and on the base's elliptical one) takes Skia's slow path and
+   compiled new GPU shaders right as the section scrolled in (a one-off ~200ms hitch). */
+.dev-lid::before{content:'';position:absolute;inset:6% 3% 0;z-index:-1;border-radius:2cqw;box-shadow:0 1.2cqw 2.4cqw -1.4cqw rgba(0,0,0,.4),0 3.2cqw 5cqw -3.6cqw rgba(0,0,0,.45);pointer-events:none}
+.dev-glass{position:relative;padding:2.05cqw 1.35cqw 1.75cqw;border-radius:2.2cqw 2.2cqw .45cqw .45cqw;background:#09090a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 .1cqw 0 rgba(255,255,255,.12)}
+.dev-glass::before{content:'';position:absolute;top:.72cqw;left:50%;width:.62cqw;height:.62cqw;margin-left:-.31cqw;border-radius:50%;background:radial-gradient(circle at 38% 34%,#6f86ad 0 8%,#1d2536 26%,#0b0d12 55%,#26272b 72%,#141416 100%);box-shadow:0 0 0 .12cqw #151517}
+.dev-glass::after{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.04) 34%,rgba(255,255,255,0) 34.4%);pointer-events:none}
+.dev-glass .dev-browser{border-radius:.6cqw .6cqw .15cqw .15cqw;box-shadow:none}
+.dev-glass .dev-bbar{height:3.7cqw;gap:.7cqw;padding:0 1.3cqw}
+.dev-glass .dev-bbar>i{width:1cqw;height:1cqw}
+.dev-glass .dev-url{gap:.5cqw;padding:.3cqw 2.2cqw;font-size:1.3cqw;max-width:60%}
+.dev-glass .dev-url svg{width:1cqw;height:1cqw}
+.dev-lbase{position:relative;height:2.5cqw;border-radius:.35cqw .35cqw 5cqw 5cqw/.35cqw .35cqw 1.9cqw 1.9cqw;background:var(--lap-base);box-shadow:0 .12cqw 0 rgba(0,0,0,.2),0 .3cqw 0 -.05cqw rgba(0,0,0,.28)}
+.dev-lbase::before{content:'';position:absolute;top:0;left:50%;width:74cqw;height:.5cqw;transform:translateX(-50%);border-radius:0 0 .5cqw .5cqw;background:linear-gradient(180deg,#1b1b1e,#4b4c50 70%,#6e6f74)}
+.dev-lbase::after{content:'';position:absolute;top:.62cqw;left:50%;width:12cqw;height:.85cqw;transform:translateX(-50%);border-radius:0 0 1.6cqw 1.6cqw/0 0 .85cqw .85cqw;background:var(--lap-notch);box-shadow:inset 0 .18cqw .3cqw rgba(0,0,0,.35)}
+.dev-laptop::after{content:'';position:absolute;z-index:-1;left:-2cqw;right:-2cqw;bottom:-3cqw;height:5.4cqw;border-radius:50%;background:radial-gradient(closest-side,var(--lap-floor),transparent)}
+/* Phone: thin brushed-metal band, black bezel, dynamic island, side buttons. */
+.dev-phone{position:absolute;right:0;bottom:0;width:var(--pw);padding:2.5px;border-radius:calc(var(--pw)*.2);background:linear-gradient(150deg,#6b6f78 0%,#26282e 22%,#121317 50%,#2b2d33 78%,#7a7e87 100%);box-shadow:0 0 0 1px rgba(0,0,0,.35),var(--dev-lift),0 18px 40px -18px rgba(0,0,0,.45)}
+.dev-phone::before,.dev-phone::after{content:'';position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#1b1c20,#55585f)}
+.dev-phone::before{left:-2.5px;top:22%;height:9%;box-shadow:0 calc(var(--pw)*.28) 0 0 #2a2c31}
+.dev-phone::after{right:-2.5px;top:30%;height:14%;background:linear-gradient(90deg,#55585f,#1b1c20)}
+.dev-bezel{padding:calc(var(--pw)*.034);border-radius:calc(var(--pw)*.19);background:#050506;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.dev-screen{position:relative;container-type:inline-size;aspect-ratio:390/844;border-radius:calc(var(--pw)*.155);overflow:hidden;background:var(--dev-status);isolation:isolate}
+.dev-island{position:absolute;z-index:2;top:2.6cqw;left:50%;transform:translateX(-50%);width:29cqw;height:8.4cqw;border-radius:99px;background:#000}
+.dev-status{position:absolute;z-index:1;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:12.6cqw;padding:1.2cqw 7.5cqw 0 9.5cqw;background:var(--dev-status);color:var(--dev-status-ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',var(--font-ui),sans-serif;font-size:4cqw;font-weight:700;letter-spacing:-.01em}
+.dev-status span{display:flex;align-items:center;gap:1.4cqw}
+.dev-status svg{display:block;height:3.1cqw;width:auto}
+.dev-screen .dev-shots{position:absolute;inset:12.6cqw 0 0}
+.dev-screen .dev-shots img{width:100%;height:auto}
+.dev-screen::after{content:'';position:absolute;z-index:3;left:50%;bottom:2cqw;transform:translateX(-50%);width:34cqw;height:1.3cqw;border-radius:99px;background:var(--dev-status-ink);opacity:.55}
+.dev-toast{position:absolute;left:3%;bottom:-6px;z-index:3;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;background:color-mix(in srgb,var(--bg) 96%,var(--text));border:1px solid var(--border2);border-radius:999px;padding:7px 13px;box-shadow:0 12px 24px -14px rgba(0,0,0,.5);white-space:nowrap;animation:devFloat 5s ease-in-out infinite}
+#devices.is-off .dev-toast,#devices.is-off .dev-toast *{animation-play-state:paused!important}
+.dev-toast svg{width:13px;height:13px;color:var(--accent);flex-shrink:0}
+/* Entrance choreography (~2s, overlapping): laptop rises while its lid swings open on
+   the hinge, the screen powers on with a light sweep, the phone glides in from the
+   lower right and settles with a soft overshoot, its screen wakes, then the sync chip
+   pops and starts floating. Transform/opacity only; at rest (no animation) every
+   piece sits in its final place, so there is never a closed lid or a layout shift.
+   Replayed on tab change (is-entering) and by a click on the stage (replay helper). */
+.dev-laptop{perspective:1500px;perspective-origin:50% 10%}
+.dev-lid{transform-origin:50% 100%}
+.dev-glass .dev-browser::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(94,234,212,0) 0%,rgba(94,234,212,.10) 38%,rgba(255,255,255,.22) 50%,rgba(167,139,250,.10) 62%,rgba(167,139,250,0) 100%);transform:translateY(-101%)}
+.dev-panel.is-entering .dev-copy{animation:devRise .9s var(--ease) both}
+.dev-panel.is-entering .dev-laptop{animation:devLapRise 1.05s var(--ease) both}
+.dev-panel.is-entering .dev-lid{animation:devLidOpen 1.3s cubic-bezier(.25,.7,.25,1) .1s both}
+.dev-panel.is-entering .dev-glass .dev-browser{animation:devPowerOn .9s ease-out .78s both}
+.dev-panel.is-entering .dev-glass .dev-browser::after{animation:devScan 1s cubic-bezier(.45,0,.2,1) .86s both}
+.dev-panel.is-entering .dev-phone{animation:devPhoneIn 1.15s cubic-bezier(.34,1.32,.5,1) .5s both}
+.dev-panel.is-entering .dev-screen .dev-shots{animation:devPowerOn .8s ease-out 1.05s both}
+.dev-panel.is-entering .dev-toast{animation:devChipIn .8s cubic-bezier(.34,1.45,.55,1) 1.3s both,devFloat 5s ease-in-out 2.1s infinite}
+@keyframes devRise{from{opacity:0;transform:translateY(26px)}}
+@keyframes devLapRise{from{opacity:0;transform:translateY(34px) scale(.97)}35%{opacity:1}}
+@keyframes devLidOpen{from{transform:rotateX(-80deg)}}
+@keyframes devPowerOn{from{opacity:0}to{opacity:1}}
+@keyframes devScan{from{transform:translateY(-101%)}to{transform:translateY(101%)}}
+@keyframes devPhoneIn{from{opacity:0;transform:translate(38px,64px) rotate(7deg)}40%{opacity:1}}
+@keyframes devChipIn{from{opacity:0;transform:translateY(14px) scale(.86)}}
+@keyframes devFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (max-width:1000px){.dev-shell{padding:48px 36px}.dev-panel{grid-template-columns:1fr;gap:40px}.dev-stage{--pw:clamp(132px,24vw,180px);max-width:660px;width:100%;margin:0 auto}}
+/* Phones: a shrunken desktop capture is unreadable, so the browser steps aside and the
+   real mobile screen takes the stage, centred and larger. */
+@media (max-width:560px){
+  .dev-shell{padding:28px 16px 30px;border-radius:22px}
+  .dev-panel{gap:30px}
+  .dev-copy>p{font-size:15px}
+  .dev-list li{font-size:14px}
+  .dev-stage{--pw:min(236px,68vw);padding:0;display:flex;justify-content:center}
+  .dev-laptop,.dev-toast{display:none}
+  .dev-phone{position:relative;right:auto;bottom:auto}
+  .dev-panel.is-entering .dev-phone{animation-delay:.12s}
+  .dev-panel.is-entering .dev-screen .dev-shots{animation-delay:.62s}
+}
+@media (max-width:480px){.dev-tabs{margin:26px auto 22px}.dev-tabs button{font-size:12.5px;min-height:42px;padding:0 2px}}
+
+/* ── App-faithful product visuals (hero mockup + tour) — same tokens as the app today:
+   calibrated gain/loss pair, sky/violet direction pair, quiet badges, tabular numbers. */
+:root{--pos:#2dd4a3;--neg:#fb7185;--pos-bg:rgba(45,212,163,.10);--neg-bg:rgba(251,113,133,.10);--neutral-bg:rgba(255,255,255,.06);--long:#7dd3fc;--long-bg:rgba(56,189,248,.12);--short:#c4b5fd;--short-bg:rgba(167,139,250,.14)}
+:root[data-theme="light"]{--pos:#059669;--neg:#e11d48;--pos-bg:rgba(5,150,105,.10);--neg-bg:rgba(225,29,72,.08);--neutral-bg:rgba(15,23,42,.05);--long:#0369a1;--long-bg:rgba(2,132,199,.10);--short:#6d28d9;--short-bg:rgba(124,58,237,.10)}
+/* The app sets figures in its UI face with tabular numerals, not a monospace font. */
+.mockup,.car-slide{container-type:inline-size;font-variant-numeric:tabular-nums;--font-mono:var(--font-ui)}
+.mk-period{margin-left:auto;display:inline-flex;gap:1px;padding:2px;border:1px solid var(--border);border-radius:8px;background:var(--bg3);font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:.02em;color:var(--text3);flex-shrink:0}
+.mk-period i{font-style:normal;padding:2px 6px;border-radius:6px;line-height:1.3}
+.mk-period i.on{background:var(--bg4);color:var(--text)}
+.mockup .stat-row{grid-template-columns:1.45fr 1fr 1fr 1fr}
+.car-slide .stat-row{grid-template-columns:1.3fr 1fr 1fr 1fr}
+.stat-tile{min-width:0}
+.stat-tile .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-tile .v{font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.mockup .stat-tile .l{letter-spacing:.03em}
+.stat-tile.kpi-hero{background:linear-gradient(135deg,rgba(94,234,212,.08),rgba(167,139,250,.06)),var(--bg3);border-color:rgba(94,234,212,.28)}
+:root[data-theme="light"] .stat-tile.kpi-hero{border-color:rgba(13,148,136,.3)}
+.kpi-sub{font-size:9px;color:var(--text3);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-sub b{color:var(--accent-b);font-weight:600}
+.kpi-spark{display:block;width:100%;height:18px;margin-top:6px;overflow:visible}
+.kpi-spark polyline{fill:none;stroke:var(--pos);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.kpi-delta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;margin-top:6px}
+.dchip{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-mono);font-size:8.5px;font-weight:600;padding:1px 5px 1px 3px;border-radius:5px;background:var(--pos-bg);color:var(--pos);white-space:nowrap}
+.dchip svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dvs{font-size:8.5px;color:var(--text3);white-space:nowrap}
+.cp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cp-head .l{margin:0;white-space:nowrap}
+.cp-head .l em{font-style:normal;opacity:.7}
+.cp-legend{display:flex;gap:10px;font-size:9px;color:var(--text3);white-space:nowrap}
+.cp-legend span{display:inline-flex;align-items:center;gap:4px}
+.cp-legend b{color:var(--text);font-weight:600}
+.cp-legend b.neg{color:var(--neg)}
+.lg-peak{width:10px;border-top:1.5px dashed var(--text3)}
+.lg-dd{width:8px;height:8px;border-radius:2px;border:1.5px solid var(--neg);background:var(--neg-bg)}
+.eq-wrap{display:grid;grid-template-columns:24px minmax(0,1fr);height:96px}
+.eq-wrap.eq-sm{height:84px}
+.eq-y{position:relative;font-size:8.5px;color:var(--text3)}
+.eq-y span{position:absolute;left:0;transform:translateY(-50%);line-height:1}
+.eq-plot{position:relative;min-width:0}
+.eq-plot svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+.eq-grid line{stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
+.eq-path{fill:none;stroke:var(--pos);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eq-fill{fill:url(#eqFill)}
+.eq-dd{fill:var(--neg);fill-opacity:.13}
+.eq-peak{stroke:var(--text3);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.eq-end{position:absolute;right:0;width:7px;height:7px;margin:-3.5px -3.5px 0 0;border-radius:50%;background:var(--pos);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--pos) 28%,transparent)}
+.eq-end b{position:absolute;right:9px;bottom:6px;font-size:9px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--pos);color:#04211c;white-space:nowrap}
+:root[data-theme="light"] .eq-end b{color:#fff}
+.eq-x{display:flex;justify-content:space-between;padding-left:24px;margin-top:5px;font-size:8.5px;color:var(--text3)}
+.donut-row{gap:12px}
+.donut-ring{position:relative;width:64px;height:64px;flex-shrink:0}
+.donut-ring svg{display:block}
+.donut-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.donut-c b{font-size:14px;font-weight:700;letter-spacing:-.02em}
+.donut-c span{font-size:7.5px;color:var(--text3);margin-top:3px}
+.donut-leg{list-style:none;display:flex;flex-direction:column;gap:4px;font-size:9.5px;color:var(--text2);flex:1;min-width:0}
+.donut-leg li{display:flex;align-items:center;gap:6px}
+.donut-leg i{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.donut-leg b{margin-left:auto;color:var(--text);font-weight:600}
+.d14-head{display:flex;align-items:baseline;gap:7px;margin-top:-2px}
+.d14-head b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.d14-head span{font-size:9px;color:var(--text3);white-space:nowrap}
+.d14{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;height:58px}
+.d14 span{position:relative}
+.d14 i{position:absolute;left:0;right:0;border-radius:2px}
+.d14 i.up{bottom:28%;background:linear-gradient(var(--pos),color-mix(in srgb,var(--pos) 55%,transparent));transform-origin:50% 100%}
+.d14 i.dn{top:72%;background:linear-gradient(color-mix(in srgb,var(--neg) 55%,transparent),var(--neg));transform-origin:50% 0}
+.d14 i.z{top:calc(72% - 1px);height:2px;background:var(--bg4)}
+.d14-days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;text-align:center;font-size:7.5px;color:var(--text3);margin-top:-2px}
+.d14-days .today{color:var(--pos);font-weight:700}
+.is-building .d14 i{animation:barGrow .55s cubic-bezier(.34,1.3,.55,1) calc(1.15s + var(--k,0)*45ms) both}
+@keyframes barGrow{from{opacity:0;transform:scaleY(0)}}
+@container (max-width:470px){
+  .mockup .stat-row,.car-slide .stat-row{grid-template-columns:1fr 1fr}
+  .cp-legend span:first-child{display:none}
+}
+@container (max-width:380px){
+  .mk-period i:not(.on){display:none}
+  .mockup .dvs{display:none}
+  .donut-leg{display:none}
+  .donut-row{justify-content:center}
+  .d14-head span{display:none}
+}
+/* Tour: shared slide pieces */
+.car-eyebrow-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.car-eyebrow-row .mk-period{margin-left:0;letter-spacing:.02em}
+.car-slide .stat-row{margin-bottom:0}
+.car-slide .stat-tile{padding:9px 10px}
+.car-slide .stat-tile .v{font-size:14px}
+@container (max-width:470px){
+  .car-slide .kpi-delta .dvs{display:none}
+  .car-slide .stat-tile{padding:7px 9px}
+  .car-slide .kpi-sub,.car-slide .kpi-delta{margin-top:3px}
+  .car-slide .stat-tile .l{margin-bottom:2px}
+  .car-slide .chart-panel{padding:9px 10px}
+  .car-slide .eq-wrap.eq-sm{height:58px}
+  .car-slide .kpi-sub{display:none}
+  .car-slide .stat-tile .v{font-size:13px}
+  .car-eyebrow-row .mk-period i:not(.on){display:none}
+}
+/* Journal rows */
+.trow .tdate{font-size:10.5px;color:var(--text3);min-width:42px}
+.trow .tr{font-size:11px;font-weight:600;min-width:46px;text-align:right}
+.trow .tr.pos{color:var(--pos)}.trow .tr.neg{color:var(--neg)}
+.trow .tpnl{min-width:70px;text-align:right}
+.trow .tag-chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-transform:uppercase;letter-spacing:.03em;font-size:9px}
+.trow .tasset{min-width:58px}
+@container (max-width:520px){.trow .tdate,.trow .tr{display:none}}
+@container (max-width:380px){.trow .tag-chip{display:none}.trow{gap:7px}}
+/* Calendar with weekly totals */
+.cal-sum{font-size:10px;letter-spacing:.02em;color:var(--text2);font-weight:600}
+.cal-sum b.pos{color:var(--pos)}
+.cal2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.15fr);gap:4px}
+.cal2-h{font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);text-align:center;padding-bottom:2px}
+.c2{position:relative;height:56px;min-width:0;border-radius:7px;border:1px solid var(--border);background:var(--bg3);padding:5px 6px;overflow:hidden}
+.c2 i{display:block;font-style:normal;font-size:9px;color:var(--text3);line-height:1}
+.c2 b{display:block;margin-top:9px;font-family:var(--font-mono);font-size:9.5px;font-weight:600;white-space:nowrap;letter-spacing:-.02em}
+.c2 b s{text-decoration:none}
+.c2.p{background:color-mix(in srgb,var(--pos) calc(8% + var(--a,0)*24%),transparent);border-color:color-mix(in srgb,var(--pos) calc(18% + var(--a,0)*35%),transparent)}
+.c2.p b{color:var(--pos)}
+.c2.n{background:color-mix(in srgb,var(--neg) calc(8% + var(--a,0)*24%),transparent);border-color:color-mix(in srgb,var(--neg) calc(18% + var(--a,0)*35%),transparent)}
+.c2.n b{color:var(--neg)}
+.c2.we{border-style:dashed;background:transparent}
+.c2.out{border-color:transparent;background:transparent}
+.c2.wk{border-left:3px solid var(--pos);text-align:right}
+.c2.wk b{color:var(--pos);font-size:10px}
+@container (max-width:520px){.c2 b s{display:none}.c2{height:50px;padding:4px}.c2 b{font-size:8.5px;margin-top:8px}.cal-sum{display:none}}
+@container (max-width:380px){.c2 b{font-size:7.5px;letter-spacing:-.04em}.cal2{gap:3px}.c2{border-radius:5px;padding:3px}}
+/* Prop firm gauges */
+.pf-status{display:inline-flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--pos-bg);color:var(--pos)}
+.pf-status i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pf-sub{display:flex;justify-content:space-between;gap:8px;font-size:9.5px;color:var(--text3);margin:-6px 0 10px}
+.pf-gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.pf-gh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:9.5px;color:var(--text2);margin-bottom:5px}
+.pf-gh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-gh b{font-size:9.5px;font-weight:600;color:var(--text);white-space:nowrap}
+.pf-gh em{font-style:normal;color:var(--text3);margin-left:3px}
+.pf-bar{position:relative;height:6px;border-radius:999px;background:var(--bg4);overflow:hidden}
+.pf-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;background:var(--text3)}
+.pf-bar i.pos{background:var(--pos)}
+.pf-chart{padding:10px 12px 9px;margin-bottom:0}
+.pf-chart svg{display:block;overflow:visible}
+.pf-target{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.8}
+.pf-floor{fill:none;stroke:var(--neg);stroke-width:1.4;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.pf-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:9px;color:var(--text3);margin-top:6px}
+.pf-leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pf-leg b{color:var(--text);font-weight:600}.pf-leg b.pos{color:var(--pos)}
+.lg-eq{width:10px;height:2px;border-radius:1px;background:var(--pos)}
+.lg-floor{width:10px;border-top:1.5px dashed var(--neg)}
+.lg-target{width:10px;border-top:1.5px dashed var(--accent)}
+@container (max-width:520px){.pf-gauges{grid-template-columns:1fr;gap:6px}.pf-sub span:first-child{display:none}.pf-chart svg{height:54px}.pf-leg span:last-child{display:none}}
+
+/* Scroll reveal (whole page) — the attribute is removed once the reveal has played, so each element gets its own transitions (e.g. card hover) back. */
+.js-reveal [data-reveal]{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease) calc(var(--d,0)*90ms),transform 1.1s var(--ease) calc(var(--d,0)*90ms)}
+.js-reveal [data-reveal].in{opacity:1;transform:none}
+.js-reveal [data-reveal].no-delay{transition:none}
+/* Never leave content invisible on paper. */
+@media print{
+  .js-reveal [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .nav,.mobile-drawer,.car-arrow,.car-dots{display:none!important}
+}
+/* Reduced motion: every animation and transition on the page collapses to its end state
+   (draw-in charts finish drawn, marquee/auto-advance are stopped in JS). */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after,.faq-item::details-content{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}
+  .js-reveal [data-reveal]{opacity:1;transform:none;transition:none}
+  .btn:active,.car-arrow:active,.dev-tabs button:active,a.feat-card:active{transform:none}
+}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .mobile-drawer{display:block}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .feat-grid{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .hero{padding:56px 0 40px}
+  section{padding:52px 0}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{justify-content:center}
+  .nav-inner{padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
+  .brand{font-size:15px}
+  .nav-cta .btn-ghost{display:none}
+  .nav-cta .btn{padding:8px 14px;font-size:12.5px}
+}
+.price-card.hl{position:relative}
+.price-wick{position:absolute;top:26px;right:-5px;width:54px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.price-wick img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+@media (max-width:640px){.price-wick{display:none}}
+/* Wick (the journal's mascot) on the landing: peeking over the app preview, seated in the Courses card.
+   Decorative only: no clicks, hidden from assistive tech, no looping animation. */
+.hero-wick{position:absolute;z-index:3;right:64px;bottom:calc(100% - 4px);width:90px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.hero-wick img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.hero-wick::before{content:'';position:absolute;left:12%;right:12%;bottom:-3px;height:5px;background:rgba(0,0,0,.5);filter:blur(2px);border-radius:50%}
+@media (max-width:1000px){.hero-wick{display:none}}
+/* The preview tilts in 3D under the pointer and builds itself on load: Wick must not stay
+   frozen against a moving edge, so he ducks out of sight while the preview moves and pops
+   back when it is flat again (no movement of his own, so he never looks detached). */
+.hero-wick img,.hero-wick::before{transition:opacity .22s ease .18s,transform .3s var(--ease) .18s}
+@media (hover:hover) and (pointer:fine){
+  .tilt-stage:hover .hero-wick img{opacity:0;transform:translateY(16px);transition-delay:0s}
+  .tilt-stage:hover .hero-wick::before{opacity:0;transition-delay:0s}
+}
+.is-building .hero-wick{animation:wickPeek .55s var(--ease) 1.7s both}
+@keyframes wickPeek{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-wick img,.hero-wick::before{transition:none}.is-building .hero-wick{animation:none}.tilt-stage:hover .hero-wick img{opacity:1;transform:none}.tilt-stage:hover .hero-wick::before{opacity:1}}
+.feat-card.has-wick{position:relative}
+.feat-wick{position:absolute;right:20px;bottom:14px;width:70px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.feat-wick img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.feat-card.has-wick p{padding-right:78px}
+@media (max-width:520px){.feat-wick{width:58px;right:14px;bottom:12px}.feat-card.has-wick p{padding-right:66px}}
+/* ── GET THE APP ───────────────────────────────────────── */
+[data-install][hidden],[data-install] [hidden],[data-app-link][hidden]{display:none!important}
+.hero-app-link{display:inline-flex;align-items:center;gap:7px;margin:-10px 0 26px;font-size:13px;font-weight:600;color:var(--text2);text-decoration:none;padding:6px 0;transition:color .2s var(--ease)}
+.hero-app-link svg{width:15px;height:15px;color:var(--accent);flex-shrink:0}
+.hero-app-link .arr{width:13px;height:13px;color:currentColor;transition:transform .25s var(--ease)}
+@media (hover:hover){.hero-app-link:hover{color:var(--text)}.hero-app-link:hover .arr{transform:translateX(3px)}}
+.app-actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:-20px auto 14px}
+.app-actions .btn svg{width:16px;height:16px;flex-shrink:0}
+.app-note{text-align:center;font-size:13px;color:var(--text3);max-width:52ch;margin:0 auto 36px;min-height:1.6em}
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none}
+.app-card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:26px;transition:border-color .25s var(--ease),background-color .25s var(--ease)}
+.app-card.is-you{order:-1;border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:linear-gradient(155deg,rgba(94,234,212,0.06),rgba(167,139,250,0.08))}
+.app-card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.app-card-head .feat-ico{margin-bottom:0;flex-shrink:0}
+.app-card-head h3{font-size:16.5px;font-weight:700;flex:1;min-width:0}
+.app-you{font-family:var(--font-mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.app-steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px;font-size:13.8px;line-height:1.55;color:var(--text2)}
+.app-steps li{counter-increment:st;position:relative;padding-left:32px}
+.app-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text);display:flex;align-items:center;justify-content:center}
+.app-steps b{color:var(--text);font-weight:700}
+.app-steps svg{width:15px;height:15px;vertical-align:-3px;margin-left:3px;color:var(--accent)}
+.app-apk{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:20px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
+.app-apk svg{width:15px;height:15px;flex-shrink:0}
+.app-apk small{font-weight:500;color:var(--text3);font-size:12px}
+@media (hover:hover){.app-apk:hover{text-decoration:underline;text-underline-offset:3px}}
+@media (min-width:861px) and (max-width:1000px){.nav-links{gap:18px}}
+@media (max-width:860px){.app-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+@media (max-width:480px){.app-actions{flex-direction:column;align-items:stretch;margin-top:-24px}.app-actions .btn{justify-content:center;min-height:46px}.app-card{padding:22px}.hero-app-link{margin-top:-8px}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Tradeframe home" data-home><span class="brand-badge">T</span>Tradeframe</a>
+    <div class="nav-links">
+      <div class="mega-wrap" tabindex="0">
+        <span class="mega-trigger">Features <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        <div class="mega-panel">
+          <div class="mega-inner">
+            <div class="mega-cat">Log &amp; track</div>
+            <a class="mega-item" href="/features/trade-journal.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div><div class="mega-item-title">Trade Journal</div><div class="mega-item-desc">Every entry logged with tags, notes and screenshots.</div></div>
+            </a>
+            <a class="mega-item" href="/features/new-trade-entry.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              <div><div class="mega-item-title">New Trade Entry</div><div class="mega-item-desc">Entry, exit, size and pattern logged in under 30s.</div></div>
+            </a>
+            <a class="mega-item" href="/features/scale-in-out.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+              <div><div class="mega-item-title">Scale In &amp; Out</div><div class="mega-item-desc">Add to or partially close a position, tracked correctly.</div></div>
+            </a>
+            <a class="mega-item" href="/features/r-multiple-tracking.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+              <div><div class="mega-item-title">R-Multiple Tracking</div><div class="mega-item-desc">Every stat also shown in R, your real risk unit.</div></div>
+            </a>
+            <a class="mega-item" href="/features/multi-account-capital.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+              <div><div class="mega-item-title">Multi-Account &amp; Capital</div><div class="mega-item-desc">Unlimited accounts, deposits and withdrawals tracked.</div></div>
+            </a>
+
+            <div class="mega-cat">Analyze</div>
+            <a class="mega-item" href="/features/dashboard.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.1-2.8-2.8L7 14"/></svg></div>
+              <div><div class="mega-item-title">Dashboard</div><div class="mega-item-desc">Equity curve, win rate and expectancy at a glance.</div></div>
+            </a>
+            <a class="mega-item" href="/features/advanced-statistics.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+              <div><div class="mega-item-title">Advanced Statistics</div><div class="mega-item-desc">Win rate &amp; P&amp;L broken down by session, pattern, asset.</div></div>
+            </a>
+            <a class="mega-item" href="/features/calendar-year-view.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="16" x2="9.01" y2="16"/><line x1="15" y1="16" x2="15.01" y2="16"/></svg></div>
+              <div><div class="mega-item-title">Calendar &amp; Year View</div><div class="mega-item-desc">Every trading day color-coded, zoom out to a full year.</div></div>
+            </a>
+            <a class="mega-item" href="/features/ai-insights.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 17.01"/></svg></div>
+              <div><div class="mega-item-title">Automated Insights <span class="mega-pro-chip">PRO</span></div><div class="mega-item-desc">Automatic strengths, leaks and problem patterns.</div></div>
+            </a>
+
+            <div class="mega-cat">Plan &amp; manage risk</div>
+            <a class="mega-item" href="/features/custom-risk-rules.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div><div class="mega-item-title">Custom Risk Rules</div><div class="mega-item-desc">Max trades, max loss, max losing streak — live breach status.</div></div>
+            </a>
+            <a class="mega-item" href="/features/prop-firm-simulator.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+              <div><div class="mega-item-title">Prop Firm Simulator <span class="mega-pro-chip">PRO</span></div><div class="mega-item-desc">Model a funded challenge against your own history.</div></div>
+            </a>
+            <a class="mega-item" href="/features/weekly-schedule.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h8M8 18h5"/></svg></div>
+              <div><div class="mega-item-title">Weekly Schedule</div><div class="mega-item-desc">Plan sessions and trading tasks ahead of time.</div></div>
+            </a>
+            <a class="mega-item" href="/features/pre-trade-checklist.html">
+              <div class="mega-item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+              <div><div class="mega-item-title">Pre-Trade Checklist <span class="mega-pro-chip">PRO</span></div><div class="mega-item-desc">Score your setup before you click buy or sell.</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a href="#tour">Product tour</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#app" data-app-link>Get the app</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="/app.html?auth=signin">Sign in</a>
+      <a class="btn btn-primary" href="/app.html?auth=signup">Start free</a>
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a class="mdrawer-link" href="#features">Features</a>
+    <div class="mdrawer-cat">Log &amp; track</div>
+    <a class="mdrawer-feat" href="/features/trade-journal.html">Trade Journal</a>
+    <a class="mdrawer-feat" href="/features/new-trade-entry.html">New Trade Entry</a>
+    <a class="mdrawer-feat" href="/features/scale-in-out.html">Scale In &amp; Out</a>
+    <a class="mdrawer-feat" href="/features/r-multiple-tracking.html">R-Multiple Tracking</a>
+    <a class="mdrawer-feat" href="/features/multi-account-capital.html">Multi-Account &amp; Capital</a>
+    <div class="mdrawer-cat">Analyze</div>
+    <a class="mdrawer-feat" href="/features/dashboard.html">Dashboard</a>
+    <a class="mdrawer-feat" href="/features/advanced-statistics.html">Advanced Statistics</a>
+    <a class="mdrawer-feat" href="/features/calendar-year-view.html">Calendar &amp; Year View</a>
+    <a class="mdrawer-feat" href="/features/ai-insights.html">Automated Insights <span class="mega-pro-chip">PRO</span></a>
+    <div class="mdrawer-cat">Plan &amp; manage risk</div>
+    <a class="mdrawer-feat" href="/features/custom-risk-rules.html">Custom Risk Rules</a>
+    <a class="mdrawer-feat" href="/features/prop-firm-simulator.html">Prop Firm Simulator <span class="mega-pro-chip">PRO</span></a>
+    <a class="mdrawer-feat" href="/features/weekly-schedule.html">Weekly Schedule</a>
+    <a class="mdrawer-feat" href="/features/pre-trade-checklist.html">Pre-Trade Checklist <span class="mega-pro-chip">PRO</span></a>
+    <a class="mdrawer-link" href="#tour" style="margin-top:10px">Product tour</a>
+    <a class="mdrawer-link" href="#how">How it works</a>
+    <a class="mdrawer-link" href="#pricing">Pricing</a>
+    <a class="mdrawer-link" href="#app" data-app-link>Get the app</a>
+    <div class="mdrawer-cta">
+      <a class="btn btn-ghost" href="/app.html?auth=signin">Sign in</a>
+      <a class="btn btn-primary" href="/app.html?auth=signup">Start free</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>FREE TRADING JOURNAL · STATS · PROP FIRM SIM</div>
+      <h1>Tradeframe puts a frame around <span class="grad-text">your trading.</span></h1>
+      <p class="hero-sub">A free trading journal: log every trade, see the edge hiding in your R-multiples, and pressure-test a prop-firm challenge before you pay the entry fee. No card, no ad trackers — just your numbers, private.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="/app.html?auth=signup">Start free — no card needed</a>
+        <a class="btn btn-ghost btn-lg" href="/app.html?auth=signin">Sign in</a>
+      </div>
+      <a class="hero-app-link" href="#app" data-app-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Get the app for Android, iPhone or desktop<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <div class="trust-row">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Free, forever</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>CSV export never gated</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>No ad trackers</span>
+      </div>
+    </div>
+
+    <div class="tilt-stage is-building">
+      <span class="hero-wick" aria-hidden="true"><img src="/assets/wick/wick-appui-1x.png" srcset="/assets/wick/wick-appui-1x.png 1x, /assets/wick/wick-appui-2x.png 2x" width="96" height="95" alt="" decoding="async"></span>
+      <div class="mockup-glow"></div>
+      <div class="mockup" id="mockup" data-replay>
+        <div class="mockup-bar"><span></span><span></span><span></span><span class="title">Dashboard</span><div class="mk-period" aria-hidden="true"><i>7D</i><i>30D</i><i>90D</i><i>YTD</i><i class="on">All</i></div></div>
+        <div class="stat-row">
+          <div class="stat-tile kpi-hero" style="--k:0"><div class="l">Total P&amp;L</div><div class="v mono pos" data-count>+$2,209.00</div><div class="kpi-sub mono"><b>+22.09R</b> · 1R = $100</div><svg class="kpi-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,24.0 4.3,22.9 8.7,22.0 13.0,20.4 17.4,19.7 21.7,18.2 26.1,17.0 30.4,15.6 34.8,14.3 39.1,12.8 43.5,13.9 47.8,15.4 52.2,16.2 56.5,17.3 60.9,19.4 65.2,18.3 69.6,16.6 73.9,14.9 78.3,12.5 82.6,10.5 87.0,8.6 91.3,6.7 95.7,4.9 100.0,3.0"/></svg></div>
+          <div class="stat-tile" style="--k:1"><div class="l">Win rate</div><div class="v mono" data-count>62.2%</div><div class="kpi-delta"><span class="dchip"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3"/></svg>+3.2 pts</span><span class="dvs">vs prior 30d</span></div><div class="kpi-sub mono">28W · 17L</div></div>
+          <div class="stat-tile" style="--k:2"><div class="l">Expectancy</div><div class="v mono pos" data-count>+0.49R</div><div class="kpi-delta"><span class="dchip"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3"/></svg>+0.08R</span><span class="dvs">vs prior 30d</span></div><div class="kpi-sub mono">+$49.09/trade</div></div>
+          <div class="stat-tile" style="--k:3"><div class="l">Max drawdown</div><div class="v mono neg" data-count>−6.92R</div><div class="kpi-delta"><span class="dchip"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>−1.10R</span><span class="dvs">vs prior 30d</span></div><div class="kpi-sub mono">−$692.00</div></div>
+        </div>
+        <div class="chart-panel">
+          <div class="cp-head"><div class="l">Equity curve <em>· in $</em></div><div class="cp-legend"><span><i class="lg-peak"></i>Peak <b class="mono">$2,209</b></span><span><i class="lg-dd"></i>Max DD <b class="mono neg">−$692</b></span></div></div>
+          <div class="eq-wrap">
+            <div class="eq-y mono" aria-hidden="true"><span style="top:25.6%">$2k</span><span style="top:60.8%">$1k</span><span style="top:96%">$0</span></div>
+            <div class="eq-plot">
+              <svg viewBox="0 0 320 100" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="eqFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--pos)" stop-opacity=".26"/><stop offset="100%" style="stop-color:var(--pos)" stop-opacity="0"/></linearGradient></defs>
+                <g class="eq-grid"><line x1="0" y1="25.6" x2="320" y2="25.6"/><line x1="0" y1="60.8" x2="320" y2="60.8"/><line x1="0" y1="96" x2="320" y2="96"/></g>
+                <polygon class="eq-dd draw-fill" points="125.2,54.5 248.8,54.5 236.5,62.2 222.6,68.5 208.7,74.9 194.8,78.8 180.9,71.4 167.0,67.1 153.0,64.3 139.1,58.7"/>
+                <line class="eq-peak draw-fill" x1="125.2" y1="54.5" x2="248.8" y2="54.5"/>
+                <polygon class="eq-fill draw-fill" points="0.0,96.0 13.9,91.8 27.8,88.6 41.7,82.6 55.7,80.2 69.6,74.5 83.5,70.0 97.4,65.0 111.3,60.1 125.2,54.5 139.1,58.7 153.0,64.3 167.0,67.1 180.9,71.4 194.8,78.8 208.7,74.9 222.6,68.5 236.5,62.2 250.4,53.4 264.3,46.0 278.3,39.0 292.2,31.9 306.1,25.2 320.0,18.2 320,96 0,96"/>
+                <polyline class="eq-path draw-line" pathLength="400" points="0.0,96.0 13.9,91.8 27.8,88.6 41.7,82.6 55.7,80.2 69.6,74.5 83.5,70.0 97.4,65.0 111.3,60.1 125.2,54.5 139.1,58.7 153.0,64.3 167.0,67.1 180.9,71.4 194.8,78.8 208.7,74.9 222.6,68.5 236.5,62.2 250.4,53.4 264.3,46.0 278.3,39.0 292.2,31.9 306.1,25.2 320.0,18.2"/>
+              </svg>
+              <span class="eq-end draw-fill" style="top:18.2%" aria-hidden="true"><b class="mono">$2,209</b></span>
+            </div>
+          </div>
+          <div class="eq-x mono" aria-hidden="true"><span>Jul 13</span><span>Aug 3</span><span>Aug 24</span><span>Sep 14</span><span>Oct 1</span></div>
+        </div>
+        <div class="mockup-lower">
+          <div class="donut-panel">
+            <div class="l">Wins / Losses</div>
+            <div class="donut-row">
+              <div class="donut-ring">
+                <svg viewBox="0 0 36 36" width="64" height="64" aria-hidden="true">
+                  <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--bg4)" stroke-width="3.4"/>
+                  <circle class="donut-arc" cx="18" cy="18" r="15.5" fill="none" stroke="var(--pos)" stroke-width="3.4" pathLength="100" stroke-dasharray="60.7 100" transform="rotate(-90 18 18)" stroke-linecap="round"/>
+                  <circle class="donut-arc" cx="18" cy="18" r="15.5" fill="none" stroke="var(--neg)" stroke-width="3.4" pathLength="100" stroke-dasharray="35.3 100" stroke-dashoffset="-63.7" transform="rotate(-90 18 18)" stroke-linecap="round"/>
+                </svg>
+                <div class="donut-c"><b class="mono" data-count>62%</b><span>win rate</span></div>
+              </div>
+              <ul class="donut-leg mono">
+                <li><i style="background:var(--pos)"></i>Wins<b>28</b></li>
+                <li><i style="background:var(--neg)"></i>Losses<b>17</b></li>
+                <li><i style="background:var(--text3)"></i>BE<b>0</b></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cal-panel">
+            <div class="l">Last 14 days</div>
+            <div class="d14-head"><b class="mono pos" data-count>+$647</b><span>7 days traded</span></div>
+            <div class="d14" aria-hidden="true">
+              <span><i class="up" style="--k:0;height:8.9%"></i></span><span><i class="z" style="--k:1"></i></span><span><i class="z" style="--k:2"></i></span><span><i class="dn" style="--k:3;height:20.1%"></i></span><span><i class="up" style="--k:4;height:50%"></i></span><span><i class="up" style="--k:5;height:33.7%"></i></span><span><i class="up" style="--k:6;height:30.2%"></i></span><span><i class="z" style="--k:7"></i></span><span><i class="z" style="--k:8"></i></span><span><i class="z" style="--k:9"></i></span><span><i class="dn" style="--k:10;height:23.4%"></i></span><span><i class="up" style="--k:11;height:72%"></i></span><span><i class="z" style="--k:12"></i></span><span><i class="z" style="--k:13"></i></span>
+            </div>
+            <div class="d14-days mono" aria-hidden="true"><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span><span>W</span><span class="today">T</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-eyebrow">What's inside</div>
+      <h2>Everything a serious journal needs. Nothing it doesn't.</h2>
+      <p>Built by a trader who was tired of spreadsheets that didn't tell the truth.</p>
+    </div>
+    <div class="feat-grid">
+      <a class="feat-card" href="/features/trade-journal.html" data-reveal style="--d:0">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>A full trade journal</h3>
+        <p>Stop loss and take profit with a live R:R preview, plus screenshots, emotion, pattern and lesson tags on every entry — not just a P&amp;L number.</p>
+        <span class="feat-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="feat-card" href="/features/calendar-year-view.html" data-reveal style="--d:1">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="16" x2="9.01" y2="16"/><line x1="15" y1="16" x2="15.01" y2="16"/></svg></div>
+        <h3>Calendar &amp; year view</h3>
+        <p>Every day shaded by its P&amp;L, a weekly total on each row and a full-year view, so a losing streak jumps out before it costs you more.</p>
+        <span class="feat-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="feat-card" href="/features/ai-insights.html" data-reveal style="--d:2">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 17.01"/></svg></div>
+        <h3>automated insights</h3>
+        <p>Cross-references session, pattern and emotion automatically to surface the leak you keep repeating without noticing.</p>
+        <span class="tag">Pro</span>
+        <span class="feat-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="feat-card" href="/features/prop-firm-simulator.html" data-reveal style="--d:0">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <h3>Prop Firm Challenge simulator</h3>
+        <p>Model a funded-account challenge against your own trade history before you risk an entry fee on it for real.</p>
+        <span class="tag">Pro</span>
+        <span class="feat-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <div class="feat-card has-wick" data-reveal style="--d:1">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h3>12 visual trading courses</h3>
+        <p>Risk, sizing, edge, psychology: bite-size, chart-first lessons inside the app, with your progress synced to your account.</p>
+        <span class="feat-wick" aria-hidden="true"><img src="/assets/wick/wick-assis-1x.png" srcset="/assets/wick/wick-assis-1x.png 1x, /assets/wick/wick-assis-2x.png 2x" width="76" height="104" alt="" decoding="async"></span>
+        <span class="tag">Free</span>
+      </div>
+      <a class="feat-card" href="/privacy.html" data-reveal style="--d:2">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Your data stays yours</h3>
+        <p>No ad trackers, no third-party analytics scripts (only anonymous first-party counters, see the Privacy Policy). CSV export is free forever — that's a data-protection right, not a paid feature.</p>
+        <span class="feat-more">Read our privacy policy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="tour" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-eyebrow">See it for yourself</div>
+      <h2>Not a mockup. The actual interface.</h2>
+      <p>Real components, real colors, straight from the app you'll be using.</p>
+    </div>
+  </div>
+  <div class="carousel" id="carousel">
+    <button class="car-arrow left" id="carPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="car-track" id="carTrack">
+
+      <div class="car-slide" data-replay data-idx="0">
+        <div class="car-eyebrow car-eyebrow-row" style="color:var(--accent)">DASHBOARD <span class="mk-period" aria-hidden="true"><i>7D</i><i>30D</i><i>90D</i><i>YTD</i><i class="on">All</i></span></div>
+        <div class="stat-row">
+          <div class="stat-tile kpi-hero"><div class="l">Total P&amp;L</div><div class="v mono pos">+$2,209.00</div><div class="kpi-sub mono"><b>+22.09R</b></div></div>
+          <div class="stat-tile"><div class="l">Win rate</div><div class="v mono">62.2%</div><div class="kpi-delta"><span class="dchip"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3"/></svg>+3.2 pts</span><span class="dvs">vs prior 30d</span></div></div>
+          <div class="stat-tile"><div class="l">Expectancy</div><div class="v mono pos">+0.49R</div><div class="kpi-delta"><span class="dchip"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3"/></svg>+0.08R</span><span class="dvs">vs prior 30d</span></div></div>
+          <div class="stat-tile"><div class="l">Max drawdown</div><div class="v mono neg">−6.92R</div><div class="kpi-delta"><span class="dchip"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>−1.10R</span><span class="dvs">vs prior 30d</span></div></div>
+        </div>
+        <div class="chart-panel" style="margin-top:10px">
+          <div class="cp-head"><div class="l">Equity curve <em>· in $</em></div><div class="cp-legend"><span><i class="lg-peak"></i>Peak <b class="mono">$2,209</b></span><span><i class="lg-dd"></i>Max DD <b class="mono neg">−$692</b></span></div></div>
+          <div class="eq-wrap eq-sm">
+            <div class="eq-y mono" aria-hidden="true"><span style="top:25.6%">$2k</span><span style="top:60.8%">$1k</span><span style="top:96%">$0</span></div>
+            <div class="eq-plot">
+              <svg viewBox="0 0 320 100" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="eqFillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--pos)" stop-opacity=".26"/><stop offset="100%" style="stop-color:var(--pos)" stop-opacity="0"/></linearGradient></defs>
+                <g class="eq-grid"><line x1="0" y1="25.6" x2="320" y2="25.6"/><line x1="0" y1="60.8" x2="320" y2="60.8"/><line x1="0" y1="96" x2="320" y2="96"/></g>
+                <polygon class="eq-dd draw-fill" points="125.2,54.5 248.8,54.5 236.5,62.2 222.6,68.5 208.7,74.9 194.8,78.8 180.9,71.4 167.0,67.1 153.0,64.3 139.1,58.7"/>
+                <line class="eq-peak draw-fill" x1="125.2" y1="54.5" x2="248.8" y2="54.5"/>
+                <polygon class="draw-fill" fill="url(#eqFillA)" points="0.0,96.0 13.9,91.8 27.8,88.6 41.7,82.6 55.7,80.2 69.6,74.5 83.5,70.0 97.4,65.0 111.3,60.1 125.2,54.5 139.1,58.7 153.0,64.3 167.0,67.1 180.9,71.4 194.8,78.8 208.7,74.9 222.6,68.5 236.5,62.2 250.4,53.4 264.3,46.0 278.3,39.0 292.2,31.9 306.1,25.2 320.0,18.2 320,96 0,96"/>
+                <polyline class="eq-path draw-line" pathLength="400" points="0.0,96.0 13.9,91.8 27.8,88.6 41.7,82.6 55.7,80.2 69.6,74.5 83.5,70.0 97.4,65.0 111.3,60.1 125.2,54.5 139.1,58.7 153.0,64.3 167.0,67.1 180.9,71.4 194.8,78.8 208.7,74.9 222.6,68.5 236.5,62.2 250.4,53.4 264.3,46.0 278.3,39.0 292.2,31.9 306.1,25.2 320.0,18.2"/>
+              </svg>
+              <span class="eq-end draw-fill" style="top:18.2%" aria-hidden="true"><b class="mono">$2,209</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="car-caption"><h4>Analytics</h4><p>Pick 7D, 30D, 90D, YTD or All: every tile shows its change vs the prior period, and the equity curve marks your peak and max drawdown.</p></div>
+      </div>
+
+      <div class="car-slide" data-idx="1">
+        <div class="car-eyebrow" style="color:var(--accent-b)">TRADE JOURNAL</div>
+        <div class="trow"><span class="tdate mono">Sep 28</span><span class="tasset">NAS100</span><span class="badge blong">LONG</span><span class="tag-chip">Liquidity sweep</span><span class="badge bwin">WIN</span><span class="tr mono pos">+1.47R</span><span class="tpnl pos">+$147.00</span></div>
+        <div class="trow"><span class="tdate mono">Sep 24</span><span class="tasset">NAS100</span><span class="badge bshort">SHORT</span><span class="tag-chip">Pullback</span><span class="badge bwin">WIN</span><span class="tr mono pos">+2.21R</span><span class="tpnl pos">+$221.00</span></div>
+        <div class="trow"><span class="tdate mono">Sep 24</span><span class="tasset">NAS100</span><span class="badge blong">LONG</span><span class="tag-chip">Trend cont.</span><span class="badge bloss">LOSS</span><span class="tr mono neg">−0.92R</span><span class="tpnl neg">−$92.00</span></div>
+        <div class="trow"><span class="tdate mono">Sep 15</span><span class="tasset">BTCUSD</span><span class="badge bshort">SHORT</span><span class="tag-chip">Opening range</span><span class="badge bwin">WIN</span><span class="tr mono pos">+2.37R</span><span class="tpnl pos">+$237.00</span></div>
+        <div class="trow"><span class="tdate mono">Sep 11</span><span class="tasset">EURUSD</span><span class="badge blong">LONG</span><span class="tag-chip">Breakout</span><span class="badge bloss">LOSS</span><span class="tr mono neg">−1.00R</span><span class="tpnl neg">−$100.00</span></div>
+        <div class="car-caption"><h4>Trade Journal</h4><p>Entry, stop loss and take profit with a live R:R preview, plus setup, emotion, notes and screenshots. On a phone, every trade is a card.</p></div>
+      </div>
+
+      <div class="car-slide" data-idx="2">
+        <div class="car-eyebrow car-eyebrow-row" style="color:var(--accent)">CALENDAR <span class="cal-sum mono">September 2026 · <b class="pos">+$1,422.00</b></span></div>
+        <div class="cal2" aria-label="September 2026, first three weeks">
+          <div class="cal2-h">Mon</div><div class="cal2-h">Tue</div><div class="cal2-h">Wed</div><div class="cal2-h">Thu</div><div class="cal2-h">Fri</div><div class="cal2-h">Sat</div><div class="cal2-h">Sun</div><div class="cal2-h">Week</div>
+          <div class="c2 out"></div><div class="c2"><i>1</i></div><div class="c2 p" style="--a:.34"><i>2</i><b>+$128<s>.00</s></b></div><div class="c2 p" style="--a:.56"><i>3</i><b>+$209<s>.00</s></b></div><div class="c2 n" style="--a:.5"><i>4</i><b>−$100<s>.00</s></b></div><div class="c2 we"><i>5</i></div><div class="c2 we"><i>6</i></div><div class="c2 wk"><i>W1</i><b>+$237<s>.00</s></b></div>
+          <div class="c2 p" style="--a:.24"><i>7</i><b>+$91<s>.00</s></b></div><div class="c2"><i>8</i></div><div class="c2 p" style="--a:.26"><i>9</i><b>+$98<s>.00</s></b></div><div class="c2 p" style="--a:.2"><i>10</i><b>+$74<s>.00</s></b></div><div class="c2 n" style="--a:.5"><i>11</i><b>−$100<s>.00</s></b></div><div class="c2 we"><i>12</i></div><div class="c2 we"><i>13</i></div><div class="c2 wk"><i>W2</i><b>+$163<s>.00</s></b></div>
+          <div class="c2"><i>14</i></div><div class="c2 p" style="--a:1"><i>15</i><b>+$375<s>.00</s></b></div><div class="c2"><i>16</i></div><div class="c2"><i>17</i></div><div class="c2 p" style="--a:.1"><i>18</i><b>+$19<s>.00</s></b></div><div class="c2 we"><i>19</i></div><div class="c2 we"><i>20</i></div><div class="c2 wk"><i>W3</i><b>+$394<s>.00</s></b></div>
+        </div>
+        <div class="car-caption"><h4>Calendar &amp; Year View</h4><p>Each day is shaded by the size of its P&amp;L, with a weekly totals column. Zoom out to the full year in one click.</p></div>
+      </div>
+
+      <div class="car-slide" data-idx="3">
+        <div class="car-eyebrow" style="color:#a78bfa">AUTOMATED INSIGHTS</div>
+        <div class="ai-item">
+          <div class="ai-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div>
+            <div class="ai-item-title">Your reference session: London</div>
+            <div class="ai-item-text">You generate +$1,240 of P&amp;L in London with a 68% win rate over 24 trades.</div>
+            <span class="ai-item-stat">+$1,240 P&amp;L</span><span class="ai-item-stat">WR 68%</span>
+          </div>
+        </div>
+        <div class="ai-item">
+          <div class="ai-item-icon" style="background:var(--neg-bg);color:var(--neg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div>
+            <div class="ai-item-title">REVENGE TRADE: 6 destructive trades</div>
+            <div class="ai-item-text">These 6 trades (9% of your activity) cost you −$612. Mandatory 15-minute pause after every loss.</div>
+            <span class="ai-item-stat">6 trades</span><span class="ai-item-stat">−$612 lost</span>
+          </div>
+        </div>
+        <div class="car-caption"><h4>Automated Insights</h4><p>Cross-references session, pattern and emotion to surface the leak you keep repeating.</p></div>
+      </div>
+
+      <div class="car-slide" data-replay data-idx="4">
+        <div class="car-eyebrow car-eyebrow-row" style="color:var(--accent)">PROP FIRM CHALLENGE · 25K <span class="pf-status"><i></i>On track</span></div>
+        <div class="pf-sub mono"><span>$291 to target · $2,000 room to floor</span><span>Day 81 / 90</span></div>
+        <div class="pf-gauges">
+          <div class="pf-g"><div class="pf-gh"><span>Profit target</span><b class="mono">$2,209 / $2,500 <em>88%</em></b></div><div class="pf-bar"><i class="pos" style="width:88%"></i></div></div>
+          <div class="pf-g"><div class="pf-gh"><span>Daily loss used</span><b class="mono">$0 / $1,000 <em>0%</em></b></div><div class="pf-bar"><i style="width:0"></i></div></div>
+          <div class="pf-g"><div class="pf-gh"><span>Max drawdown used</span><b class="mono">$0 / $2,000 <em>0%</em></b></div><div class="pf-bar"><i style="width:0"></i></div></div>
+        </div>
+        <div class="chart-panel pf-chart">
+          <svg viewBox="0 0 320 76" width="100%" height="76" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="pfFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--pos)" stop-opacity=".22"/><stop offset="100%" style="stop-color:var(--pos)" stop-opacity="0"/></linearGradient></defs>
+            <g class="eq-grid"><line x1="0" y1="43.6" x2="320" y2="43.6"/></g>
+            <line x1="0" y1="7.4" x2="320" y2="7.4" class="pf-target"/>
+            <polyline class="pf-floor" points="0.0,72.6 15.2,70.4 30.5,66.5 45.7,63.9 61.0,60.7 76.2,57.8 91.4,57.8 106.7,56.6 121.9,53.7 137.1,53.7 152.4,53.7 167.6,53.7 182.9,53.7 198.1,53.7 213.3,53.7 228.6,51.1 243.8,49.1 259.0,49.1 274.3,47.1 289.5,45.4 304.8,42.9 320.0,40.6"/>
+            <polygon class="draw-fill" fill="url(#pfFill)" points="0.0,43.6 15.2,41.4 30.5,37.5 45.7,34.9 61.0,31.8 76.2,28.9 91.4,30.0 106.7,27.7 121.9,24.8 137.1,26.5 152.4,28.9 167.6,30.9 182.9,29.1 198.1,27.0 213.3,24.8 228.6,22.2 243.8,20.2 259.0,21.9 274.3,18.2 289.5,16.4 304.8,14.0 320.0,11.7 320,74 0,74"/>
+            <polyline class="eq-path draw-line" pathLength="400" points="0.0,43.6 15.2,41.4 30.5,37.5 45.7,34.9 61.0,31.8 76.2,28.9 91.4,30.0 106.7,27.7 121.9,24.8 137.1,26.5 152.4,28.9 167.6,30.9 182.9,29.1 198.1,27.0 213.3,24.8 228.6,22.2 243.8,20.2 259.0,21.9 274.3,18.2 289.5,16.4 304.8,14.0 320.0,11.7"/>
+          </svg>
+          <div class="pf-leg mono"><span><i class="lg-eq"></i>Equity <b class="pos">+$2,209.00</b></span><span><i class="lg-floor"></i>Floor <b>+$209.00</b></span><span><i class="lg-target"></i>Target <b>+$2,500.00</b></span></div>
+        </div>
+        <div class="car-caption"><h4>Prop Firm Challenge Simulator</h4><p>Gauges for profit target, daily loss and max drawdown, with your equity tracked against a trailing floor. Simulate the challenge before you pay.</p></div>
+      </div>
+
+    </div>
+    <button class="car-arrow right" id="carNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+  <div class="car-dots" id="carDots"></div>
+</section>
+
+
+<section id="devices">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-eyebrow">Desktop &amp; mobile</div>
+      <h2>One journal. Every screen.</h2>
+      <p>Review at your desk, log from your phone. Same account, synced across every device — in the browser or as an app.</p>
+    </div>
+    <div class="dev-tabs" id="devTabs" role="tablist" aria-label="Tradeframe screens" data-reveal style="--d:1">
+      <button type="button" role="tab" id="devTab0" aria-controls="devPanel0" aria-selected="true" tabindex="0">Dashboard</button>
+      <button type="button" role="tab" id="devTab1" aria-controls="devPanel1" aria-selected="false" tabindex="-1">Journal</button>
+      <button type="button" role="tab" id="devTab2" aria-controls="devPanel2" aria-selected="false" tabindex="-1">Calendar</button>
+      <button type="button" role="tab" id="devTab3" aria-controls="devPanel3" aria-selected="false" tabindex="-1">Prop firm</button>
+    </div>
+    <div class="dev-shell" id="devShell" data-reveal style="--d:2">
+      <div class="dev-panel" role="tabpanel" id="devPanel0" aria-labelledby="devTab0">
+        <div class="dev-copy"><div class="dev-kicker">Dashboard</div><h3>Your edge, measured on every screen.</h3><p>Win rate, expectancy, drawdown and the equity curve update the moment a trade is saved. Switch between 7D, 30D, 90D, YTD and All to see how each number moved.</p><ul class="dev-list"><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Stats in dollars and in R-multiples</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Period selector with change vs the prior period</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Equity curve that marks your peak and drawdowns</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Synced live between computer and phone</li></ul></div>
+        <div class="dev-stage" data-replay><div class="dev-toast" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>NAS100 +$147.00 · synced just now</div><div class="dev-laptop"><div class="dev-lid"><div class="dev-glass"><div class="dev-browser"><div class="dev-bbar" aria-hidden="true"><i></i><i></i><i></i><div class="dev-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>tradeframe.web.app/app</div></div><div class="dev-shots"><img class="is-dark" src="/assets/showcase/desk-dashboard-dark.webp" width="1600" height="1000" alt="Tradeframe dashboard on desktop: total P&L, win rate, expectancy, P&L by asset and a rising equity curve" loading="lazy" decoding="async"><img class="is-light" src="/assets/showcase/desk-dashboard-light.webp" width="1600" height="1000" alt="Tradeframe dashboard on desktop: total P&L, win rate, expectancy, P&L by asset and a rising equity curve" loading="lazy" decoding="async"></div></div></div></div><div class="dev-lbase" aria-hidden="true"></div></div><div class="dev-phone"><div class="dev-bezel"><div class="dev-screen"><div class="dev-island" aria-hidden="true"></div><div class="dev-status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.4-1.5A10.4 10.4 0 0 0 8 .3 10.4 10.4 0 0 0 .6 3.3L2 4.8a8.3 8.3 0 0 1 6-2.4Zm0 4.2c1.2 0 2.3.5 3.1 1.2l1.4-1.5A6.4 6.4 0 0 0 8 4.5a6.4 6.4 0 0 0-4.5 1.8l1.4 1.5A4.3 4.3 0 0 1 8 6.6Zm0 2.3-1.8 1.9L8 12.7l1.8-1.9A2.6 2.6 0 0 0 8 8.9Z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.3" y="2.3" width="17.6" height="7.4" rx="1.8" fill="currentColor"/><path d="M25 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8Z" fill="currentColor" fill-opacity=".45"/></svg></span></div><div class="dev-shots"><img class="is-dark" src="/assets/showcase/phone-dashboard-dark.webp" width="780" height="1688" alt="Tradeframe dashboard on a phone: total P&L, win rate, expectancy and equity curve" loading="lazy" decoding="async"><img class="is-light" src="/assets/showcase/phone-dashboard-light.webp" width="780" height="1688" alt="Tradeframe dashboard on a phone: total P&L, win rate, expectancy and equity curve" loading="lazy" decoding="async"></div></div></div></div></div>
+      </div>
+      <div class="dev-panel" role="tabpanel" id="devPanel1" aria-labelledby="devTab1" hidden>
+        <div class="dev-copy"><div class="dev-kicker">Trade journal</div><h3>Every trade, logged and searchable.</h3><p>Entry, stop loss, take profit, size, setup and emotion for every position, with a live R:R preview. Filter the history on desktop; on a phone it becomes a list of cards, with a central + to log the next trade.</p><ul class="dev-list"><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Stop loss and take profit with a live R:R preview</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Filter, search, or jump anywhere with Ctrl+K</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Install it on Android, iPhone or desktop — or stay in the browser</li></ul></div>
+        <div class="dev-stage" data-replay><div class="dev-toast" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 17.01"/></svg>Trade saved on phone · synced</div><div class="dev-laptop"><div class="dev-lid"><div class="dev-glass"><div class="dev-browser"><div class="dev-bbar" aria-hidden="true"><i></i><i></i><i></i><div class="dev-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>tradeframe.web.app/app</div></div><div class="dev-shots"><img class="is-dark" src="/assets/showcase/desk-journal-dark.webp" width="1600" height="1000" alt="Tradeframe trade journal on desktop: a filterable table of trades with P&L, R-multiple, session, setup and emotion" loading="lazy" decoding="async"><img class="is-light" src="/assets/showcase/desk-journal-light.webp" width="1600" height="1000" alt="Tradeframe trade journal on desktop: a filterable table of trades with P&L, R-multiple, session, setup and emotion" loading="lazy" decoding="async"></div></div></div></div><div class="dev-lbase" aria-hidden="true"></div></div><div class="dev-phone"><div class="dev-bezel"><div class="dev-screen"><div class="dev-island" aria-hidden="true"></div><div class="dev-status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.4-1.5A10.4 10.4 0 0 0 8 .3 10.4 10.4 0 0 0 .6 3.3L2 4.8a8.3 8.3 0 0 1 6-2.4Zm0 4.2c1.2 0 2.3.5 3.1 1.2l1.4-1.5A6.4 6.4 0 0 0 8 4.5a6.4 6.4 0 0 0-4.5 1.8l1.4 1.5A4.3 4.3 0 0 1 8 6.6Zm0 2.3-1.8 1.9L8 12.7l1.8-1.9A2.6 2.6 0 0 0 8 8.9Z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.3" y="2.3" width="17.6" height="7.4" rx="1.8" fill="currentColor"/><path d="M25 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8Z" fill="currentColor" fill-opacity=".45"/></svg></span></div><div class="dev-shots"><img class="is-dark" src="/assets/showcase/phone-journal-dark.webp" width="780" height="1688" alt="Tradeframe trade journal on a phone: filters and a list of recent trades" loading="lazy" decoding="async"><img class="is-light" src="/assets/showcase/phone-journal-light.webp" width="780" height="1688" alt="Tradeframe trade journal on a phone: filters and a list of recent trades" loading="lazy" decoding="async"></div></div></div></div></div>
+      </div>
+      <div class="dev-panel" role="tabpanel" id="devPanel2" aria-labelledby="devTab2" hidden>
+        <div class="dev-copy"><div class="dev-kicker">Calendar &amp; year view</div><h3>Your month, read in one glance.</h3><p>Every trading day is shaded by the size of its P&amp;L and each week ends with its total, so a hot streak or a slow bleed jumps out. Zoom out to the full year, or tap any day to see its trades.</p><ul class="dev-list"><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Days shaded by P&amp;L size, green or red</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Weekly totals column, plus a year view</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Tap a day to open every trade in it</li></ul></div>
+        <div class="dev-stage" data-replay><div class="dev-toast" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>September · +$1,422.00 · 12 green days</div><div class="dev-laptop"><div class="dev-lid"><div class="dev-glass"><div class="dev-browser"><div class="dev-bbar" aria-hidden="true"><i></i><i></i><i></i><div class="dev-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>tradeframe.web.app/app</div></div><div class="dev-shots"><img class="is-dark" src="/assets/showcase/desk-calendar-dark.webp" width="1600" height="1000" alt="Tradeframe calendar on desktop: September with each trading day colored green or red by its P&L" loading="lazy" decoding="async"><img class="is-light" src="/assets/showcase/desk-calendar-light.webp" width="1600" height="1000" alt="Tradeframe calendar on desktop: September with each trading day colored green or red by its P&L" loading="lazy" decoding="async"></div></div></div></div><div class="dev-lbase" aria-hidden="true"></div></div><div class="dev-phone"><div class="dev-bezel"><div class="dev-screen"><div class="dev-island" aria-hidden="true"></div><div class="dev-status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.4-1.5A10.4 10.4 0 0 0 8 .3 10.4 10.4 0 0 0 .6 3.3L2 4.8a8.3 8.3 0 0 1 6-2.4Zm0 4.2c1.2 0 2.3.5 3.1 1.2l1.4-1.5A6.4 6.4 0 0 0 8 4.5a6.4 6.4 0 0 0-4.5 1.8l1.4 1.5A4.3 4.3 0 0 1 8 6.6Zm0 2.3-1.8 1.9L8 12.7l1.8-1.9A2.6 2.6 0 0 0 8 8.9Z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.3" y="2.3" width="17.6" height="7.4" rx="1.8" fill="currentColor"/><path d="M25 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8Z" fill="currentColor" fill-opacity=".45"/></svg></span></div><div class="dev-shots"><img class="is-dark" src="/assets/showcase/phone-calendar-dark.webp" width="780" height="1688" alt="Tradeframe calendar on a phone: the month grid with daily P&L" loading="lazy" decoding="async"><img class="is-light" src="/assets/showcase/phone-calendar-light.webp" width="780" height="1688" alt="Tradeframe calendar on a phone: the month grid with daily P&L" loading="lazy" decoding="async"></div></div></div></div></div>
+      </div>
+      <div class="dev-panel" role="tabpanel" id="devPanel3" aria-labelledby="devTab3" hidden>
+        <div class="dev-copy"><div class="dev-kicker">Prop firm simulator · Pro</div><h3>Know your odds before you pay the fee.</h3><p>Run thousands of simulated challenges on your own win rate, R:R and risk per trade, against the firm's profit target, max drawdown and daily loss rules. Then track the live challenge on your phone.</p><ul class="dev-list"><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Pass rate from your real journal stats</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Profit target, daily loss and drawdown gauges</li><li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Equity tracked against the drawdown floor</li></ul></div>
+        <div class="dev-stage" data-replay><div class="dev-toast" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Pass rate 90% · 3,000 simulated runs</div><div class="dev-laptop"><div class="dev-lid"><div class="dev-glass"><div class="dev-browser"><div class="dev-bbar" aria-hidden="true"><i></i><i></i><i></i><div class="dev-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>tradeframe.web.app/app</div></div><div class="dev-shots"><img class="is-dark" src="/assets/showcase/desk-propfirm-dark.webp" width="1600" height="1000" alt="Tradeframe prop firm simulator on desktop: 3,000 Monte Carlo challenge paths and a 90% pass rate" loading="lazy" decoding="async"><img class="is-light" src="/assets/showcase/desk-propfirm-light.webp" width="1600" height="1000" alt="Tradeframe prop firm simulator on desktop: 3,000 Monte Carlo challenge paths and a 90% pass rate" loading="lazy" decoding="async"></div></div></div></div><div class="dev-lbase" aria-hidden="true"></div></div><div class="dev-phone"><div class="dev-bezel"><div class="dev-screen"><div class="dev-island" aria-hidden="true"></div><div class="dev-status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.4-1.5A10.4 10.4 0 0 0 8 .3 10.4 10.4 0 0 0 .6 3.3L2 4.8a8.3 8.3 0 0 1 6-2.4Zm0 4.2c1.2 0 2.3.5 3.1 1.2l1.4-1.5A6.4 6.4 0 0 0 8 4.5a6.4 6.4 0 0 0-4.5 1.8l1.4 1.5A4.3 4.3 0 0 1 8 6.6Zm0 2.3-1.8 1.9L8 12.7l1.8-1.9A2.6 2.6 0 0 0 8 8.9Z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.3" y="2.3" width="17.6" height="7.4" rx="1.8" fill="currentColor"/><path d="M25 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8Z" fill="currentColor" fill-opacity=".45"/></svg></span></div><div class="dev-shots"><img class="is-dark" src="/assets/showcase/phone-propfirm-dark.webp" width="780" height="1688" alt="Tradeframe challenge progress on a phone: current P&L, profit target and drawdown floor" loading="lazy" decoding="async"><img class="is-light" src="/assets/showcase/phone-propfirm-light.webp" width="780" height="1688" alt="Tradeframe challenge progress on a phone: current P&L, profit target and drawdown floor" loading="lazy" decoding="async"></div></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="how" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-eyebrow">How it works</div>
+      <h2>Three steps between a trade and knowing why it happened.</h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal style="--d:0"><span class="step-num">01</span><h3>Log the trade</h3><p>Entry, stop, target, size, pattern, emotion — the R:R previews as you type. Press N, or the + on your phone, and it is logged in under 30 seconds.</p></div>
+      <div class="step" data-reveal style="--d:1"><span class="step-num">02</span><h3>Let the dashboard talk</h3><p>Pick 7D, 30D, 90D, YTD or All. Win rate, expectancy, drawdown and R:R update instantly, sliced by session, asset or pattern.</p></div>
+      <div class="step" data-reveal style="--d:2"><span class="step-num">03</span><h3>Fix the leak</h3><p>See exactly which setup, session or mental state is costing you money — and stop feeding it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-eyebrow">Pricing</div>
+      <h2>Start free. Stay free if that's all you need.</h2>
+      <p>A free trading journal — no credit card to start, no trial countdown.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card" data-reveal>
+        <div class="pname">Free</div>
+        <div class="ptag">For as long as you want</div>
+        <div class="pamount">$0</div>
+        <ul class="plist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Full dashboard, fully charted</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Dashboard, calendar &amp; stats</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>CSV export, always free</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>12 in-app trading courses</li>
+        </ul>
+        <a class="btn btn-ghost" style="width:100%;justify-content:center" href="/app.html?auth=signup">Start free</a>
+      </div>
+      <div class="price-card hl" data-reveal style="--d:1">
+        <span class="price-wick" aria-hidden="true"><img src="/assets/wick/wick-bord-1x.png" srcset="/assets/wick/wick-bord-1x.png 1x, /assets/wick/wick-bord-2x.png 2x" width="54" height="83" alt="" decoding="async"></span>
+        <div class="pname">Pro <span class="badge-soon">Coming soon</span></div>
+        <div class="ptag">For traders who want more</div>
+        <div class="pamount">TBD</div>
+        <ul class="plist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Automated insights</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Prop Firm Challenge simulator</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Import trades (CSV / JSON)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Pre-trade checklist</li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%;justify-content:center" href="/app.html?auth=signup">Start free, upgrade later</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text2);font-size:14px;margin-top:22px">Want Pro for free? <strong style="color:var(--text)">Invite 3 friends</strong> with your personal link and unlock a month of Pro — no card needed.</p>
+  </div>
+</section>
+
+<section id="app" aria-labelledby="app-title" data-install>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-eyebrow">Get the app</div>
+      <h2 id="app-title">Your journal, one tap away.</h2>
+      <p>Install Tradeframe on your phone or your computer. It opens in its own window with its own icon, stays synced with your account, and costs nothing.</p>
+    </div>
+    <div class="app-actions" data-install-actions hidden>
+      <button type="button" class="btn btn-primary btn-lg" data-install-btn hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-install-label>Install app</span></button>
+      <a class="btn btn-ghost btn-lg" href="https://github.com/Dastinio28/tradeframe-android/releases/latest/download/tradeframe.apk" rel="noopener" data-install-apk hidden>Download APK</a>
+    </div>
+    <p class="app-note" data-install-note aria-live="polite" data-reveal>Pick your device for the steps. Free, no store account needed.</p>
+    <ul class="app-grid" aria-label="How to install Tradeframe">
+      <li class="app-card" data-dev="android" data-reveal style="--d:0">
+        <div class="app-card-head"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><h3>Android</h3><span class="app-you" data-you hidden>This device</span></div>
+        <ol class="app-steps">
+          <li>Open tradeframe.web.app in <b>Chrome</b> and tap the menu <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></li>
+          <li>Choose <b>Install app</b> or <b>Add to Home screen</b></li>
+        </ol>
+        <a class="app-apk" href="https://github.com/Dastinio28/tradeframe-android/releases/latest/download/tradeframe.apk" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Or download the Android app <small>(APK, 8.6 MB)</small></a>
+      </li>
+      <li class="app-card" data-dev="ios" data-reveal style="--d:1">
+        <div class="app-card-head"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="10" y1="5" x2="14" y2="5"/></svg></span><h3>iPhone and iPad</h3><span class="app-you" data-you hidden>This device</span></div>
+        <ol class="app-steps">
+          <li>Open tradeframe.web.app in <b>Safari</b></li>
+          <li>Tap <b>Share</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></li>
+          <li>Choose <b>Add to Home Screen</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>, then <b>Add</b></li>
+        </ol>
+      </li>
+      <li class="app-card" data-dev="desktop" data-reveal style="--d:2">
+        <div class="app-card-head"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><h3>Computer</h3><span class="app-you" data-you hidden>This device</span></div>
+        <ol class="app-steps">
+          <li>In <b>Chrome</b> or <b>Edge</b>, click the install icon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="9 9 12 12 15 9"/><line x1="12" y1="5" x2="12" y2="12"/><line x1="8" y1="21" x2="16" y2="21"/></svg> at the right of the address bar</li>
+          <li>Or open the browser menu and choose <b>Install Tradeframe</b></li>
+        </ol>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sec-eyebrow">FAQ</div>
+      <h2>Questions traders actually ask.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" data-reveal style="--d:0" open>
+        <summary>Is my trading data private?<span class="faq-plus"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-a">Yes. Your trades live in your own account, isolated from every other user at the database level. No ad trackers, no third-party analytics, nothing sold to third parties — Tradeframe makes money from subscriptions, not from your data.</div>
+      </details>
+      <details class="faq-item" data-reveal style="--d:1">
+        <summary>Is the free plan really free forever?<span class="faq-plus"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-a">Yes — the full dashboard, calendar and stats, no credit card and no trial countdown. CSV export is never gated behind a paywall, even on the free plan; your data is always yours to take out.</div>
+      </details>
+      <details class="faq-item" data-reveal style="--d:1">
+        <summary>What does the free trading journal include?<span class="faq-plus"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-a">The free plan covers the trade journal (tags, notes, screenshots, emotions), the live dashboard (win rate, expectancy, drawdown, equity curve), R-multiple tracking, the calendar and year view, advanced statistics, custom risk rules, multiple accounts and CSV export. Pro adds automated insights, the prop firm simulator, trade import and the pre-trade checklist.</div>
+      </details>
+      <details class="faq-item" data-reveal style="--d:1">
+        <summary>Do I need a credit card to sign up?<span class="faq-plus"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-a">No. You create an account with an email or a Google account and start logging trades straight away. There is no card to enter and no trial that turns into a charge.</div>
+      </details>
+      <details class="faq-item" data-reveal style="--d:2">
+        <summary>Does Tradeframe connect directly to my broker?<span class="faq-plus"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-a">Not yet. Today you log trades manually or import them from a CSV/JSON export (Pro). Direct broker sync is on the roadmap but not live — we'd rather ship it right than promise it early.</div>
+      </details>
+      <details class="faq-item" data-reveal style="--d:4">
+        <summary>Can I use it to prep for a prop firm challenge?<span class="faq-plus"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-a">Yes — the Prop Firm Challenge simulator (Pro) lets you pressure-test a challenge's rules against your own trading history before you pay the entry fee.</div>
+      </details>
+      <details class="faq-item" data-reveal style="--d:4">
+        <summary>Does it work on mobile?<span class="faq-plus"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-a">Yes. In a phone browser you get a bottom tab bar with a central + to log a trade, the journal as cards, and the dashboard and calendar sized for the small screen. You can also install it: download the Android app (APK), or add Tradeframe to your home screen on iPhone, Android or your computer — free, no store account needed. <a href="#app" style="color:var(--accent);font-weight:700">See how to get the app</a>.</div>
+      </details>
+      <details class="faq-item" data-reveal style="--d:4">
+        <summary>How do I get a free month of Pro?<span class="faq-plus"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+        <div class="faq-a">Open "Invite friends" in the app to get your personal link. Every 3 friends who create an account with it and confirm their email add one month of Pro to your account — months stack, up to 12.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <a class="brand" href="/" aria-label="Tradeframe home" data-home style="font-size:15px"><span class="brand-badge" style="width:26px;height:26px;font-size:13px">T</span>Tradeframe</a>
+      <div class="foot-links">
+        <a href="/about.html">About</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/delete-account">Delete account</a>
+        <a href="/legal.html">Legal Notice</a>
+        <a href="#app" data-app-link>Get the app</a>
+        <a href="https://www.instagram.com/tradeframe.trading/" target="_blank" rel="noopener">Instagram</a>
+        <a href="/app.html?auth=signin">Sign in</a>
+      </div>
+    </div>
+    <p class="foot-note">Tradeframe is a personal trading journal for informational and record-keeping use only. It is not investment, financial or tax advice and gives no trade recommendations. Simulations and statistics are illustrative, not a prediction of results. Trading leveraged products carries a high risk of losing money. © 2026 Tradeframe.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Hero build: CSS animates the pieces (see .is-building), JS counts the numbers up in
+  // step with each tile's pop. Final text is always restored exactly as authored.
+  // A click on the mockup replays the whole build (the replay helper sends tf:replay).
+  var stage=document.querySelector('.tilt-stage'),card=document.getElementById('mockup');
+  if(!stage||!card)return;
+  var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  var nums=Array.prototype.slice.call(card.querySelectorAll('[data-count]')).map(function(el){
+    var t=el.textContent,m=/^([^\d]*)([\d,]*\.?\d+)(.*)$/.exec(t);
+    if(!m)return null;
+    var raw=m[2],dec=raw.indexOf('.')<0?0:raw.length-raw.indexOf('.')-1;
+    var tile=el.closest('.stat-tile'),k=tile?parseFloat(tile.style.getPropertyValue('--k'))||0:0;
+    // start with the tile's pop; the donut number runs with the arc sweep
+    return {el:el,text:t,pre:m[1],post:m[3],val:parseFloat(raw.replace(/,/g,'')),dec:dec,sep:raw.indexOf(',')>=0,
+      delay:tile?280+k*90:1050,dur:tile?1100:1200};
+  }).filter(Boolean);
+  function fmt(n,v){
+    var s=v.toFixed(n.dec);
+    if(n.sep){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}
+    return n.pre+s+n.post;
+  }
+  var raf=0,t0=0,safety=0;
+  function finish(){clearTimeout(safety);stage.classList.remove('is-counting');if(raf)cancelAnimationFrame(raf);raf=0;nums.forEach(function(n){n.shown=n.text;n.el.textContent=n.text;});}
+  function tick(now){
+    var t=now-t0,busy=false;
+    nums.forEach(function(n){
+      var p=Math.min(1,Math.max(0,(t-n.delay)/n.dur));
+      if(p<1)busy=true;
+      var str=p>=1?n.text:fmt(n,n.val*(1-Math.pow(1-p,3)));
+      if(str!==n.shown){n.shown=str;n.el.textContent=str;}
+    });
+    raf=busy?requestAnimationFrame(tick):0;
+    if(!busy)stage.classList.remove('is-counting');
+  }
+  function build(restart){
+    if(mq&&mq.matches){stage.classList.remove('is-building');finish();return;}
+    if(restart){
+      stage.classList.remove('is-building');void stage.offsetWidth;stage.classList.add('is-building');
+      replayDrawAnim(stage);// same animation name in both states: restart it explicitly
+    }
+    if(raf)cancelAnimationFrame(raf);
+    nums.forEach(function(n){n.shown=fmt(n,0);n.el.textContent=n.shown;});
+    stage.classList.add('is-counting');
+    t0=performance.now();raf=requestAnimationFrame(tick);
+    // If frames stall (throttled tab), still land on the exact final text.
+    clearTimeout(safety);safety=setTimeout(finish,3000);
+  }
+  card.addEventListener('tf:replay',function(e){e.preventDefault();build(true);});
+  // Background tab / print: never leave a half-counted number behind.
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')finish();});
+  window.addEventListener('beforeprint',finish);
+  build(false);
+})();
+// Used by the product-tour carousel (replay whenever a slide becomes the active
+// one) — resets the CSS draw/fade-in animations on the equity-curve SVGs so they
+// run again. Click/tap replays everywhere else go through the [data-replay] helper.
+function replayDrawAnim(root){
+  if(!root)return;
+  var els=root.querySelectorAll('.draw-line,.draw-fill'),i;
+  if(!els.length)return;
+  // Batch: write all, force ONE reflow, then clear all (no read/write thrash per element).
+  for(i=0;i<els.length;i++)els[i].style.animation='none';
+  void root.offsetWidth;
+  for(i=0;i<els.length;i++)els[i].style.animation='';
+}
+(function(){
+  // Subtle pointer-follow 3D tilt on the hero mockup — disabled for touch/reduced-motion.
+  // Pointer moves are coalesced into one rAF write; the stage rect is measured once per
+  // hover (and on scroll/resize), never on every mousemove.
+  var stage=document.querySelector('.tilt-stage'),card=document.getElementById('mockup');
+  if(!stage||!card)return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+  var rect=null,raf=0,px=0,py=0;
+  function measure(){rect=stage.getBoundingClientRect();}
+  function apply(){raf=0;card.style.transform='rotateY('+(px*10).toFixed(2)+'deg) rotateX('+(py*-10).toFixed(2)+'deg) translateZ(0)';}
+  stage.addEventListener('mouseenter',function(){measure();card.style.transition='transform .25s var(--ease)';});
+  stage.addEventListener('mousemove',function(e){
+    if(!rect)measure();
+    px=(e.clientX-rect.left)/rect.width-0.5;py=(e.clientY-rect.top)/rect.height-0.5;
+    if(!raf)raf=requestAnimationFrame(apply);
+  });
+  stage.addEventListener('mouseleave',function(){
+    if(raf){cancelAnimationFrame(raf);raf=0;}
+    rect=null;card.style.transition='';card.style.transform='';
+  });
+  window.addEventListener('scroll',function(){rect=null;},{passive:true});
+  window.addEventListener('resize',function(){rect=null;},{passive:true});
+})();
+(function(){
+  // Coverflow carousel: center slide full-size, neighbors scaled/dimmed and
+  // stacked behind it. Works for any slide count, wraps both directions.
+  var track=document.getElementById('carTrack');
+  if(!track)return;
+  var slides=Array.prototype.slice.call(track.querySelectorAll('.car-slide'));
+  var dotsWrap=document.getElementById('carDots');
+  var n=slides.length, cur=0, timer=null;
+  if(!n||!dotsWrap)return;
+
+  slides.forEach(function(s,i){
+    var d=document.createElement('button');
+    d.type='button';
+    d.className='car-dot';
+    d.setAttribute('aria-label','Go to slide '+(i+1)+' of '+n);
+    dotsWrap.appendChild(d);
+  });
+  var dots=Array.prototype.slice.call(dotsWrap.children);
+
+  function render(){
+    slides.forEach(function(s,i){
+      var off=i-cur;
+      if(off>n/2)off-=n; if(off<-n/2)off+=n;
+      var abs=Math.abs(off);
+      s.style.transform='translateX(-50%) translateX('+(off*66)+'%) scale('+(1-abs*0.16)+')';
+      s.style.opacity=abs>1?0:String(1-abs*0.55);
+      s.style.zIndex=String(10-abs);
+      s.classList.toggle('is-dim',off!==0);
+      s.style.visibility=abs>1?'hidden':'visible';
+      s.style.pointerEvents=off===0?'auto':'none';
+      s.setAttribute('aria-hidden',off===0?'false':'true');
+    });
+    dots.forEach(function(d,i){
+      d.classList.toggle('active',i===cur);
+      if(i===cur)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');
+    });
+  }
+  function go(i){cur=((i%n)+n)%n;render();replayDrawAnim(slides[cur]);}
+  function next(){go(cur+1);}
+  function prev(){go(cur-1);}
+
+  document.getElementById('carNext').addEventListener('click',next);
+  document.getElementById('carPrev').addEventListener('click',prev);
+  dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);});});
+
+  // Light autoplay, honoring reduced-motion. Hovering the carousel does NOT
+  // pause it — only a click does, and each click adds 10s on top of any pause
+  // already running (rather than just resetting to a flat 10s), so mashing
+  // the arrows keeps it parked for as long as the user is actively browsing.
+  // It also only ticks while the carousel is on screen and the tab is visible,
+  // so it never burns CPU (or skips ahead unseen) in a background tab.
+  var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var resumeTimeout=null,pauseUntil=0,inView=!('IntersectionObserver' in window);
+  function canRun(){return !reduceMotion&&inView&&document.visibilityState==='visible'&&Date.now()>=pauseUntil;}
+  function stopTimer(){clearInterval(timer);timer=null;}
+  function startTimer(){if(timer||!canRun())return;timer=setInterval(next,5000);}
+  function extendPause(){
+    stopTimer();
+    clearTimeout(resumeTimeout);
+    if(reduceMotion)return;
+    var now=Date.now();
+    pauseUntil=Math.max(pauseUntil,now)+10000;
+    resumeTimeout=setTimeout(startTimer,pauseUntil-now+20);
+  }
+  var carousel=document.getElementById('carousel');
+  carousel.addEventListener('click',extendPause);
+  dotsWrap.addEventListener('click',function(e){if(e.target.closest('.car-dot'))extendPause();});
+
+  // Keyboard: arrow keys move the carousel when focus is anywhere inside it.
+  carousel.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();next();extendPause();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();prev();extendPause();}
+  });
+  dotsWrap.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.key==='ArrowRight'?next():prev();extendPause();dots[cur].focus();}
+  });
+
+  // Swipe on touch devices — horizontal intent only, so a vertical page scroll that
+  // drifts sideways never flips the slide.
+  var touchX=null,touchY=null;
+  track.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;},{passive:true});
+  track.addEventListener('touchend',function(e){
+    if(touchX===null)return;
+    var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){dx<0?next():prev();extendPause();}
+    touchX=touchY=null;
+  },{passive:true});
+  track.addEventListener('touchcancel',function(){touchX=touchY=null;},{passive:true});
+
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')startTimer();else stopTimer();});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      inView=es[es.length-1].isIntersecting;
+      if(inView)startTimer();else stopTimer();
+    },{threshold:0.25}).observe(carousel);
+  }
+
+  render();
+  startTimer();
+})();
+(function(){
+  // Reviews marquee: clone the card set once so the track can loop seamlessly
+  // (translate exactly -50% then jump back unnoticed), and size the scroll
+  // duration to the content so it always reads as a steady, unhurried drift —
+  // never a fixed-duration animation that speeds up if more reviews are added.
+  var track=document.getElementById('reviewTrack');
+  if(!track)return;
+  var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion)return;
+  Array.prototype.slice.call(track.children).forEach(function(c){
+    var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');track.appendChild(k);
+  });
+  var pxPerSecond=36,lastW=0,rz=0;
+  function setDuration(){
+    rz=0;var w=track.scrollWidth;
+    if(w&&w!==lastW){lastW=w;track.style.animationDuration=(w/2/pxPerSecond)+'s';}
+  }
+  track.classList.add('anim');
+  setDuration();
+  // Width only changes at card breakpoints: measure at most once per frame on resize.
+  window.addEventListener('resize',function(){if(!rz)rz=requestAnimationFrame(setDuration);},{passive:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setDuration);
+  // Pause the drift while it is off screen.
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      track.classList.toggle('paused',!es[es.length-1].isIntersecting);
+    }).observe(track.parentNode);
+  }
+})();
+(function(){
+  // Mobile hamburger drawer — mirrors the desktop mega-menu's links since
+  // nav-links (including the Features hover panel) is hidden under 860px.
+  // Locks page scroll while open, closes on Esc / link tap / resize to desktop / bfcache
+  // restore, and starts right under the real nav height (measured, not hard-coded).
+  var btn=document.getElementById('navBurger'),drawer=document.getElementById('mobileDrawer');
+  var nav=document.querySelector('.nav');
+  if(!btn||!drawer)return;
+  function syncNavH(){if(nav)document.documentElement.style.setProperty('--nav-h',Math.round(nav.getBoundingClientRect().height)+'px');}
+  function isOpen(){return drawer.classList.contains('open');}
+  function open(){
+    syncNavH();
+    drawer.classList.add('open');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Close menu');
+    document.body.classList.add('nav-locked');
+    drawer.scrollTop=0;
+  }
+  function close(focusBtn){
+    if(!isOpen())return;
+    drawer.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Menu');
+    document.body.classList.remove('nav-locked');
+    if(focusBtn)btn.focus();
+  }
+  btn.addEventListener('click',function(){isOpen()?close():open();});
+  drawer.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen())close(true);});
+  var mq=window.matchMedia&&window.matchMedia('(min-width: 861px)');
+  function onMq(){if(mq.matches)close();}
+  if(mq){if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);}
+  window.addEventListener('pageshow',function(e){if(e.persisted)close();});
+  window.addEventListener('resize',function(){if(isOpen())syncNavH();},{passive:true});
+  syncNavH();
+})();
+(function(){
+  // Desktop mega-menu: Esc closes it (it is opened by hover/focus-within), and it stays
+  // closed until the pointer leaves or focus moves elsewhere.
+  var wrap=document.querySelector('.mega-wrap');
+  if(!wrap)return;
+  wrap.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    wrap.classList.add('mega-closed');
+    if(wrap.contains(document.activeElement)&&document.activeElement!==wrap)wrap.focus();
+  });
+  wrap.addEventListener('mouseleave',function(){wrap.classList.remove('mega-closed');});
+  wrap.addEventListener('focusout',function(e){if(!wrap.contains(e.relatedTarget))wrap.classList.remove('mega-closed');});
+  wrap.addEventListener('mouseenter',function(){wrap.classList.remove('mega-closed');});
+})();
+(function(){
+  // Follow theme changes made elsewhere (the app in another tab, or the OS setting when
+  // no explicit choice is stored) without a reload — transitions are suppressed for one
+  // frame so every surface flips at once instead of fading at different speeds.
+  var root=document.documentElement,meta=document.querySelector('meta[name=theme-color]');
+  function apply(t){
+    if((root.getAttribute('data-theme')||'dark')===t)return;
+    var st=document.createElement('style');
+    st.textContent='*,*::before,*::after{transition:none!important}';
+    document.head.appendChild(st);
+    if(t==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
+    if(meta)meta.setAttribute('content',t==='light'?'#f4f6f9':'#0d0f15');
+    void root.offsetWidth;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){st.remove();});});
+  }
+  function stored(){try{return localStorage.getItem('tf_theme');}catch(e){return null;}}
+  var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)');
+  function sync(){var t=stored();if(t!=='light'&&t!=='dark')t=mq&&mq.matches?'light':'dark';apply(t);}
+  if(mq){if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);}
+  window.addEventListener('storage',function(e){if(e.key==='tf_theme')sync();});
+})();
+</script>
+<script>
+(function(){
+  // Desktop & mobile showcase: segmented tabs with a sliding pill. Each panel
+  // replays its entrance (copy, browser, phone, toast) when shown.
+  // Gentle auto-advance only while the section is on screen, paused on
+  // hover/focus, stopped for good once the visitor picks a tab themselves.
+  var list=document.getElementById('devTabs'),shell=document.getElementById('devShell');
+  if(!list||!shell)return;
+  var tabs=Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur=0,user=false,inView=false,hold=false,last=Date.now(),seen=false;
+  function select(idx,focus){
+    cur=idx;last=Date.now();
+    tabs.forEach(function(t,i){
+      var on=i===idx,panel=panels[i];
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+      panel.hidden=!on;
+      if(on){panel.classList.remove('is-entering');void panel.offsetWidth;panel.classList.add('is-entering');}
+    });
+    list.style.setProperty('--i',idx);
+    if(focus)tabs[idx].focus();
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){user=true;if(i!==cur)select(i);});});
+  list.addEventListener('keydown',function(e){
+    var n=tabs.length,idx=null;
+    if(e.key==='ArrowRight')idx=(cur+1)%n;
+    else if(e.key==='ArrowLeft')idx=(cur-1+n)%n;
+    else if(e.key==='Home')idx=0;
+    else if(e.key==='End')idx=n-1;
+    if(idx===null)return;
+    e.preventDefault();user=true;select(idx,true);
+  });
+  // Off screen: the toast's endless float is paused (class read by CSS).
+  // Near screen (~one viewport ahead): the screenshots actually displayed (theme pair; the
+  // laptop's are display:none on phones and are skipped) are fetched and decoded off the
+  // main thread, the visible tab first, so the entrance never starts on an undecoded image.
+  var section=document.getElementById('devices');
+  if(section&&'IntersectionObserver' in window){
+    section.classList.add('is-off');
+    new IntersectionObserver(function(es){section.classList.toggle('is-off',!es[es.length-1].isIntersecting);}).observe(section);
+    var warm=new IntersectionObserver(function(es){
+      if(!es[es.length-1].isIntersecting)return;
+      warm.disconnect();
+      var order=[panels[cur]].concat(panels.filter(function(p,i){return i!==cur;}));
+      order.forEach(function(p){
+        Array.prototype.forEach.call(p.querySelectorAll('.dev-shots img'),function(im){
+          if(im.offsetParent===null)return;
+          im.loading='eager';
+          if(im.decode)im.decode().catch(function(){});
+        });
+      });
+    },{rootMargin:'100% 0px'});
+    warm.observe(section);
+  }
+  if(reduce||!('IntersectionObserver' in window))return;
+  [list,shell].forEach(function(el){
+    el.addEventListener('mouseenter',function(){hold=true;});
+    el.addEventListener('mouseleave',function(){hold=false;last=Date.now();});
+    el.addEventListener('focusin',function(){hold=true;});
+    el.addEventListener('focusout',function(){hold=false;last=Date.now();});
+  });
+  // The 500ms ticker only exists while the section is on screen, the tab is visible and
+  // the visitor has not taken over — no timer keeps waking up a background tab.
+  var tick=null;
+  function run(){
+    var should=!user&&inView&&document.visibilityState==='visible';
+    if(should&&!tick){last=Date.now();tick=setInterval(step,500);}
+    else if(!should&&tick){clearInterval(tick);tick=null;}
+  }
+  function step(){
+    if(user){run();return;}
+    if(hold){last=Date.now();return;}
+    if(Date.now()-last>=7000)select((cur+1)%tabs.length);
+  }
+  tabs.forEach(function(t){t.addEventListener('click',run);});
+  list.addEventListener('keydown',run);
+  document.addEventListener('visibilitychange',run);
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      inView=e.isIntersecting;
+      if(inView&&!seen){seen=true;select(cur);}
+      last=Date.now();
+    });
+    run();
+  },{threshold:0.35}).observe(shell);
+})();
+(function(){
+  // Click / tap to replay. A [data-replay] element is ONE animated sequence (hero
+  // mockup draw, devices stage: laptop + phone + toast, a carousel slide's line draw):
+  // a click anywhere inside it restarts every CSS animation it contains together, with
+  // their original stagger. One delegated listener, never preventDefault: links,
+  // buttons, tabs, FAQ summaries and form fields keep their own behaviour and do not
+  // replay; a click that ends a text selection (or a double-click) is ignored;
+  // prefers-reduced-motion switches it off. Each click restarts cleanly from zero.
+  var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  var SKIP='a,button,input,select,textarea,summary,label,[role="tab"],[contenteditable]';
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.detail>1)return;
+    if(mq&&mq.matches)return;
+    var t=e.target;
+    if(!t||!t.closest||t.closest(SKIP))return;
+    var sel=window.getSelection&&window.getSelection();
+    if(sel&&!sel.isCollapsed&&String(sel).length)return;
+    var el=t.closest('[data-replay]');
+    if(!el)return;
+    // A sequence driven by JS (hero build) handles its own replay.
+    var ev;try{ev=new CustomEvent('tf:replay',{cancelable:true});}catch(x){ev=null;}
+    if(ev&&!el.dispatchEvent(ev))return;
+    var anims=[el].concat(Array.prototype.slice.call(el.querySelectorAll('*'))).filter(function(n){
+      var a=getComputedStyle(n).animationName;return a&&a!=='none';
+    }),i;
+    if(!anims.length)return;
+    // Batch: write everything, force ONE reflow, then restore everything.
+    for(i=0;i<anims.length;i++)anims[i].style.animation='none';
+    void el.offsetWidth;
+    for(i=0;i<anims.length;i++)anims[i].style.animation='';
+    // Pseudo-elements (screen light sweep) cannot be reset inline: rewind them.
+    if(el.getAnimations)el.getAnimations({subtree:true}).forEach(function(a){
+      if(a.effect&&a.effect.pseudoElement)a.currentTime=0;
+    });
+  });
+})();
+(function(){
+  // Scroll reveal for the whole landing page. Anything already on screen at
+  // load is shown instantly; the rest fades up once as it scrolls into view.
+  // The data-reveal attribute is dropped once the reveal has played so every
+  // element gets its own transitions back (feature-card hover lift, etc.).
+  var items=Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if(!items.length)return;
+  function done(el){el.removeAttribute('data-reveal');el.classList.remove('in','no-delay');}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){items.forEach(done);return;}
+  var vh=window.innerHeight;
+  items=items.filter(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<vh&&r.bottom>0){done(el);return false;}
+    return true;
+  });
+  document.documentElement.classList.add('js-reveal');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;io.unobserve(el);el.classList.add('in');
+      var d=parseFloat(el.style.getPropertyValue('--d'))||0;
+      setTimeout(function(){done(el);},1250+d*90);
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  items.forEach(function(el){io.observe(el);});
+  // Safety nets — content must never stay invisible: reveal everything before printing,
+  // and anything already scrolled past (fast anchor jump, restored scroll position).
+  function revealAll(){items.forEach(function(el){if(el.hasAttribute('data-reveal')){io.unobserve(el);done(el);}});}
+  window.addEventListener('beforeprint',revealAll);
+  function revealPassed(){
+    items.forEach(function(el){
+      if(el.hasAttribute('data-reveal')&&!el.classList.contains('in')&&el.getBoundingClientRect().bottom<0){io.unobserve(el);done(el);}
+    });
+  }
+  window.addEventListener('pageshow',function(e){if(e.persisted)revealPassed();});
+  window.addEventListener('load',function(){setTimeout(revealPassed,300);});
+  window.addEventListener('hashchange',function(){setTimeout(revealPassed,900);});
+})();
+</script>
+<script>
+// Remember who invited this visitor (first inviter wins, 30-day memory). The
+// sign-up itself happens in /app.html, which reads the same storage key.
+(function(){try{
+  var q=new URLSearchParams(location.search);if(!q.has('ref'))return;
+  var r=q.get('ref'),ok=/^[A-Za-z0-9]{20,40}$/.test(r||'');
+  var cur=null;try{var p=JSON.parse(localStorage.getItem('tf_ref')||'null');if(p&&p.r&&Date.now()-p.t<=30*864e5)cur=p.r;}catch(e){}
+  if(ok&&!cur)localStorage.setItem('tf_ref',JSON.stringify({r:r,t:Date.now()}));
+  q.delete('ref');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+}catch(e){}})();
+</script>
+<script>
+// Installable app + offline start: see /sw.js. Registered after load so it never competes with first paint.
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+}
+// Get the app: the visitor's device card goes first, the browser's install prompt is kept for
+// the Install button, and the APK button only shows on Android. Everything is hidden once
+// Tradeframe already runs as an app (installed web app or native Android build).
+(function(){
+  var root=document.querySelector('[data-install]');if(!root)return;
+  var deferred=null,installedNow=false,doneMsg='';
+  function q(s){return root.querySelector(s);}
+  function native(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());}catch(e){return false;}}
+  function standalone(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;}catch(e){return false;}}
+  function platform(){
+    var ua=navigator.userAgent;
+    if(/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return 'ios';
+    if(/Android/i.test(ua))return 'android';
+    return 'desktop';
+  }
+  var ua=navigator.userAgent,iosOther=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  var btn=q('[data-install-btn]'),label=q('[data-install-label]'),apk=q('[data-install-apk]'),actions=q('[data-install-actions]'),note=q('[data-install-note]');
+  function render(){
+    var asApp=native()||standalone();
+    root.hidden=asApp;
+    document.querySelectorAll('[data-app-link]').forEach(function(a){a.hidden=asApp;});
+    if(asApp)return;
+    var dev=platform();root.setAttribute('data-platform',dev);
+    root.querySelectorAll('[data-dev]').forEach(function(c){var you=c.getAttribute('data-dev')===dev;c.classList.toggle('is-you',you);var t=c.querySelector('[data-you]');if(t)t.hidden=!you;});
+    var showBtn=!installedNow&&!!deferred&&dev!=='ios',showApk=!installedNow&&dev==='android';
+    btn.hidden=!showBtn;apk.hidden=!showApk;actions.hidden=!showBtn&&!showApk;
+    label.textContent=dev==='desktop'?'Install on this computer':'Install app';
+    note.textContent=doneMsg||(dev==='ios'
+      ?(iosOther?'Open this page in Safari, then follow the three steps below.':'Follow the three steps below. Free, no App Store needed.')
+      :showBtn?'One tap and it is on your device. Free, no store account needed.'
+      :dev==='android'?'Download the Android app, or follow the steps below. Free, no store account needed.'
+      :'Follow the steps for your device. Free, no store account needed.');
+  }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;render();});
+  window.addEventListener('appinstalled',function(){deferred=null;installedNow=true;doneMsg='Installed. Find Tradeframe on your home screen or in your app list.';render();});
+  btn.addEventListener('click',function(){
+    var e=deferred;if(!e)return;deferred=null;
+    Promise.resolve(e.prompt()).then(function(){return e.userChoice;}).then(function(r){
+      if(r&&r.outcome==='accepted'){installedNow=true;doneMsg='Installed. Find Tradeframe on your home screen or in your app list.';}
+      render();
+    }).catch(render);
+  });
+  try{matchMedia('(display-mode: standalone)').addEventListener('change',render);}catch(e){}
+  render();
+})();
+</script>
+<script src="/assets/tf-stats.js" defer></script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-home]');
+    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    var d=document.getElementById('mobileDrawer');
+    if(d&&d.classList.contains('open')){var t=document.getElementById('navBurger');if(t)t.click();}
+    try{window.scrollTo({top:0,behavior:(reduce&&reduce.matches)?'auto':'smooth'});}catch(_){window.scrollTo(0,0);}
+    if(history.replaceState&&(location.hash||location.search===''&&location.pathname!=='/'))try{history.replaceState(null,'','/');}catch(_){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(!localStorage.getItem("tf_cloud_uid"))location.replace("/app.html#courses")}catch(e){location.replace("/app.html#courses")}</script>
+<meta name="robots" content="noindex,nofollow">
+<script type="importmap">{"integrity":{"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js":"sha384-stTNz2qNbq7DNZ/YGSW5tO9xP6QJJfI4FWVs8ua/u1eqMw9QYxdFg859xCkme49a","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js":"sha384-xc1TV9O0/6B1UfdVv335cLLPR5z0/W7C/tHMVb0Io3DzsB2qscQnsXnZgVh/+kdU","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js":"sha384-mr45ONjFgd7GUimISmrEP4jMaKhbf2j/wb50swz+5/wVp7Oh6QSDbkxxa7y+YgF0","https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js":"sha384-qCiaskHigbAxo3zE6GaxVXn+HD1J+O19Qxe3qFTVvqYGk3rNdsN+muOaV7TQSi4p"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Trading Psychology — Free Trading Course — Tradeframe</title>
+<meta name="description" content="A free 6-minute visual course: the emotional cycle of a trade, FOMO, revenge trading and tilt, a tilt meter and a pre-trade routine that keeps you on plan.">
+<meta name="application-name" content="Tradeframe">
+<meta name="theme-color" content="#0d0f15">
+<script>(function(){try{var t=localStorage.getItem('tf_theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(t==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#f4f6f9');}}catch(e){}})();document.documentElement.classList.add('js');</script>
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tradeframe.web.app/courses/trading-psychology.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tradeframe">
+<meta property="og:title" content="Trading Psychology — Free Trading Course — Tradeframe">
+<meta property="og:description" content="A free 6-minute visual course: the emotional cycle of a trade, FOMO, revenge trading and tilt, a tilt meter and a pre-trade routine that keeps you on plan.">
+<meta property="og:url" content="https://tradeframe.web.app/courses/trading-psychology.html">
+<meta property="og:image" content="https://tradeframe.web.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trading Psychology — Free Trading Course — Tradeframe">
+<meta name="twitter:description" content="A free 6-minute visual course: the emotional cycle of a trade, FOMO, revenge trading and tilt, a tilt meter and a pre-trade routine that keeps you on plan.">
+<meta name="twitter:image" content="https://tradeframe.web.app/assets/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png?v=3">
+<link rel="shortcut icon" href="/favicon.ico?v=3">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/courses.css">
+<style>
+/* Course 08 only: tilt gauge + process/outcome matrix (tokens only) */
+.psy-tilt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.psy-gauge{display:block;width:100%;max-width:300px;margin:0 auto;overflow:visible}
+.psy-gauge .seg{fill:none;stroke-width:16;stroke-linecap:butt}
+.psy-gauge .s-pos{stroke:var(--pos)}.psy-gauge .s-warn{stroke:var(--warn)}.psy-gauge .s-neg{stroke:var(--neg)}
+.psy-gauge .seg{opacity:.28;transition:opacity .3s var(--ease)}
+.psy-gauge .seg.is-on{opacity:1}
+.psy-gauge .tick{font-family:var(--font-mono);font-size:11px;font-weight:600;fill:var(--text3)}
+.psy-needle{transform-box:view-box;transform-origin:120px 124px;transition:transform .5s var(--spring)}
+.psy-needle line{stroke:var(--text);stroke-width:3.5;stroke-linecap:round}
+.psy-needle circle{fill:var(--text)}
+.psy-score{font-family:var(--font-mono);font-size:24px;font-weight:600;fill:var(--text)}
+.psy-act{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--pos);font-size:14px;font-weight:600;line-height:1.45;color:var(--text)}
+.psy-act svg{width:17px;height:17px;flex-shrink:0;margin-top:2px;color:var(--pos)}
+.psy-act[data-state="warn"]{border-left-color:var(--warn)}.psy-act[data-state="warn"] svg{color:var(--warn)}
+.psy-act[data-state="bad"]{border-left-color:var(--neg)}.psy-act[data-state="bad"] svg{color:var(--neg)}
+.psy-mx{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr);gap:8px}
+.psy-mx-h{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);text-align:center;padding-bottom:2px}
+.psy-mx-s{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);text-align:center;align-self:center}
+.psy-cell{--c:var(--text3);min-width:0;min-height:118px;border-radius:14px;border:1px solid var(--border);background:var(--bg2);padding:14px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;opacity:.55;transition:opacity .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease),transform .3s var(--ease)}
+.psy-cell b{font-family:var(--font-display);font-size:16px;font-weight:700;line-height:1.2;color:var(--text)}
+.psy-cell span{font-size:12.5px;line-height:1.45;color:var(--text2)}
+.psy-cell i{display:block;width:22px;height:4px;border-radius:2px;background:var(--c);margin-bottom:4px}
+.psy-traps{margin-bottom:20px}
+.psy-traps button{padding-inline:6px}
+.psy-cell.is-on{opacity:1;border-color:color-mix(in srgb,var(--c) 55%,var(--border2));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%),var(--bg2);transform:scale(1.02)}
+.psy-ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:16px}
+.psy-ctrls>div{display:flex;flex-direction:column;gap:6px}
+.psy-ctrls small{font-size:12.5px;font-weight:600;color:var(--text2)}
+@media (max-width:560px){.psy-tilt{grid-template-columns:minmax(0,1fr)}.psy-cell{min-height:132px;padding:12px}.psy-cell b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.psy-needle,.psy-cell{transition:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://tradeframe.web.app/courses/trading-psychology.html#course","url":"https://tradeframe.web.app/courses/trading-psychology.html","name":"Trading Psychology","description":"A free 6-minute visual course: the emotional cycle of a trade, FOMO, revenge trading and tilt, a tilt meter and a pre-trade routine that keeps you on plan.","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"All levels","timeRequired":"PT6M","teaches":["The emotional cycle of a trade","FOMO, revenge trading, tilt and overconfidence","Measuring tilt","Why sizing up after losses backfires","A pre-trade routine","Process over outcome"],"image":"https://tradeframe.web.app/assets/og-image.png","provider":{"@type":"Organization","@id":"https://tradeframe.web.app/#organization","name":"Tradeframe","url":"https://tradeframe.web.app/"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT6M"}}]}
+</script>
+</head>
+<body class="crs-page" data-course="trading-psychology">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal"><span class="brand-badge">T</span>Tradeframe</a>
+    <a class="nav-back" href="/app.html#courses" data-app-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>All courses</span></a>
+  </div>
+</nav>
+
+<main>
+<header class="crs-hero">
+  <div class="wrap crs-hero-grid">
+    <div>
+      <div class="fp-crumb"><a href="/courses/">Courses</a> / Trading Psychology</div>
+      <div class="crs-meta">
+        <span class="crs-chip is-accent">Course 08</span>
+        <span class="crs-chip">Mindset</span>
+        <span class="crs-chip">All levels</span>
+        <span class="crs-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6 min</span>
+        <span class="crs-chip is-done" data-done-chip hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Completed</span>
+      </div>
+      <h1>Trading Psychology</h1>
+      <p class="crs-promise">An edge only pays if you execute it. Six visual lessons on the traps that break discipline, how to spot tilt early, and the routine that keeps you on plan.</p>
+      <div class="crs-actions">
+        <a class="btn btn-primary btn-lg" href="#lesson-1">Start lesson 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <button type="button" class="btn btn-ghost btn-lg crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+      </div>
+    </div>
+    <div class="crs-cover-frame" data-reveal="fade">
+      <div data-course-cover></div>
+    </div>
+  </div>
+</header>
+
+<div class="crs-rail" data-rail>
+  <div class="wrap crs-rail-inner">
+    <div class="crs-rail-now" data-rail-now="Trading Psychology"><b>Course</b><span>Trading Psychology</span></div>
+    <ol class="crs-steps" data-rail-steps aria-label="Lessons"></ol>
+  </div>
+  <div class="crs-progress" aria-hidden="true"><i data-rail-bar></i></div>
+</div>
+
+<!-- IN 30 SECONDS -->
+<section class="crs-section" aria-labelledby="tldr-h">
+  <div class="wrap">
+    <div class="crs-section-head">
+      <div class="crs-kick">In 30 seconds</div>
+      <h2 id="tldr-h">Four ideas worth remembering.</h2>
+    </div>
+    <div class="crs-tldr">
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span class="crs-tl-v t-grad">4</span>
+        <span class="crs-tl-l">Classic traps: FOMO, revenge, tilt and the hot hand.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
+        <span class="crs-tl-v t-neg">44%</span>
+        <span class="crs-tl-l">Of simulated runs that doubled size after losses lost half the account.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="crs-tl-v">15 min</span>
+        <span class="crs-tl-l">Pause after a loss that stings, before the next order.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+        <span class="crs-tl-v t-b">2×2</span>
+        <span class="crs-tl-l">Grade each trade on process first, outcome second.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="wrap crs-lesson" id="lesson-1" data-step="Emotional cycle" aria-labelledby="l1-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 01</div>
+    <h2 id="l1-h">Your feelings peak at the worst time.</h2>
+    <p class="crs-lede">Emotions follow the P&amp;L, not the odds. The urge to size up peaks near the <b>top</b>; the urge to quit peaks near the bottom.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-cycle" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">The emotional cycle of a move</span><span class="crs-live">Drag the slider</span></div>
+      <div class="crs-chart" data-o-chart aria-label="Illustrative emotional cycle along a price move: optimism and excitement on the way up, euphoria at the top, then anxiety, denial, fear, panic and capitulation at the bottom, followed by hope and relief."></div>
+      <div class="crs-lab-controls" style="margin:14px 0 16px">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l1-stage">Where you are</label><output data-o="stage" for="l1-stage">Euphoria</output></div>
+          <input class="crs-range" id="l1-stage" name="stage" type="range" min="0" max="10" step="1" value="2">
+        </div>
+      </div>
+      <div class="crs-vs">
+        <div class="crs-vs-card is-dont">
+          <div class="crs-vs-head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></i>The urge</div>
+          <ul><li data-o="urge">Size up and skip the stop</li></ul>
+        </div>
+        <div class="crs-vs-card is-do">
+          <div class="crs-vs-head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i>The better move</div>
+          <ul><li data-o="move">Normal size, stop in place</li></ul>
+        </div>
+      </div>
+      <p class="crs-note">Illustrative shape, adapted from the classic "cycle of market emotions". The same cycle plays out inside a single trade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="wrap crs-lesson" id="lesson-2" data-step="Four traps" aria-labelledby="l2-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 02</div>
+    <h2 id="l2-h">Every trap starts with a trigger.</h2>
+    <p class="crs-lede">Name the trigger and you can catch the behaviour before it costs money.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Trigger, behaviour, fix</span></div>
+      <div class="crs-seg is-full psy-traps" data-switch aria-label="Trap">
+        <button type="button" aria-controls="trap-fomo" aria-pressed="true">FOMO</button>
+        <button type="button" aria-controls="trap-revenge" aria-pressed="false">Revenge</button>
+        <button type="button" aria-controls="trap-tilt" aria-pressed="false">Tilt</button>
+        <button type="button" aria-controls="trap-hot" aria-pressed="false">Hot hand</button>
+      </div>
+      <div id="trap-fomo">
+        <ol class="crs-flow">
+          <li class="is-b"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><h3>A big move you are not in <span class="crs-flow-tag">trigger</span></h3><p>Green candles, a chat full of winners.</p></div></li>
+          <li class="is-neg"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><h3>Chase it, no level <span class="crs-flow-tag">late, wide stop</span></h3><p>Entry far from any plan.</p></div></li>
+          <li class="is-pos"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><h3>No setup, no trade <span class="crs-flow-tag">set an alert</span></h3><p>Wait for the pullback you planned.</p></div></li>
+        </ol>
+      </div>
+      <div id="trap-revenge" hidden>
+        <ol class="crs-flow">
+          <li class="is-b"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><h3>A loss that felt unfair <span class="crs-flow-tag">trigger</span></h3><p>Stopped out by a wick, then it reverses.</p></div></li>
+          <li class="is-neg"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><h3>Instant re-entry, bigger <span class="crs-flow-tag">minutes later</span></h3><p>The goal becomes "get it back".</p></div></li>
+          <li class="is-pos"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><h3>Forced pause <span class="crs-flow-tag">15 min</span></h3><p>Next trade only if it passes the checklist.</p></div></li>
+        </ol>
+      </div>
+      <div id="trap-tilt" hidden>
+        <ol class="crs-flow">
+          <li class="is-b"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><h3>Losses stack up <span class="crs-flow-tag">trigger</span></h3><p>Or one broken rule you shrug off.</p></div></li>
+          <li class="is-neg"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><h3>Faster trades, looser rules <span class="crs-flow-tag">no checklist</span></h3><p>Each order feels urgent.</p></div></li>
+          <li class="is-pos"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><h3>Daily stop ends it <span class="crs-flow-tag">close platform</span></h3><p>Tomorrow starts at zero.</p></div></li>
+        </ol>
+      </div>
+      <div id="trap-hot" hidden>
+        <ol class="crs-flow">
+          <li class="is-b"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><h3>Five wins in a row <span class="crs-flow-tag">trigger</span></h3><p>It starts to feel easy.</p></div></li>
+          <li class="is-neg"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><h3>Size up, skip steps <span class="crs-flow-tag">overconfidence</span></h3><p>B setups start to look like A setups.</p></div></li>
+          <li class="is-pos"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><h3>Same size, same checklist <span class="crs-flow-tag">by the plan</span></h3><p>Size changes only after a review.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="wrap crs-lesson" id="lesson-3" data-step="Tilt meter" aria-labelledby="l3-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 03</div>
+    <h2 id="l3-h">Tilt is measurable.</h2>
+    <p class="crs-lede">Three signals give it away: a losing streak, bigger size and broken rules. Score them honestly before the next order.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>Amber means half size. Red means done for the day.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-tilt" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Tilt meter</span><span class="crs-live">Interactive</span></div>
+      <div class="crs-lab-controls">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l3-streak">Losses in a row</label><output data-o="streak" for="l3-streak">2 · +1</output></div>
+          <input class="crs-range" id="l3-streak" name="streak" type="range" min="0" max="6" step="1" value="2">
+        </div>
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l3-size">Size vs plan</label><output data-o="size" for="l3-size">125% · +1</output></div>
+          <input class="crs-range" id="l3-size" name="size" type="range" min="50" max="300" step="25" value="125">
+        </div>
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l3-off">Off-plan trades today</label><output data-o="off" for="l3-off">1 · +1</output></div>
+          <input class="crs-range" id="l3-off" name="off" type="range" min="0" max="4" step="1" value="1">
+        </div>
+      </div>
+      <div class="crs-divider"></div>
+      <div class="psy-tilt">
+        <svg class="psy-gauge" viewBox="0 0 240 150" role="img" aria-label="Tilt gauge" data-o-gauge>
+          <path class="seg s-pos" data-seg-arc="0" d=""/>
+          <path class="seg s-warn" data-seg-arc="1" d=""/>
+          <path class="seg s-neg" data-seg-arc="2" d=""/>
+          <text class="tick" x="12" y="146">0</text>
+          <text class="tick" x="228" y="146" text-anchor="end">9</text>
+          <g class="psy-needle" data-needle><line x1="120" y1="124" x2="46" y2="124"/><circle cx="120" cy="124" r="7"/></g>
+        </svg>
+        <div>
+          <div class="crs-readouts" aria-live="polite" style="margin-bottom:12px">
+            <div class="crs-readout is-hero"><span class="l">State</span><span class="v t-b" data-o="state">Caution</span></div>
+            <div class="crs-readout"><span class="l">Tilt score</span><span class="v" data-o="score">3 / 9</span></div>
+          </div>
+          <div class="psy-act" data-o="actbox" data-state="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-o="act">Pause 15 minutes, then half size, A+ setups only.</span></div>
+        </div>
+      </div>
+      <p class="crs-note">Each signal scores 0 to 3 points. 0–2 calm, 3–5 caution, 6–9 tilt. A self-check, not a diagnosis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="wrap crs-lesson" id="lesson-4" data-step="Sizing after losses" aria-labelledby="l4-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 04</div>
+    <h2 id="l4-h">Doubling up turns a streak into a crater.</h2>
+    <p class="crs-lede">Same 100 trades, same edge. The only difference is size after a loss. Across 1,000 runs, <b>44%</b> of doubling runs lose half the account.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-double" data-reveal>
+      <div class="crs-panel-head">
+        <span class="crs-label">Same trades, two reactions</span>
+        <div class="crs-seg" data-seg="run" aria-label="Trade sequence">
+          <button type="button" data-value="13" aria-pressed="true">Run 1</button>
+          <button type="button" data-value="7" aria-pressed="false">Run 2</button>
+          <button type="button" data-value="12" aria-pressed="false">Run 3</button>
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout"><span class="l">Fixed 1%</span><span class="v" data-o="fa">—</span><span class="s">final result</span></div>
+        <div class="crs-readout"><span class="l">Doubler</span><span class="v" data-o="fb">—</span><span class="s">final result</span></div>
+        <div class="crs-readout"><span class="l">Fixed 1%</span><span class="v t-neg" data-o="da">—</span><span class="s">worst drawdown</span></div>
+        <div class="crs-readout is-hero"><span class="l">Doubler</span><span class="v t-neg" data-o="db">—</span><span class="s">worst drawdown</span></div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Account balance over the same 100 trades for a trader risking a fixed 1% and a trader who doubles risk after each loss."></div>
+      <div class="crs-legend" style="margin-top:10px"><span><i style="--c:var(--accent)"></i>Fixed 1% risk</span><span><i style="--c:var(--accent-b)"></i>Doubles risk after a loss</span><span><i class="is-dash" style="--c:var(--neg)"></i>Half the account</span></div>
+      <div class="crs-divider"></div>
+      <div class="crs-panel-head"><span class="crs-label">Across 1,000 sequences: runs that lost half the account</span></div>
+      <ul class="crs-bars is-all-on" style="--crs-bar-l:64px;--crs-bar-v:62px" aria-label="Share of 1,000 simulated runs that lost half the account, fixed risk versus doubling after losses">
+        <li class="crs-bar" style="--c:var(--accent)"><span>Fixed</span><span class="crs-bar-track"><i data-bar="a" style="--v:0"></i></span><b data-o="ruina">—</b></li>
+        <li class="crs-bar is-hi" style="--c:var(--accent-b)"><span>Doubler</span><span class="crs-bar-track"><i data-bar="b" style="--v:0"></i></span><b data-o="ruinb">—</b></li>
+      </ul>
+      <p class="crs-note">Seeded, illustrative simulation: 45% win rate, wins pay 1.5R. The doubler doubles risk after each loss (capped at 16%) and resets to 1% after a win. Same inputs always give the same result.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="wrap crs-lesson" id="lesson-5" data-step="Pre-trade routine" aria-labelledby="l5-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 05</div>
+    <h2 id="l5-h">Same routine, every trade.</h2>
+    <p class="crs-lede">A fixed sequence before the click leaves less room for emotion. It takes about a minute.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Pre-trade routine</span><span class="crs-label">About 1 min</span></div>
+      <ol class="crs-flow">
+        <li><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><div><h3>Check your state <span class="crs-flow-tag">tilt meter green</span></h3></div></li>
+        <li><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><h3>Setup passes the checklist <span class="crs-flow-tag">every box</span></h3></div></li>
+        <li><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span><div><h3>Stop first, then size <span class="crs-flow-tag">1R max</span></h3></div></li>
+        <li class="is-b"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><div><h3>Write one line: why <span class="crs-flow-tag">10 s</span></h3></div></li>
+        <li class="is-b"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><div><h3>Place it, set alerts, hands off <span class="crs-flow-tag">no tick watching</span></h3></div></li>
+        <li class="is-pos"><span class="crs-flow-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span><div><h3>After the exit: tag the emotion <span class="crs-flow-tag">calm · FOMO · revenge</span></h3></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="wrap crs-lesson" id="lesson-6" data-step="Process first" aria-labelledby="l6-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 06</div>
+    <h2 id="l6-h">Judge the process, not the outcome.</h2>
+    <p class="crs-lede">One trade proves nothing. Grade each one on whether you <b>followed the plan</b>, then on the result.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>A rule-breaking winner is a warning, not a win.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-mx" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Grade a trade</span><span class="crs-live">Interactive</span></div>
+      <div class="psy-ctrls">
+        <div><small id="l6-plan-l">Followed the plan?</small>
+          <div class="crs-seg" data-seg="plan" aria-labelledby="l6-plan-l">
+            <button type="button" data-value="yes" aria-pressed="false">Yes</button>
+            <button type="button" data-value="no" aria-pressed="true">No</button>
+          </div>
+        </div>
+        <div><small id="l6-out-l">Result?</small>
+          <div class="crs-seg" data-seg="out" aria-labelledby="l6-out-l">
+            <button type="button" data-value="win" aria-pressed="true">Win</button>
+            <button type="button" data-value="loss" aria-pressed="false">Loss</button>
+          </div>
+        </div>
+      </div>
+      <div class="psy-mx" aria-live="polite">
+        <span></span><span class="psy-mx-h">Win</span><span class="psy-mx-h">Loss</span>
+        <span class="psy-mx-s">Followed plan</span>
+        <div class="psy-cell" data-q="yes-win" style="--c:var(--pos)"><i></i><b>Deserved win</b><span>Repeat it.</span></div>
+        <div class="psy-cell" data-q="yes-loss" style="--c:var(--accent)"><i></i><b>Good loss</b><span>Repeat it. Losses are a cost of doing business.</span></div>
+        <span class="psy-mx-s">Broke plan</span>
+        <div class="psy-cell" data-q="no-win" style="--c:var(--accent-b)"><i></i><b>Lucky win</b><span>Most dangerous: it rewards the wrong habit.</span></div>
+        <div class="psy-cell" data-q="no-loss" style="--c:var(--neg)"><i></i><b>Deserved loss</b><span>Fix the process, not the market.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="wrap crs-lesson" id="quiz" data-step="Check yourself" data-step-kind="quiz" aria-labelledby="quiz-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Check yourself</div>
+    <h2 id="quiz-h">Three questions to finish.</h2>
+    <p class="crs-lede">Get all three right and the course is marked complete. Wrong answers explain why, and you can retry.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-quiz" data-quiz>
+      <script type="application/json">{"pass":3,"questions":[
+        {"q":"Three losses in a row, and you want to double size on the next trade. What is happening?","options":["A high-conviction signal","Tilt and revenge trading starting","Normal trade management"],"answer":1,"why":"A streak plus bigger size is a tilt signal. Pause, then trade normal size or less."},
+        {"q":"You broke two of your rules and the trade still won. How do you grade it?","options":["Deserved win","Good loss","Lucky win: fix the process"],"answer":2,"why":"Bad process with a good outcome rewards the wrong habit. Grade the process first."},
+        {"q":"In the simulation, what share of runs that doubled size after losses lost half the account?","options":["About 44%","About 4%","None"],"answer":0,"why":"44.3% of 1,000 doubling runs hit −50%, against 0% for the fixed 1% trader on the same edge."}
+      ]}</script>
+      <noscript><p class="crs-note">Enable JavaScript to take the quiz.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="crs-section" aria-labelledby="apply-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="crs-apply" data-reveal>
+      <div>
+        <div class="crs-kick">Apply it in Tradeframe</div>
+        <h2 id="apply-h">Make the routine part of every entry.</h2>
+        <p>Score your own setup criteria before each entry, then tag the emotion on every trade you log.</p>
+        <div class="crs-actions">
+          <a class="btn btn-primary" href="/app.html#checklist">See the checklist<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="btn btn-ghost" href="/app.html#journal">Tag emotions</a>
+        </div>
+      </div>
+      <div class="crs-apply-mock" aria-label="Example of a Tradeframe pre-trade checklist with two of three criteria ticked, and emotion tags with Calm selected" role="img">
+        <div class="mk-head"><span class="crs-label">Pre-trade checklist</span><span class="mk-status warn">2 / 3</span></div>
+        <div class="mk-check on"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Setup at a planned level</span></div>
+        <div class="mk-check on"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Risk sized at 1R or less</span></div>
+        <div class="mk-check"><i></i><span>No emotional trigger active</span></div>
+        <div class="mk-head" style="margin:14px 0 8px"><span class="crs-label">Emotion</span></div>
+        <div class="mk-chips"><span class="mk-chip on">Calm</span><span class="mk-chip">FOMO</span><span class="mk-chip">Revenge</span><span class="mk-chip">Overconfident</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="crs-section" aria-labelledby="next-h" style="padding-top:8px">
+  <div class="wrap">
+    <div class="crs-section-head"><div class="crs-kick">Keep going</div><h2 id="next-h">Next in the series.</h2></div>
+    <nav class="crs-pager" data-course-pager aria-label="Previous and next course"><a class="crs-pg is-next" href="/courses/trading-sessions.html"><span><small>Next · Course 09</small><b>Trading Sessions &amp; Market Hours</b></span></a></nav>
+    <div class="crs-end">
+      <a class="btn btn-ghost" href="/courses/" data-app-back><span>All courses</span></a>
+      <button type="button" class="btn btn-ghost crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+    </div>
+    <p class="crs-disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Educational content only — not investment advice or mental-health advice. Simulations are illustrative math, not a prediction of results. Trading leveraged products carries a high risk of losing money.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal" style="font-size:15px"><span class="brand-badge" style="width:26px;height:26px;font-size:13px">T</span>Tradeframe</a>
+      <div class="foot-links">
+        <a href="/courses/">Courses</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/legal.html">Legal Notice</a>
+      </div>
+    </div>
+    <p class="foot-note">Tradeframe courses are educational content only — not investment, financial or tax advice, and no trade recommendations. Simulations and statistics are illustrative, not a prediction of results. Trading leveraged products carries a high risk of losing money. © 2026 Tradeframe.</p>
+  </div>
+</footer>
+
+<script>
+/* Course-specific labs. Runs once courses.js has booted (TFC is ready). */
+document.addEventListener('tfc:ready',function(){
+  var F=TFC.fmt;
+
+  /* Lesson 1: emotional cycle (illustrative shape) */
+  var ST=[
+    ['Optimism',0,38,'Take any setup that looks good','Trade the plan, normal size'],
+    ['Excitement',1,56,'Add trades to ride the move','Same size, same checklist'],
+    ['Euphoria',2,82,'Size up and skip the stop','Peak risk: stop in place'],
+    ['Anxiety',3,70,'Stare at every tick','Let the stop do its job'],
+    ['Denial',4,60,'Move the stop "just this once"','Exit at the planned stop'],
+    ['Fear',5,44,'Cut winners too early','Follow the exit rules'],
+    ['Panic',6,26,'Close everything at any price','Pause and re-read the plan'],
+    ['Capitulation',7,14,'Quit for good','Pause and review, don’t quit'],
+    ['Despondency',8,18,'Skip valid setups','Take the next A+ setup'],
+    ['Hope',9,30,'Win it all back fast','Normal size, A+ setups only'],
+    ['Relief',10,42,'Celebrate break-even','Journal what you learned']
+  ];
+  var cyc=ST.map(function(s){return [s[1],s[2]];});
+  TFC.lab('#lab-cycle',function(v,ui){
+    var s=ST[v.stage];
+    ui.out('stage',s[0]);ui.out('urge',s[3]);ui.out('move',s[4]);
+    var inp=ui.root.querySelector('#l1-stage');if(inp)inp.setAttribute('aria-valuetext',s[0]);
+    ui.draw('[data-o-chart]',{h:250,hs:220,x:[0,10],y:[0,100],pad:{l:14,r:14,t:20,b:18},baseline:false,hover:false,
+      aria:'Illustrative emotional cycle. Selected stage: '+s[0]+'. Urge: '+s[3]+'. Better move: '+s[4]+'.',
+      layers:[
+        {t:'vline',x:2,tone:'text3',dash:'3 4',y0:0,y1:92},
+        {t:'vline',x:7,tone:'text3',dash:'3 4',y0:8,y1:100},
+        {t:'text',x:2,y:96,text:'Max risk',anchor:'middle',tone:'text3'},
+        {t:'text',x:7,y:1,text:'Max opportunity',anchor:'middle',tone:'text3'},
+        {t:'line',pts:cyc,tone:'grad',w:3,curve:true,area:true,areaOp:.16,dots:true},
+        {t:'dot',x:s[1],y:s[2],tone:v.stage<=2?'a':v.stage<=7?'b':'a',r:7,label:s[0],lp:s[2]>60?'b':'t',pill:true}
+      ]});
+  });
+
+  /* Lesson 3: tilt meter (0-3 points per signal) */
+  var CX=120,CY=124,R=92;
+  function pt(f){var a=Math.PI*(1-f);return [CX+R*Math.cos(a),CY-R*Math.sin(a)];}
+  function arc(f0,f1){var p0=pt(f0),p1=pt(f1);return 'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+R+' '+R+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);}
+  var g=document.querySelector('[data-o-gauge]'),bounds=[[0,2.5/9-0.01],[2.5/9+0.01,5.5/9-0.01],[5.5/9+0.01,1]];
+  bounds.forEach(function(b,i){g.querySelector('[data-seg-arc="'+i+'"]').setAttribute('d',arc(b[0],b[1]));});
+  TFC.lab('#lab-tilt',function(v,ui){
+    var ps=v.streak<=1?0:v.streak===2?1:v.streak===3?2:3;
+    var pz=v.size<=100?0:v.size<=125?1:v.size<=150?2:3;
+    var po=Math.min(3,v.off);
+    var s=ps+pz+po,lvl=s<=2?0:s<=5?1:2;
+    ui.out('streak',v.streak+(v.streak===6?'+':'')+' · +'+ps);
+    ui.out('size',v.size+'% · +'+pz);
+    ui.out('off',v.off+(v.off===4?'+':'')+' · +'+po);
+    ui.out('score',s+' / 9');
+    var st=ui.el('state');st.textContent=['Calm','Caution','Tilt'][lvl];st.className='v '+['t-pos','t-b','t-neg'][lvl];
+    ui.out('act',['Trade the plan at normal size.','Pause 15 minutes, then half size, A+ setups only.','Stop for the day. Journal what happened.'][lvl]);
+    ui.el('actbox').setAttribute('data-state',['ok','warn','bad'][lvl]);
+    g.querySelector('[data-needle]').style.transform='rotate('+(s/9*180).toFixed(1)+'deg)';
+    g.querySelectorAll('[data-seg-arc]').forEach(function(p,i){p.classList.toggle('is-on',i===lvl);});
+    g.setAttribute('aria-label','Tilt gauge at '+s+' out of 9: '+['calm','caution','tilt'][lvl]+'.');
+  });
+
+  /* Lesson 4: fixed 1% vs doubling after each loss, same seeded sequence */
+  var WR=0.45,RR=1.5,CAP=0.16,N=100;
+  function sim(rnd){
+    var A=1,B=1,pa=1,pb=1,da=0,db=0,rk=0.01,PA=[[0,100]],PB=[[0,100]];
+    for(var t=1;t<=N;t++){
+      var w=rnd()<WR;
+      A*=w?1+0.01*RR:0.99;B*=w?1+rk*RR:1-rk;rk=w?0.01:Math.min(CAP,rk*2);
+      pa=Math.max(pa,A);pb=Math.max(pb,B);da=Math.min(da,A/pa-1);db=Math.min(db,B/pb-1);
+      PA.push([t,A*100]);PB.push([t,B*100]);
+    }
+    return {A:A,B:B,da:da,db:db,PA:PA,PB:PB};
+  }
+  // 1,000 sequences from one seeded stream
+  var rs=TFC.rng(8),ha=0,hb=0;
+  for(var i=0;i<1000;i++){var o=sim(rs);if(o.da<=-0.5)ha++;if(o.db<=-0.5)hb++;}
+  TFC.lab('#lab-double',function(v,ui){
+    var o=sim(TFC.rng(v.run));
+    ui.out('fa',F.spct((o.A-1)*100,1));ui.out('fb',F.spct((o.B-1)*100,1));
+    ui.el('fa').className='v '+(o.A>=1?'t-pos':'t-neg');ui.el('fb').className='v '+(o.B>=1?'t-pos':'t-neg');
+    ui.out('da',F.pct(o.da*100,1));ui.out('db',F.pct(o.db*100,1));
+    ui.out('ruina',F.pct(ha/10,1));ui.out('ruinb',F.pct(hb/10,1));
+    ui.root.querySelector('[data-bar="a"]').style.setProperty('--v',(ha/1000).toFixed(3));
+    ui.root.querySelector('[data-bar="b"]').style.setProperty('--v',(hb/1000).toFixed(3));
+    var lo=100,hi=100;o.PA.concat(o.PB).forEach(function(p){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);});
+    var y0=Math.min(25,Math.max(0,Math.floor((lo-5)/25)*25)),y1=Math.ceil((hi+5)/25)*25,step=(y1-y0)>200?100:(y1-y0)>100?50:25,yt=[];
+    for(var y=Math.ceil(y0/step)*step;y<=y1;y+=step)yt.push(y);
+    var la=F.spct((o.A-1)*100,1),lb=F.spct((o.B-1)*100,1),gap=Math.abs(o.A-o.B)*100;
+    ui.draw('[data-o-chart]',{h:260,hs:230,x:[0,N],y:[y0,y1],pad:{l:46,r:58},padS:{l:42,r:54},
+      yTicks:yt.map(function(y){return {v:y,l:y===100?'Start':F.spct(y-100,0)};}),xTicks:[0,25,50,75,100],xTitle:'Trades',tipX:'After trade {x}',
+      aria:'Same 100 trades. Fixed 1% risk ends '+la+' with a worst dip of '+F.pct(o.da*100,1)+'. Doubling after each loss ends '+lb+' with a worst dip of '+F.pct(o.db*100,1)+'.',
+      layers:[
+        {t:'hline',y:100,tone:'text3',dash:'2 4',w:1},
+        {t:'hline',y:50,tone:'neg',label:'Half the account',labelPos:'start',labelBelow:true},
+        {t:'line',pts:o.PB,tone:'b',w:2.2,name:'Doubler',fmt:function(x){return F.spct(x-100,1);},label:lb,labelDy:o.B<o.A&&gap<(y1-y0)*0.12?14:0},
+        {t:'line',pts:o.PA,tone:'a',w:2.5,name:'Fixed 1%',fmt:function(x){return F.spct(x-100,1);},label:la,labelDy:o.A<=o.B&&gap<(y1-y0)*0.12?14:0}
+      ]});
+  });
+
+  /* Lesson 6: process x outcome matrix */
+  TFC.lab('#lab-mx',function(v,ui){
+    var k=v.plan+'-'+v.out;
+    ui.root.querySelectorAll('[data-q]').forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-q')===k);});
+  });
+});
+</script>
+<script src="/assets/courses-data.js" defer></script>
+<script src="/assets/courses.js" defer></script>
+<script src="/assets/tf-stats.js" defer></script>
+</body>
+</html>

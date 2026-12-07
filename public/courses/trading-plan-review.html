@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(!localStorage.getItem("tf_cloud_uid"))location.replace("/app.html#courses")}catch(e){location.replace("/app.html#courses")}</script>
+<meta name="robots" content="noindex,nofollow">
+<script type="importmap">{"integrity":{"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js":"sha384-stTNz2qNbq7DNZ/YGSW5tO9xP6QJJfI4FWVs8ua/u1eqMw9QYxdFg859xCkme49a","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js":"sha384-xc1TV9O0/6B1UfdVv335cLLPR5z0/W7C/tHMVb0Io3DzsB2qscQnsXnZgVh/+kdU","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js":"sha384-mr45ONjFgd7GUimISmrEP4jMaKhbf2j/wb50swz+5/wVp7Oh6QSDbkxxa7y+YgF0","https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js":"sha384-qCiaskHigbAxo3zE6GaxVXn+HD1J+O19Qxe3qFTVvqYGk3rNdsN+muOaV7TQSi4p"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Your Trading Plan &amp; Review Loop — Free Trading Course — Tradeframe</title>
+<meta name="description" content="A free 6-minute visual course: write a one-page trading plan, run the plan-trade-journal-review loop, read the key metrics and find the leak in your trades.">
+<meta name="application-name" content="Tradeframe">
+<meta name="theme-color" content="#0d0f15">
+<script>(function(){try{var t=localStorage.getItem('tf_theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(t==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#f4f6f9');}}catch(e){}})();document.documentElement.classList.add('js');</script>
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tradeframe.web.app/courses/trading-plan-review.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tradeframe">
+<meta property="og:title" content="Your Trading Plan &amp; Review Loop — Free Trading Course — Tradeframe">
+<meta property="og:description" content="A free 6-minute visual course: write a one-page trading plan, run the plan-trade-journal-review loop, read the key metrics and find the leak in your trades.">
+<meta property="og:url" content="https://tradeframe.web.app/courses/trading-plan-review.html">
+<meta property="og:image" content="https://tradeframe.web.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your Trading Plan &amp; Review Loop — Free Trading Course — Tradeframe">
+<meta name="twitter:description" content="A free 6-minute visual course: write a one-page trading plan, run the plan-trade-journal-review loop, read the key metrics and find the leak in your trades.">
+<meta name="twitter:image" content="https://tradeframe.web.app/assets/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png?v=3">
+<link rel="shortcut icon" href="/favicon.ico?v=3">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/courses.css">
+<style>
+/* Course 10 only: plan blueprint, review loop, leak finder rows, checklist (tokens only) */
+.pl-bp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pl-bp>div{min-width:0;border-radius:14px;border:1px dashed var(--border2);background:var(--bg2);padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.pl-bp small{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.pl-bp p{font-size:14px;font-weight:600;line-height:1.4;color:var(--text)}
+.pl-bp .mk-status{font-size:10.5px;padding:2px 8px;letter-spacing:0;text-transform:none;font-family:var(--font-ui)}
+.pl-bp.is-good>div{border-style:solid;border-color:color-mix(in srgb,var(--accent) 35%,var(--border2))}
+.pl-bp.is-bad p{color:var(--text2)}
+.pl-switch{margin-bottom:16px}
+.pl-loop{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:4px auto 0}
+.pl-loop>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pl-loop .ring{fill:none;stroke:var(--border2);stroke-width:2;stroke-dasharray:3 6}
+.pl-loop .flow{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:18 300;animation:pl-run 6s linear infinite}
+.pl-loop .ah{fill:var(--text3)}
+@keyframes pl-run{to{stroke-dashoffset:-318}}
+.pl-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px;cursor:pointer;font-family:var(--font-ui);font-size:12.5px;font-weight:700;color:var(--text2)}
+.pl-node i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--border2);color:var(--accent);transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.pl-node i svg{width:19px;height:19px}
+.pl-node[aria-pressed="true"]{color:var(--text)}
+.pl-node[aria-pressed="true"] i{background:var(--accent-grad);color:#04211c;border-color:transparent;transform:scale(1.08)}
+@media (hover:hover){.pl-node:hover i{border-color:var(--accent)}}
+.pl-core{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:50%;text-align:center}
+.pl-core small{display:block;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.pl-core b{display:block;font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px}
+.pl-core span{display:block;font-size:12.5px;line-height:1.4;color:var(--text2)}
+.pl-core em{display:inline-block;margin-top:8px;font-style:normal;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text);background:var(--bg4);border-radius:6px;padding:2px 7px}
+.pl-kpis.mk-kpis{margin-bottom:0}
+.pl-kpis .mk-kpi .l{font-size:10.5px}
+.pl-kpis .mk-kpi .s{font-size:11px}
+.pl-kpis .mk-kpi .v{font-size:19px}
+.pl-kpis .mk-kpi .v.pos{color:var(--pos)}.pl-kpis .mk-kpi .v.neg{color:var(--neg)}
+.pl-rows{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.pl-bk{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr) 60px 64px;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--border);background:var(--bg2);font-family:var(--font-ui);font-size:13px;color:var(--text);text-align:left;cursor:pointer;transition:opacity .25s var(--ease),border-color .25s var(--ease)}
+.pl-bk>span:first-child{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-bk small{display:block;font-size:11px;font-weight:600;color:var(--text3)}
+.pl-trk{position:relative;height:12px;border-radius:99px;background:var(--bg4)}
+.pl-trk::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--border2)}
+.pl-trk i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--pos);transition:all .4s var(--ease)}
+.pl-trk i.neg{background:var(--neg)}
+.pl-bk b{font-family:var(--font-mono);font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
+.pl-bk em{font-style:normal;font-size:11px;font-weight:700;text-align:center;border-radius:999px;padding:3px 6px;color:var(--crs-pos-ink);background:var(--pos-bg)}
+.pl-bk[aria-pressed="false"]{opacity:.55;border-style:dashed}
+.pl-bk[aria-pressed="false"] em{color:var(--neg);background:var(--neg-bg)}
+@media (hover:hover){.pl-bk:hover{border-color:var(--accent)}}
+.pl-chk{display:flex;flex-direction:column}
+.pl-chk button.mk-check{width:100%;font-family:var(--font-ui);color:var(--text);text-align:left;cursor:pointer;font-size:13.5px;padding:10px 12px}
+.pl-chk button.mk-check span{flex:1;white-space:normal;line-height:1.35}
+.pl-chk button.mk-check em{font-style:normal;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text3);flex-shrink:0}
+.pl-chk button.mk-check i svg{display:none}
+.pl-chk button.mk-check.on i svg{display:block}
+@media (max-width:560px){.pl-bp{grid-template-columns:minmax(0,1fr)}.pl-kpis.mk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-bk{grid-template-columns:78px minmax(0,1fr) 50px 58px;gap:8px;padding:8px}.pl-core b{font-size:15px}.pl-core span{font-size:12px}.pl-node i{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.pl-loop .flow{animation:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://tradeframe.web.app/courses/trading-plan-review.html#course","url":"https://tradeframe.web.app/courses/trading-plan-review.html","name":"Your Trading Plan & Review Loop","description":"A free 6-minute visual course: write a one-page trading plan, run the plan-trade-journal-review loop, read the key metrics and find the leak in your trades.","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"All levels","timeRequired":"PT6M","teaches":["Writing a testable one-page trading plan","The plan, trade, journal, review, adjust loop","Reading win rate, expectancy, profit factor and drawdown","Finding a leak by setup, session and weekday","Running a weekly review"],"image":"https://tradeframe.web.app/assets/og-image.png","provider":{"@type":"Organization","@id":"https://tradeframe.web.app/#organization","name":"Tradeframe","url":"https://tradeframe.web.app/"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT6M"}}]}
+</script>
+</head>
+<body class="crs-page" data-course="trading-plan-review">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal"><span class="brand-badge">T</span>Tradeframe</a>
+    <a class="nav-back" href="/app.html#courses" data-app-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>All courses</span></a>
+  </div>
+</nav>
+
+<main>
+<header class="crs-hero">
+  <div class="wrap crs-hero-grid">
+    <div>
+      <div class="fp-crumb"><a href="/courses/">Courses</a> / Your Trading Plan &amp; Review Loop</div>
+      <div class="crs-meta">
+        <span class="crs-chip is-accent">Course 10</span>
+        <span class="crs-chip">Process</span>
+        <span class="crs-chip">All levels</span>
+        <span class="crs-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6 min</span>
+        <span class="crs-chip is-done" data-done-chip hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Completed</span>
+      </div>
+      <h1>Your Trading Plan &amp; Review Loop</h1>
+      <p class="crs-promise">Turn trading into a process you can improve. A one-page plan, the review loop, the numbers that matter, finding your leak and a 20-minute weekly review.</p>
+      <div class="crs-actions">
+        <a class="btn btn-primary btn-lg" href="#lesson-1">Start lesson 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <button type="button" class="btn btn-ghost btn-lg crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+      </div>
+    </div>
+    <div class="crs-cover-frame" data-reveal="fade">
+      <div data-course-cover></div>
+    </div>
+  </div>
+</header>
+
+<div class="crs-rail" data-rail>
+  <div class="wrap crs-rail-inner">
+    <div class="crs-rail-now" data-rail-now="Your Trading Plan &amp; Review Loop"><b>Course</b><span>Your Trading Plan &amp; Review Loop</span></div>
+    <ol class="crs-steps" data-rail-steps aria-label="Lessons"></ol>
+  </div>
+  <div class="crs-progress" aria-hidden="true"><i data-rail-bar></i></div>
+</div>
+
+<!-- IN 30 SECONDS -->
+<section class="crs-section" aria-labelledby="tldr-h">
+  <div class="wrap">
+    <div class="crs-section-head">
+      <div class="crs-kick">In 30 seconds</div>
+      <h2 id="tldr-h">Four numbers worth remembering.</h2>
+    </div>
+    <div class="crs-tldr">
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <span class="crs-tl-v t-grad">20</span>
+        <span class="crs-tl-l">Trades to log before you judge anything.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="crs-tl-v">20 min</span>
+        <span class="crs-tl-l">A weekly review, same checklist every time.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+        <span class="crs-tl-v t-b">1</span>
+        <span class="crs-tl-l">Change per review, so you know what worked.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <span class="crs-tl-v t-neg">−17.1R</span>
+        <span class="crs-tl-l">The leak hiding inside an illustrative +7.4R record.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="wrap crs-lesson" id="lesson-1" data-step="One-page plan" aria-labelledby="l1-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 01</div>
+    <h2 id="l1-h">A plan you cannot test is a wish.</h2>
+    <p class="crs-lede">Write every line so a stranger could follow it and your journal could <b>check</b> it.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">One-page plan · example</span>
+        <div class="crs-seg" data-switch aria-label="Plan version">
+          <button type="button" aria-controls="plan-vague" aria-pressed="false">Vague</button>
+          <button type="button" aria-controls="plan-good" aria-pressed="true">Testable</button>
+        </div>
+      </div>
+      <div id="plan-vague" hidden>
+        <div class="pl-bp is-bad">
+          <div><small>Markets <span class="mk-status bad">Vague</span></small><p>Whatever is moving</p></div>
+          <div><small>Setup <span class="mk-status bad">Vague</span></small><p>Breakouts, sometimes reversals</p></div>
+          <div><small>Risk <span class="mk-status bad">Vague</span></small><p>Not too much</p></div>
+          <div><small>Entry <span class="mk-status bad">Vague</span></small><p>When it looks strong</p></div>
+          <div><small>Exit <span class="mk-status bad">Vague</span></small><p>When it feels right</p></div>
+          <div><small>Limits <span class="mk-status bad">Vague</span></small><p>Stop when tired</p></div>
+        </div>
+      </div>
+      <div id="plan-good">
+        <div class="pl-bp is-good">
+          <div><small>Markets <span class="mk-status">Testable</span></small><p>EUR/USD and Nasdaq futures</p></div>
+          <div><small>Setup <span class="mk-status">Testable</span></small><p>Pullback to a rising 20 EMA, 15-min chart</p></div>
+          <div><small>Risk <span class="mk-status">Testable</span></small><p>1% per trade · −3R per day</p></div>
+          <div><small>Entry <span class="mk-status">Testable</span></small><p>Candle closes back above the EMA</p></div>
+          <div><small>Exit <span class="mk-status">Testable</span></small><p>Stop under swing low · target 2R</p></div>
+          <div><small>Limits <span class="mk-status">Testable</span></small><p>Max 3 trades · 14:00–17:00 only</p></div>
+        </div>
+      </div>
+      <p class="crs-note">Example plan for illustration, not a recommended strategy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="wrap crs-lesson" id="lesson-2" data-step="Review loop" aria-labelledby="l2-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 02</div>
+    <h2 id="l2-h">Improvement is a loop, not a line.</h2>
+    <p class="crs-lede">Plan, trade, journal, review, adjust. Skip one step and the loop stops teaching you.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-loop" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">The improvement loop</span><span class="crs-live">Tap a step</span></div>
+      <div class="pl-loop">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring" cx="50" cy="50" r="38"/>
+          <circle class="flow" cx="50" cy="50" r="38" pathLength="318"/>
+          <g data-arrows></g>
+        </svg>
+        <button type="button" class="pl-node" data-step-i="0" aria-pressed="true" style="--x:50%;--y:12%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></i>Plan</button>
+        <button type="button" class="pl-node" data-step-i="1" aria-pressed="false" style="--x:86%;--y:38%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></i>Trade</button>
+        <button type="button" class="pl-node" data-step-i="2" aria-pressed="false" style="--x:72%;--y:82%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></i>Journal</button>
+        <button type="button" class="pl-node" data-step-i="3" aria-pressed="false" style="--x:28%;--y:82%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></i>Review</button>
+        <button type="button" class="pl-node" data-step-i="4" aria-pressed="false" style="--x:14%;--y:38%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></i>Adjust</button>
+        <div class="pl-core" aria-live="polite"><small data-o="n">Step 01</small><b data-o="t">Plan</b><span data-o="d">Rules on one page, before the week starts.</span><em data-o="c">Monthly</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="wrap crs-lesson" id="lesson-3" data-step="Key metrics" aria-labelledby="l3-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 03</div>
+    <h2 id="l3-h">Six numbers tell the story.</h2>
+    <p class="crs-lede">Win rate alone misleads. Read it next to average win, <b>expectancy</b>, profit factor and drawdown.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Illustrative record · 60 trades</span></div>
+      <div class="mk-kpis pl-kpis" role="img" aria-label="Six key metrics of an illustrative 60-trade record" data-o-kpis>
+        <div class="mk-kpi"><span class="l">Win rate</span><span class="v" data-k="wr">—</span><span class="s" data-k="wrs">—</span></div>
+        <div class="mk-kpi"><span class="l">Avg win / loss</span><span class="v" data-k="aw">—</span><span class="s">size of a typical result</span></div>
+        <div class="mk-kpi hero"><span class="l">Expectancy</span><span class="v" data-k="ex">—</span><span class="s">per trade, in R</span></div>
+        <div class="mk-kpi"><span class="l">Profit factor</span><span class="v" data-k="pf">—</span><span class="s">gross win ÷ gross loss</span></div>
+        <div class="mk-kpi"><span class="l">Max drawdown</span><span class="v neg" data-k="dd">—</span><span class="s">worst peak to trough</span></div>
+        <div class="mk-kpi"><span class="l">Net result</span><span class="v" data-k="net">—</span><span class="s">60 trades</span></div>
+      </div>
+      <div class="crs-divider"></div>
+      <div class="crs-panel-head" style="margin-bottom:10px"><span class="crs-label">Then slice every number by</span></div>
+      <div class="mk-chips"><span class="mk-chip on">Setup</span><span class="mk-chip on">Session</span><span class="mk-chip on">Weekday</span><span class="mk-chip">Asset</span><span class="mk-chip">Emotion tag</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="wrap crs-lesson" id="lesson-4" data-step="Find the leak" aria-labelledby="l4-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 04</div>
+    <h2 id="l4-h">Your edge hides behind a leak.</h2>
+    <p class="crs-lede">This illustrative record made <b>+7.4R</b> in 60 trades. Slice it by setup and one bucket gives back <b>−17.1R</b>.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>Under 20 trades in a bucket, treat it as a hint, not proof.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-leak" data-reveal>
+      <div class="crs-panel-head">
+        <span class="crs-label">Find your leak</span>
+        <div class="crs-seg" data-seg="dim" aria-label="Break down by">
+          <button type="button" data-value="0" aria-pressed="true">Setup</button>
+          <button type="button" data-value="1" aria-pressed="false">Session</button>
+          <button type="button" data-value="2" aria-pressed="false">Weekday</button>
+        </div>
+      </div>
+      <ul class="pl-rows" data-o-rows aria-label="Net result in R per bucket. Tap a bucket to remove or restore it."></ul>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">Net result</span><span class="v" data-o="net">—</span><span class="s" data-o="nets">—</span></div>
+        <div class="crs-readout"><span class="l">Expectancy</span><span class="v" data-o="ex">—</span><span class="s" data-o="exs">—</span></div>
+        <div class="crs-readout"><span class="l">Max drawdown</span><span class="v t-neg" data-o="dd">—</span><span class="s" data-o="dds">—</span></div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Equity curve in R of the illustrative record, all trades versus without the removed buckets."></div>
+      <div class="crs-legend" style="margin-top:10px"><span><i class="is-dash"></i>All 60 trades</span><span><i style="--c:var(--accent)"></i>Without removed buckets</span></div>
+      <p class="crs-note">Tap a bucket to remove or restore it. Seeded, illustrative trade set; results in R (1R = the amount risked per trade).</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="wrap crs-lesson" id="lesson-5" data-step="Weekly review" aria-labelledby="l5-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 05</div>
+    <h2 id="l5-h">Review weekly, change one thing.</h2>
+    <p class="crs-lede">Twenty minutes, same checklist, every week. One change at a time, so you know what worked.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-chk" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Weekly review</span><span class="crs-live">Tick it off</span></div>
+      <div class="pl-chk">
+        <button type="button" class="mk-check on" aria-pressed="true" data-min="5"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Every trade tagged: setup, session, emotion</span><em>5 min</em></button>
+        <button type="button" class="mk-check on" aria-pressed="true" data-min="3"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Read the six numbers vs last week</span><em>3 min</em></button>
+        <button type="button" class="mk-check" aria-pressed="false" data-min="2"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Count rule breaks</span><em>2 min</em></button>
+        <button type="button" class="mk-check" aria-pressed="false" data-min="4"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Replay best and worst trade</span><em>4 min</em></button>
+        <button type="button" class="mk-check" aria-pressed="false" data-min="3"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Find the biggest leak by bucket</span><em>3 min</em></button>
+        <button type="button" class="mk-check" aria-pressed="false" data-min="2"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Pick ONE change for next week</span><em>2 min</em></button>
+        <button type="button" class="mk-check" aria-pressed="false" data-min="1"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg></i><span>Write it into the plan</span><em>1 min</em></button>
+      </div>
+      <div class="mk-gauge" style="padding-bottom:0;margin-top:6px">
+        <div class="mk-gauge-h"><span>Review progress</span><span><b data-o="done">2 / 7</b><em data-o="mins">8 of 20 min</em></span></div>
+        <div class="mk-track"><i data-o-bar style="width:28.6%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="wrap crs-lesson" id="quiz" data-step="Check yourself" data-step-kind="quiz" aria-labelledby="quiz-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Check yourself</div>
+    <h2 id="quiz-h">Three questions to finish.</h2>
+    <p class="crs-lede">Get all three right and the course is marked complete. Wrong answers explain why, and you can retry.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-quiz" data-quiz>
+      <script type="application/json">{"pass":3,"questions":[
+        {"q":"One setup made −17.1R over 20 trades while the others are positive. Best first move?","options":["Trade it bigger to win it back","Pause it and review those 20 trades","Ignore it: the total is positive"],"answer":1,"why":"A bucket that loses consistently is a leak. Pause it, review why, then decide with data."},
+        {"q":"Win rate 40%, average win +1.81R, average loss −1R. What is the expectancy per trade?","options":["−0.20R","+0.72R","+0.12R"],"answer":2,"why":"0.40 × 1.81 − 0.60 × 1 = +0.12R per trade: a small but positive edge."},
+        {"q":"How many changes should one weekly review produce?","options":["One, then measure it","As many as you find","None until month end"],"answer":0,"why":"Change one thing at a time, or you cannot tell which change helped."}
+      ]}</script>
+      <noscript><p class="crs-note">Enable JavaScript to take the quiz.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="crs-section" aria-labelledby="apply-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="crs-apply" data-reveal>
+      <div>
+        <div class="crs-kick">Your next step</div>
+        <h2 id="apply-h">Log your next 20 trades in Tradeframe.</h2>
+        <p>Tag each one with setup, session and emotion. At trade 20, run your first review on the dashboard and the stats by setup and session.</p>
+        <div class="crs-actions">
+          <a class="btn btn-primary" href="/app.html#dashboard">Open Tradeframe<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="btn btn-ghost" href="/app.html#dashboard">See the dashboard</a>
+          <a class="btn btn-ghost" href="/app.html#stats">Stats by setup</a>
+        </div>
+      </div>
+      <div class="crs-apply-mock" aria-label="Example progress toward a first review: 7 of 20 trades logged, all tagged" role="img">
+        <div class="mk-head"><span class="crs-label">First review</span><span class="mk-status warn">7 / 20 trades</span></div>
+        <div class="mk-gauge"><div class="mk-gauge-h"><span>Trades logged</span><span><b>7</b><em>/ 20</em></span></div><div class="mk-track"><i style="width:35%"></i></div></div>
+        <div class="mk-row"><span>Tagged with setup and session</span><b>7 / 7</b></div>
+        <div class="mk-row"><span>Emotion tagged</span><b>7 / 7</b></div>
+        <div class="mk-row"><span>First weekly review</span><b>at trade 20</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="crs-section" aria-labelledby="next-h" style="padding-top:8px">
+  <div class="wrap">
+    <div class="crs-section-head"><div class="crs-kick">Keep going</div><h2 id="next-h">Next in the series.</h2></div>
+    <nav class="crs-pager" data-course-pager aria-label="Previous and next course"><a class="crs-pg is-next" href="/courses/trading-metrics.html"><span><small>Next · Course 11</small><b>Trading Metrics That Matter</b></span></a></nav>
+    <div class="crs-end">
+      <a class="btn btn-ghost" href="/courses/" data-app-back><span>All courses</span></a>
+      <button type="button" class="btn btn-ghost crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+    </div>
+    <p class="crs-disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Educational content only — not investment advice. The example plan and trade set are illustrative, not a strategy or a prediction of results. Trading leveraged products carries a high risk of losing money.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal" style="font-size:15px"><span class="brand-badge" style="width:26px;height:26px;font-size:13px">T</span>Tradeframe</a>
+      <div class="foot-links">
+        <a href="/courses/">Courses</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/legal.html">Legal Notice</a>
+      </div>
+    </div>
+    <p class="foot-note">Tradeframe courses are educational content only — not investment, financial or tax advice, and no trade recommendations. Simulations and statistics are illustrative, not a prediction of results. Trading leveraged products carries a high risk of losing money. © 2026 Tradeframe.</p>
+  </div>
+</footer>
+
+<script>
+/* Course-specific labs. Runs once courses.js has booted (TFC is ready). */
+document.addEventListener('tfc:ready',function(){
+  var F=TFC.fmt;
+
+  /* Lesson 2: improvement loop */
+  var STEPS=[['Plan','Rules on one page, before the week starts.','Monthly'],['Trade','Take only what the plan allows.','Every session'],['Journal','Setup, session, emotion and a screenshot.','After each trade'],['Review','Read the numbers by bucket.','Weekly · 20 min'],['Adjust','Change one thing, then measure it.','Weekly']];
+  var loop=document.getElementById('lab-loop'),nodes=loop.querySelectorAll('.pl-node');
+  function pick(i){
+    nodes.forEach(function(n,j){n.setAttribute('aria-pressed',j===i?'true':'false');});
+    loop.querySelector('[data-o="n"]').textContent='Step 0'+(i+1);
+    loop.querySelector('[data-o="t"]').textContent=STEPS[i][0];
+    loop.querySelector('[data-o="d"]').textContent=STEPS[i][1];
+    loop.querySelector('[data-o="c"]').textContent=STEPS[i][2];
+  }
+  nodes.forEach(function(n,i){n.addEventListener('click',function(){pick(i);});});
+  /* arrowheads halfway between nodes, pointing clockwise */
+  var ah='';[-54,18,90,162,234].forEach(function(deg){var a=deg*Math.PI/180,cx=50+38*Math.cos(a),cy=50+38*Math.sin(a),t=a+Math.PI/2,L=3.6,W=2.2;
+    var tip=[cx+L*Math.cos(t),cy+L*Math.sin(t)],b1=[cx+W*Math.cos(a),cy+W*Math.sin(a)],b2=[cx-W*Math.cos(a),cy-W*Math.sin(a)];
+    ah+='<path class="ah" d="M'+tip[0].toFixed(2)+' '+tip[1].toFixed(2)+'L'+b1[0].toFixed(2)+' '+b1[1].toFixed(2)+'L'+b2[0].toFixed(2)+' '+b2[1].toFixed(2)+'Z"/>';});
+  loop.querySelector('[data-arrows]').innerHTML=ah;
+
+  /* Illustrative trade set: 60 seeded trades with setup, session and weekday */
+  var DIMS=[['Breakout','Pullback','Reversal'],['London','NY open','NY late'],['Mon','Tue','Wed','Thu','Fri']];
+  var SET=[[0.45,2.0],[0.55,1.6],[0.30,1.5]];
+  var T=[],rnd=TFC.rng(24);
+  for(var i=0;i<60;i++){
+    var su=Math.floor(rnd()*3),se=Math.floor(rnd()*3),p=SET[su][0]-(se===2?0.15:0)+(se===1?0.05:0),w=rnd()<p;
+    var R=w?Math.round((SET[su][1]+(rnd()-0.5)*0.8)*10)/10:-1;
+    T.push({k:[su,se,i%5],r:R,i:i+1});
+  }
+  function stats(L){
+    var n=L.length,w=0,gw=0,gl=0,eq=0,pk=0,dd=0;
+    L.forEach(function(t){if(t.r>0){w++;gw+=t.r;}else gl-=t.r;eq+=t.r;pk=Math.max(pk,eq);dd=Math.min(dd,eq-pk);});
+    return {n:n,w:w,wr:n?w/n*100:0,aw:w?gw/w:0,al:n-w?gl/(n-w):0,ex:n?(gw-gl)/n:0,pf:gl?gw/gl:Infinity,net:gw-gl,dd:dd};
+  }
+  var ALL=stats(T);
+
+  /* Lesson 3: KPI tiles from the same record */
+  var K=function(k){return document.querySelector('[data-o-kpis] [data-k="'+k+'"]');};
+  K('wr').textContent=F.pct(ALL.wr,1);K('wrs').textContent=ALL.w+' of '+ALL.n+' won';
+  K('aw').textContent=F.r(ALL.aw,2)+' / '+F.r(-ALL.al,2);K('aw').style.fontSize='15px';
+  K('ex').textContent=F.r(ALL.ex,2);K('ex').className='v '+(ALL.ex>0?'pos':'neg');
+  K('pf').textContent=F.n(ALL.pf,2);
+  K('dd').textContent=F.r(ALL.dd,1);
+  K('net').textContent=F.r(ALL.net,1);K('net').className='v '+(ALL.net>0?'pos':'neg');
+  document.querySelector('[data-o-kpis]').setAttribute('aria-label','Illustrative 60-trade record: win rate '+F.pct(ALL.wr,1)+', average win '+F.r(ALL.aw,2)+', average loss '+F.r(-ALL.al,2)+', expectancy '+F.r(ALL.ex,2)+', profit factor '+F.n(ALL.pf,2)+', max drawdown '+F.r(ALL.dd,1)+', net '+F.r(ALL.net,1)+'.');
+
+  /* Lesson 4: leak finder */
+  var off={},lastDim=null,first=true;
+  var lab=TFC.lab('#lab-leak',function(v,ui){
+    var d=v.dim;
+    if(d!==lastDim){off={};if(first&&d===0)off[2]=true;first=false;lastDim=d;}
+    var names=DIMS[d],B=names.map(function(nm,j){return stats(T.filter(function(t){return t.k[d]===j;}));});
+    var mx=0;B.forEach(function(b){mx=Math.max(mx,Math.abs(b.net));});
+    var ul=ui.root.querySelector('[data-o-rows]');
+    ul.innerHTML=names.map(function(nm,j){var b=B[j],f=Math.abs(b.net)/mx*50;
+      return '<li><button type="button" class="pl-bk" data-b="'+j+'" aria-pressed="'+(off[j]?'false':'true')+'" aria-label="'+nm+': '+b.n+' trades, '+F.r(b.net,1)+(off[j]?', removed':', included')+'"><span>'+nm+'<small>'+b.n+' trades</small></span><span class="pl-trk"><i class="'+(b.net<0?'neg':'')+'" style="left:'+(b.net<0?50-f:50).toFixed(1)+'%;width:'+f.toFixed(1)+'%"></i></span><b class="'+(b.net<0?'t-neg':'t-pos')+'">'+F.r(b.net,1)+'</b><em>'+(off[j]?'Removed':'In')+'</em></button></li>';}).join('');
+    ul.querySelectorAll('[data-b]').forEach(function(btn){btn.addEventListener('click',function(){var j=+btn.getAttribute('data-b');off[j]=!off[j];lab.run();var nb=ui.root.querySelector('[data-b="'+j+'"]');if(nb)nb.focus();});});
+    var K2=T.filter(function(t){return !off[t.k[d]];}),S=stats(K2);
+    function tone(el,x){el.className='v '+(x>0?'t-pos':x<0?'t-neg':'');}
+    ui.out('net',F.r(S.net,1));tone(ui.el('net'),S.net);ui.out('nets',K2.length===60?'all 60 trades':'was '+F.r(ALL.net,1)+' · '+K2.length+' trades');
+    ui.out('ex',F.r(S.ex,2));tone(ui.el('ex'),S.ex);ui.out('exs',K2.length===60?'per trade':'was '+F.r(ALL.ex,2));
+    ui.out('dd',F.r(S.dd,1));ui.out('dds',K2.length===60?'peak to trough':'was '+F.r(ALL.dd,1));
+    var ea=[[0,0]],ek=[[0,0]],a=0,k=0,lo=0,hi=0;
+    T.forEach(function(t){a+=t.r;if(!off[t.k[d]])k+=t.r;ea.push([t.i,+a.toFixed(2)]);ek.push([t.i,+k.toFixed(2)]);lo=Math.min(lo,a,k);hi=Math.max(hi,a,k);});
+    var y0=Math.floor((lo-1)/5)*5,y1=Math.ceil((hi+1)/5)*5,yt=[];for(var y=y0;y<=y1;y+=(y1-y0>30?10:5))yt.push(y);
+    ui.draw('[data-o-chart]',{h:240,hs:210,x:[0,60],y:[y0,y1],pad:{l:40,r:52},padS:{l:38,r:50},yFmt:'r0',yTicks:yt,xTicks:[0,10,20,30,40,50,60],xTitle:'Trades',tipX:'After trade {x}',
+      aria:'Equity in R over 60 illustrative trades: all trades end at '+F.r(ALL.net,1)+'; without the removed buckets, '+F.r(S.net,1)+' with a max drawdown of '+F.r(S.dd,1)+'.',
+      layers:[
+        {t:'line',pts:ea,tone:'text3',dash:'4 5',w:2,name:'All trades',fmt:'r1',label:K2.length===60?'':F.r(ALL.net,1),labelTone:'text3',labelDy:(S.net>ALL.net?12:-2)},
+        {t:'line',pts:ek,tone:'grad',w:2.6,area:true,areaOp:.14,name:'Kept',fmt:'r1',label:F.r(S.net,1),labelDy:(S.net>ALL.net?-2:12)}
+      ]});
+  });
+
+  /* Lesson 5: weekly review checklist */
+  var chk=document.getElementById('lab-chk'),items=chk.querySelectorAll('button.mk-check');
+  function upd(){
+    var n=0,m=0,tot=0;items.forEach(function(b){var on=b.getAttribute('aria-pressed')==='true',mm=+b.getAttribute('data-min');tot+=mm;if(on){n++;m+=mm;}});
+    chk.querySelector('[data-o="done"]').textContent=n+' / '+items.length;
+    chk.querySelector('[data-o="mins"]').textContent=m+' of '+tot+' min';
+    var bar=chk.querySelector('[data-o-bar]');bar.style.width=(n/items.length*100).toFixed(1)+'%';
+  }
+  items.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);upd();});});
+  upd();
+});
+</script>
+<script src="/assets/courses-data.js" defer></script>
+<script src="/assets/courses.js" defer></script>
+<script src="/assets/tf-stats.js" defer></script>
+</body>
+</html>

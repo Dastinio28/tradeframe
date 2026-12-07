@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Tradeframe does not use Firebase Storage. Screenshots are stored as base64
+// inside Firestore trade/note documents, not as bucket objects. This file
+// exists so `firebase deploy` always ships a locked policy: if the bucket is
+// ever provisioned, it stays closed until a feature deliberately opens a path
+// (scoped by request.auth.uid, with a size cap and a pinned contentType).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

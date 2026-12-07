@@ -1,0 +1,13 @@
+{
+  "appId": "app.tradeframe.journal",
+  "appName": "Tradeframe",
+  "webDir": "www",
+  "backgroundColor": "#0d0f15",
+  "android": { "backgroundColor": "#0d0f15" },
+  "ios": { "backgroundColor": "#0d0f15", "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 0, "backgroundColor": "#0d0f15" },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0d0f15" },
+    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] }
+  }
+}

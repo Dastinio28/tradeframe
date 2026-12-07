@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(!localStorage.getItem("tf_cloud_uid"))location.replace("/app.html#courses")}catch(e){location.replace("/app.html#courses")}</script>
+<meta name="robots" content="noindex,nofollow">
+<script type="importmap">{"integrity":{"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js":"sha384-stTNz2qNbq7DNZ/YGSW5tO9xP6QJJfI4FWVs8ua/u1eqMw9QYxdFg859xCkme49a","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js":"sha384-xc1TV9O0/6B1UfdVv335cLLPR5z0/W7C/tHMVb0Io3DzsB2qscQnsXnZgVh/+kdU","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js":"sha384-mr45ONjFgd7GUimISmrEP4jMaKhbf2j/wb50swz+5/wVp7Oh6QSDbkxxa7y+YgF0","https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js":"sha384-qCiaskHigbAxo3zE6GaxVXn+HD1J+O19Qxe3qFTVvqYGk3rNdsN+muOaV7TQSi4p"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Asset Classes Explained — Free Trading Course — Tradeframe</title>
+<meta name="description" content="A free 7-minute visual course: stocks, ETFs, forex, futures, commodities, crypto and options compared on hours, leverage, volatility and costs.">
+<meta name="application-name" content="Tradeframe">
+<meta name="theme-color" content="#0d0f15">
+<script>(function(){try{var t=localStorage.getItem('tf_theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(t==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#f4f6f9');}}catch(e){}})();document.documentElement.classList.add('js');</script>
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tradeframe.web.app/courses/asset-classes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tradeframe">
+<meta property="og:title" content="Asset Classes Explained — Free Trading Course — Tradeframe">
+<meta property="og:description" content="A free 7-minute visual course: stocks, ETFs, forex, futures, commodities, crypto and options compared on hours, leverage, volatility and costs.">
+<meta property="og:url" content="https://tradeframe.web.app/courses/asset-classes.html">
+<meta property="og:image" content="https://tradeframe.web.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Asset Classes Explained — Free Trading Course — Tradeframe">
+<meta name="twitter:description" content="A free 7-minute visual course: stocks, ETFs, forex, futures, commodities, crypto and options compared on hours, leverage, volatility and costs.">
+<meta name="twitter:image" content="https://tradeframe.web.app/assets/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png?v=3">
+<link rel="shortcut icon" href="/favicon.ico?v=3">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/courses.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://tradeframe.web.app/courses/asset-classes.html#course","url":"https://tradeframe.web.app/courses/asset-classes.html","name":"Asset Classes Explained","description":"A free 7-minute visual course: stocks, ETFs, forex, futures, commodities, crypto and options compared on hours, leverage, volatility and costs.","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","timeRequired":"PT7M","teaches":["The seven asset classes and what moves them","Trading hours by market","Volatility by market and its effect on stops","Comparing leverage, liquidity, capital and costs","Choosing one market to master"],"image":"https://tradeframe.web.app/assets/og-image.png","provider":{"@type":"Organization","@id":"https://tradeframe.web.app/#organization","name":"Tradeframe","url":"https://tradeframe.web.app/"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT7M"}}]}
+</script>
+<style>
+/* Course 04 only: market map, 24h clock, volatility marker, comparison grid, sample waffle. Tokens only. */
+.ac-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ac-card{min-width:0;display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--bg2)}
+.ac-card.is-wide{grid-column:1/-1}
+.ac-card-h{display:flex;align-items:center;gap:10px;min-width:0}
+.ac-ico{width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--crs-a-soft);color:var(--accent)}
+.ac-ico.is-b{background:var(--crs-b-soft);color:var(--accent-b)}
+.ac-ico svg{width:15px;height:15px}
+.ac-card h3{font-family:var(--font-display);font-size:14.5px;font-weight:700;line-height:1.2;min-width:0}
+.ac-card p{font-size:12.5px;line-height:1.45;color:var(--text2)}
+.ac-spark{display:block;width:100%;height:30px;overflow:visible}
+.ac-spark path{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ac-spark line{stroke:var(--border2);stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
+.ac-drv{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.ac-drv span{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text2);background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ac-sel{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;margin-top:18px}
+.ac-clock{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ac-ring{width:200px;height:200px;max-width:100%}
+.ac-ring text{font-family:var(--font-mono);font-size:11px;font-weight:600;fill:var(--text3)}
+.ac-ring .v{font-size:28px;fill:var(--text);letter-spacing:-.03em}
+.ac-ring .s{font-family:var(--font-ui);font-size:11px;font-weight:600}
+.ac-ring path,.ac-ring circle{transition:opacity .3s var(--ease)}
+.ac-days{display:flex;gap:4px}
+.ac-days span{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text3);border:1px solid var(--border);background:var(--bg2)}
+.ac-days span.is-on{color:var(--accent);border-color:var(--crs-a-line);background:var(--crs-a-soft)}
+.ac-days span.is-half{color:var(--text2);border-color:var(--crs-a-line);background:linear-gradient(90deg,transparent 50%,var(--crs-a-soft) 50%)}
+.ac-sel .crs-readouts{margin-bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ac-sel .crs-readout.is-hero{grid-column:1/-1}
+.ac-risk{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;border:1px solid rgba(var(--neg-rgb),.32);background:var(--neg-bg);font-size:13.5px;line-height:1.45;color:var(--text2)}
+.ac-risk svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:var(--neg)}
+.ac-risk b{color:var(--text)}
+.ac-volwrap{position:relative;padding-top:24px}
+.ac-stop-tag{position:absolute;top:0;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--text);white-space:nowrap;transition:left .3s var(--ease)}
+.ac-stop{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--text);opacity:.8;transition:left .3s var(--ease)}
+.ac-mx{--mx-cols:minmax(70px,1.25fr) repeat(6,minmax(0,1fr));display:flex;flex-direction:column;gap:2px}
+.ac-mx-head,.ac-mx-row{display:grid;grid-template-columns:var(--mx-cols);gap:4px;align-items:center}
+.ac-mx-head{padding:0 8px 8px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.ac-mx-head>span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--text3);text-align:center}
+.ac-mx-head>span:first-child{align-items:flex-start}
+.ac-mx-head svg{width:15px;height:15px}
+.ac-mx-row{width:100%;padding:7px 8px;border-radius:10px;border:1px solid transparent;background:transparent;font:inherit;color:var(--text2);text-align:left;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.ac-mx-row>b{font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-mx-row[aria-pressed="true"]{background:var(--bg3);border-color:var(--crs-a-line)}
+@media (hover:hover){.ac-mx-row:hover{background:var(--bg3)}}
+.ac-pips{display:flex;justify-content:center;gap:2px}
+.ac-pips i{width:5px;height:12px;border-radius:2px;background:var(--bg4)}
+.ac-pips i.on{background:var(--accent)}
+.ac-mx-row[aria-pressed="true"] .ac-pips i.on{background:var(--accent-grad)}
+.ac-mx-detail{margin-top:12px;padding:4px 14px;border-radius:12px;background:var(--bg3);border:1px solid var(--border)}
+.ac-mx-detail .mk-row b{white-space:normal;text-align:right}
+.ac-waffle{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.ac-waffle i{aspect-ratio:1;border-radius:50%;background:var(--bg4);transition:background .35s var(--ease),transform .35s var(--ease)}
+@media (max-width:560px){.ac-mx-head>span:not(:first-child) em{display:none}.ac-mx{--mx-cols:minmax(66px,1.3fr) repeat(6,minmax(0,1fr))}.ac-mx-row,.ac-mx-head{padding-inline:4px}}
+@media (min-width:561px){.ac-mx-head em{font-style:normal}}
+@media (max-width:640px){.ac-sel{grid-template-columns:minmax(0,1fr);gap:16px}#lab-hours .crs-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#lab-hours .crs-seg button{padding:6px 2px;min-width:0;font-size:12px}}
+@media (max-width:480px){.ac-card{padding:12px}.ac-card-h{flex-direction:column;align-items:flex-start;gap:8px}.ac-card.is-wide .ac-card-h{flex-direction:row;align-items:center}.ac-pips{gap:1.5px}.ac-pips i{width:4px;height:11px}}
+</style>
+</head>
+<body class="crs-page" data-course="asset-classes">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal"><span class="brand-badge">T</span>Tradeframe</a>
+    <a class="nav-back" href="/app.html#courses" data-app-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>All courses</span></a>
+  </div>
+</nav>
+
+<main>
+<header class="crs-hero">
+  <div class="wrap crs-hero-grid">
+    <div>
+      <div class="fp-crumb"><a href="/courses/">Courses</a> / Asset Classes Explained</div>
+      <div class="crs-meta">
+        <span class="crs-chip is-accent">Course 04</span>
+        <span class="crs-chip">Markets</span>
+        <span class="crs-chip">Beginner</span>
+        <span class="crs-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7 min</span>
+        <span class="crs-chip is-done" data-done-chip hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Completed</span>
+      </div>
+      <h1>Asset Classes Explained</h1>
+      <p class="crs-promise">Seven markets on one map. See when each one trades, how far it moves and what it costs, then pick the one you will master.</p>
+      <div class="crs-actions">
+        <a class="btn btn-primary btn-lg" href="#lesson-1">Start lesson 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <button type="button" class="btn btn-ghost btn-lg crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+      </div>
+    </div>
+    <div class="crs-cover-frame" data-reveal="fade">
+      <div data-course-cover></div>
+    </div>
+  </div>
+</header>
+
+<div class="crs-rail" data-rail>
+  <div class="wrap crs-rail-inner">
+    <div class="crs-rail-now" data-rail-now="Asset Classes Explained"><b>Course</b><span>Asset Classes Explained</span></div>
+    <ol class="crs-steps" data-rail-steps aria-label="Lessons"></ol>
+  </div>
+  <div class="crs-progress" aria-hidden="true"><i data-rail-bar></i></div>
+</div>
+
+<!-- IN 30 SECONDS -->
+<section class="crs-section" aria-labelledby="tldr-h">
+  <div class="wrap">
+    <div class="crs-section-head">
+      <div class="crs-kick">In 30 seconds</div>
+      <h2 id="tldr-h">Four numbers worth remembering.</h2>
+    </div>
+    <div class="crs-tldr">
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <span class="crs-tl-v t-grad">7</span>
+        <span class="crs-tl-l">Main asset classes, each with its own drivers.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="crs-tl-v">6.5h</span>
+        <span class="crs-tl-l">A US stock session. Forex runs 24h on weekdays, crypto never stops.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <span class="crs-tl-v">7×</span>
+        <span class="crs-tl-l">Typical daily range of Bitcoin vs EUR/USD (illustrative).</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <span class="crs-tl-v t-b">1</span>
+        <span class="crs-tl-l">Market to master before you add a second.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="wrap crs-lesson" id="lesson-1" data-step="The map" aria-labelledby="l1-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 01</div>
+    <h2 id="l1-h">Seven markets, seven personalities.</h2>
+    <p class="crs-lede">Every chart looks alike. What moves the price does not: learn each market's <b>drivers</b> before its patterns.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">The market map</span><div class="crs-legend"><span><i class="is-box" style="--c:var(--text3)"></i>What moves it</span></div></div>
+      <div class="ac-map">
+        <article class="ac-card">
+          <div class="ac-card-h"><span class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><h3>Stocks</h3></div>
+          <p>A slice of one company.</p>
+          <svg class="ac-spark" data-spark="2" data-tone="a" aria-hidden="true"></svg>
+          <div class="ac-drv"><span>Earnings</span><span>News</span></div>
+        </article>
+        <article class="ac-card">
+          <div class="ac-card-h"><span class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><h3>ETFs &amp; indices</h3></div>
+          <p>A whole basket in one ticker.</p>
+          <svg class="ac-spark" data-spark="1" data-tone="a" aria-hidden="true"></svg>
+          <div class="ac-drv"><span>Economy</span><span>Rates</span></div>
+        </article>
+        <article class="ac-card">
+          <div class="ac-card-h"><span class="ac-ico is-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h3>Forex</h3></div>
+          <p>One currency against another.</p>
+          <svg class="ac-spark" data-spark="0.5" data-tone="b" aria-hidden="true"></svg>
+          <div class="ac-drv"><span>Rates</span><span>Central banks</span></div>
+        </article>
+        <article class="ac-card">
+          <div class="ac-card-h"><span class="ac-ico is-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><h3>Futures</h3></div>
+          <p>A contract on a future price.</p>
+          <svg class="ac-spark" data-spark="1.2" data-tone="b" aria-hidden="true"></svg>
+          <div class="ac-drv"><span>Underlying</span><span>Expiry</span></div>
+        </article>
+        <article class="ac-card">
+          <div class="ac-card-h"><span class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><h3>Commodities</h3></div>
+          <p>Oil, gold, grains, gas.</p>
+          <svg class="ac-spark" data-spark="2.5" data-tone="a" aria-hidden="true"></svg>
+          <div class="ac-drv"><span>Supply</span><span>Weather</span></div>
+        </article>
+        <article class="ac-card">
+          <div class="ac-card-h"><span class="ac-ico is-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span><h3>Crypto</h3></div>
+          <p>Digital tokens, open 24/7.</p>
+          <svg class="ac-spark" data-spark="3.5" data-tone="b" aria-hidden="true"></svg>
+          <div class="ac-drv"><span>Sentiment</span><span>Liquidity</span></div>
+        </article>
+        <article class="ac-card is-wide">
+          <div class="ac-card-h"><span class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span><h3>Options</h3></div>
+          <p>The right, not the obligation, to buy or sell another asset at a set price.</p>
+          <svg class="ac-spark" data-spark="5" data-tone="a" aria-hidden="true"></svg>
+          <div class="ac-drv"><span>Price</span><span>Time</span><span>Volatility</span></div>
+        </article>
+      </div>
+      <p class="crs-note">Sparklines are illustrative noise, scaled to each market's typical daily range.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="wrap crs-lesson" id="lesson-2" data-step="Market hours" aria-labelledby="l2-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 02</div>
+    <h2 id="l2-h">Each market keeps its own clock.</h2>
+    <p class="crs-lede">Pick a market. US stocks trade <b>6.5 hours</b> a day; crypto never closes, so it also moves while you sleep.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-hours" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Market card</span><span class="crs-live">Pick a market</span></div>
+      <div class="crs-seg is-full" data-seg="cls" aria-label="Asset class">
+        <button type="button" data-value="stk" aria-pressed="true">Stocks</button>
+        <button type="button" data-value="etf" aria-pressed="false">ETFs</button>
+        <button type="button" data-value="fx" aria-pressed="false">Forex</button>
+        <button type="button" data-value="fut" aria-pressed="false">Futures</button>
+        <button type="button" data-value="com" aria-pressed="false">Commod.</button>
+        <button type="button" data-value="cry" aria-pressed="false">Crypto</button>
+        <button type="button" data-value="opt" aria-pressed="false">Options</button>
+      </div>
+      <div class="ac-sel">
+        <div class="ac-clock">
+          <div data-o-ring></div>
+          <div class="ac-days" data-o-days aria-hidden="true"></div>
+        </div>
+        <div>
+          <div class="crs-readouts" aria-live="polite">
+            <div class="crs-readout is-hero"><span class="l">Open per week</span><span class="v" data-o="wk">32.5h</span><span class="s" data-o="when">09:30–16:00 ET</span></div>
+            <div class="crs-readout"><span class="l">Leverage</span><span class="v" data-o="lev">Low</span><span class="s" data-o="levs">Cash or modest margin</span></div>
+            <div class="crs-readout"><span class="l">Trade unit</span><span class="v" data-o="unit">1 share</span><span class="s" data-o="units">fractions at some brokers</span></div>
+          </div>
+          <p class="ac-risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span><b>Key risk:</b> <span data-o="risk">Overnight gaps around earnings and news.</span></span></p>
+        </div>
+      </div>
+      <p class="crs-note">New York time (ET), regular sessions. Extended hours and broker rules vary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="wrap crs-lesson" id="lesson-3" data-step="Volatility" aria-labelledby="l3-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 03</div>
+    <h2 id="l3-h">Same stop, very different noise.</h2>
+    <p class="crs-lede">A <b>1%</b> stop is two full days of movement on EUR/USD and less than a third of one on Bitcoin.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>Let volatility set the stop, then let the stop set the size.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-vol" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Typical daily range vs your stop</span><span class="crs-live">Interactive</span></div>
+      <div class="crs-lab-controls">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l3-stop">Stop distance</label><output data-o="stop" for="l3-stop">1%</output></div>
+          <input class="crs-range" id="l3-stop" name="stop" type="range" min="0.25" max="4" step="0.25" value="1">
+          <div class="crs-range-ends" aria-hidden="true"><span>0.25%</span><span>4%</span></div>
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">A normal day reaches it</span><span class="v" data-o="hit">5 of 6</span><span class="s">markets below</span></div>
+        <div class="crs-readout"><span class="l">On EUR/USD</span><span class="v" data-o="fx">2.0×</span><span class="s">the daily range</span></div>
+        <div class="crs-readout"><span class="l">On Bitcoin</span><span class="v" data-o="btc">0.29×</span><span class="s">the daily range</span></div>
+      </div>
+      <div class="ac-volwrap" data-volwrap>
+        <span class="ac-stop-tag" data-stop-tag>Your stop</span>
+        <ul class="crs-bars is-all-on" style="--crs-bar-l:62px;--crs-bar-v:44px" aria-label="Typical daily range by market, illustrative: EUR/USD 0.5%, S&amp;P 500 1.0%, gold 1.2%, a large stock 2.0%, crude oil 2.5%, Bitcoin 3.5%.">
+          <li class="crs-bar" data-r="0.5"><span>EUR/USD</span><span class="crs-bar-track"><i style="--v:.125"></i><u class="ac-stop"></u></span><b>0.5%</b></li>
+          <li class="crs-bar" data-r="1"><span>S&amp;P 500</span><span class="crs-bar-track"><i style="--v:.25"></i><u class="ac-stop"></u></span><b>1.0%</b></li>
+          <li class="crs-bar" data-r="1.2"><span>Gold</span><span class="crs-bar-track"><i style="--v:.3"></i><u class="ac-stop"></u></span><b>1.2%</b></li>
+          <li class="crs-bar" data-r="2"><span>Stock</span><span class="crs-bar-track"><i style="--v:.5"></i><u class="ac-stop"></u></span><b>2.0%</b></li>
+          <li class="crs-bar" data-r="2.5"><span>Crude</span><span class="crs-bar-track"><i style="--v:.625"></i><u class="ac-stop"></u></span><b>2.5%</b></li>
+          <li class="crs-bar" data-r="3.5"><span>Bitcoin</span><span class="crs-bar-track"><i style="--v:.875"></i><u class="ac-stop"></u></span><b>3.5%</b></li>
+        </ul>
+      </div>
+      <div class="crs-legend" style="margin-top:12px"><span><i style="--c:var(--accent)"></i>Stop outside normal noise</span><span><i style="--c:var(--neg)"></i>A normal day can reach it</span></div>
+    </div>
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Position for $100 risk, stop = one daily range</span></div>
+      <ul class="crs-bars is-all-on" style="--crs-bar-l:62px;--crs-bar-v:64px" aria-label="Position size for $100 of risk with a stop one daily range away: EUR/USD $20,000, S&amp;P 500 $10,000, gold $8,333, stock $5,000, crude $4,000, Bitcoin $2,857.">
+        <li class="crs-bar" style="--c:var(--accent-b)"><span>EUR/USD</span><span class="crs-bar-track"><i style="--v:1"></i></span><b>$20,000</b></li>
+        <li class="crs-bar" style="--c:var(--accent-b)"><span>S&amp;P 500</span><span class="crs-bar-track"><i style="--v:.5"></i></span><b>$10,000</b></li>
+        <li class="crs-bar" style="--c:var(--accent-b)"><span>Gold</span><span class="crs-bar-track"><i style="--v:.4167"></i></span><b>$8,333</b></li>
+        <li class="crs-bar" style="--c:var(--accent-b)"><span>Stock</span><span class="crs-bar-track"><i style="--v:.25"></i></span><b>$5,000</b></li>
+        <li class="crs-bar" style="--c:var(--accent-b)"><span>Crude</span><span class="crs-bar-track"><i style="--v:.2"></i></span><b>$4,000</b></li>
+        <li class="crs-bar" style="--c:var(--accent-b)"><span>Bitcoin</span><span class="crs-bar-track"><i style="--v:.1429"></i></span><b>$2,857</b></li>
+      </ul>
+      <p class="crs-note">Typical ranges are round, illustrative figures. Real ranges shift with every regime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="wrap crs-lesson" id="lesson-4" data-step="Side by side" aria-labelledby="l4-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 04</div>
+    <h2 id="l4-h">Compare before you commit.</h2>
+    <p class="crs-lede">More is not better, it is just more. Tap a market to see what it <b>costs</b> to trade.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-mx" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Side by side, 1 to 5</span><span class="crs-live">Tap a row</span></div>
+      <div class="ac-mx" data-mx role="group" aria-label="Asset classes rated 1 to 5 on hours, leverage, volatility, liquidity, capital needed and costs"></div>
+      <div class="ac-mx-detail" aria-live="polite">
+        <div class="mk-row"><span>Market</span><b data-o="mxn">Forex</b></div>
+        <div class="mk-row"><span>Main cost</span><b data-o="mxc">Spread + overnight swap</b></div>
+        <div class="mk-row"><span>Capital to start</span><b data-o="mxk">Small: micro lots</b></div>
+      </div>
+      <p class="crs-note">Illustrative ratings: higher means more of it, not better. Products and brokers vary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="wrap crs-lesson" id="lesson-5" data-step="Pick one" aria-labelledby="l5-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 05</div>
+    <h2 id="l5-h">Pick one market. Master it.</h2>
+    <p class="crs-lede">Spread <b>100 trades</b> over seven markets and you get 14 per market: too few to judge any of them.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>One market, one setup, 100 journaled trades. Then add a second.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-focus" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">100 journaled trades, split by market</span><span class="crs-live">Drag the slider</span></div>
+      <div class="crs-lab-controls">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l5-n">Markets traded</label><output data-o="n" for="l5-n">7</output></div>
+          <input class="crs-range" id="l5-n" name="n" type="range" min="1" max="7" step="1" value="7">
+          <div class="crs-range-ends" aria-hidden="true"><span>1</span><span>7</span></div>
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">Trades per market</span><span class="v" data-o="per">≈ 14</span><span class="s">to judge each one</span></div>
+        <div class="crs-readout"><span class="l">vs one market</span><span class="v t-neg" data-o="vs">−86%</span><span class="s">data per market</span></div>
+      </div>
+      <div class="ac-waffle" data-waffle role="img" aria-label="100 trades split across 7 markets: about 14 each."></div>
+      <div class="crs-legend" style="margin-top:10px"><span><i class="is-box" style="--c:var(--accent)"></i><i class="is-box" style="--c:var(--accent-b)"></i>One block = one market's trades</span></div>
+      <div class="crs-divider"></div>
+      <div class="crs-panel-head"><span class="crs-label">Choosing your first market</span></div>
+      <ol class="crs-flow">
+        <li><span class="crs-flow-n"></span><div><h3>Fit your hours <span class="crs-flow-tag">lesson 2</span></h3><p>Its session overlaps your free time.</p></div></li>
+        <li><span class="crs-flow-n"></span><div><h3>Fit your capital <span class="crs-flow-tag">trade unit</span></h3><p>The smallest size still lets you risk 1%.</p></div></li>
+        <li class="is-b"><span class="crs-flow-n"></span><div><h3>Journal 100 trades <span class="crs-flow-tag">one setup</span></h3><p>Enough to see whether the edge is real.</p></div></li>
+        <li class="is-pos"><span class="crs-flow-n"></span><div><h3>Then add a second <span class="crs-flow-tag">not before</span></h3><p>Compare both, market by market.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="wrap crs-lesson" id="quiz" data-step="Check yourself" data-step-kind="quiz" aria-labelledby="quiz-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Check yourself</div>
+    <h2 id="quiz-h">Three questions to finish.</h2>
+    <p class="crs-lede">Get all three right and the course is marked complete. Wrong answers explain why, and you can retry.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-quiz" data-quiz>
+      <script type="application/json">{"pass":3,"questions":[
+        {"q":"Which market trades 24 hours a day, 7 days a week?","options":["Forex","Crypto","Futures"],"answer":1,"why":"Crypto never closes. Forex and futures pause for the weekend."},
+        {"q":"Same 1% stop on EUR/USD (typical day 0.5%) and Bitcoin (typical day 3.5%). Which stop sits inside normal noise?","options":["Bitcoin","EUR/USD","Both equally"],"answer":0,"why":"A typical Bitcoin day travels 3.5%, so 1% is well inside it. On EUR/USD it is two full daily ranges."},
+        {"q":"You journal 100 trades split evenly over 5 markets. How many per market?","options":["50","10","20"],"answer":2,"why":"100 ÷ 5 = 20 trades each: too thin to judge any single market."}
+      ]}</script>
+      <noscript><p class="crs-note">Enable JavaScript to take the quiz.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="crs-section" aria-labelledby="apply-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="crs-apply" data-reveal>
+      <div>
+        <div class="crs-kick">Apply it in Tradeframe</div>
+        <h2 id="apply-h">Tag every trade by market.</h2>
+        <p>Log the asset on each trade, keep a separate account per market if you like, and see which market actually pays you.</p>
+        <div class="crs-actions">
+          <a class="btn btn-primary" href="/app.html#journal">See the trade journal<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="btn btn-ghost" href="/app.html#dashboard">Separate accounts</a>
+        </div>
+      </div>
+      <div class="crs-apply-mock" aria-label="Example of three journaled trades on three different markets, each tagged with its asset" role="img">
+        <div class="mk-head"><span class="crs-label">Journal · by asset</span><span class="mk-status">3 markets</span></div>
+        <div class="mk-tcard"><div><div class="a">EURUSD <span class="badge blong">LONG</span></div><div class="t"><span class="mk-pat">Forex</span><span>London</span></div></div><div class="r"><b class="pos">+$80</b><small>+0.80R</small></div></div>
+        <div class="mk-tcard"><div><div class="a">MES <span class="badge bshort">SHORT</span></div><div class="t"><span class="mk-pat">Futures</span><span>New York</span></div></div><div class="r"><b class="neg">−$100</b><small>−1.00R</small></div></div>
+        <div class="mk-tcard"><div><div class="a">BTCUSD <span class="badge blong">LONG</span></div><div class="t"><span class="mk-pat">Crypto</span><span>Weekend</span></div></div><div class="r"><b class="pos">+$160</b><small>+1.60R</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="crs-section" aria-labelledby="next-h" style="padding-top:8px">
+  <div class="wrap">
+    <div class="crs-section-head"><div class="crs-kick">Keep going</div><h2 id="next-h">Next in the series.</h2></div>
+    <nav class="crs-pager" data-course-pager aria-label="Previous and next course"><a class="crs-pg is-next" href="/courses/leverage-margin.html"><span><small>Next · Course 05</small><b>Leverage &amp; Margin</b></span></a></nav>
+    <div class="crs-end">
+      <a class="btn btn-ghost" href="/courses/" data-app-back><span>All courses</span></a>
+      <button type="button" class="btn btn-ghost crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+    </div>
+    <p class="crs-disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Educational content only — not investment advice. Market names are examples, not recommendations; figures are illustrative. Trading leveraged products carries a high risk of losing money.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal" style="font-size:15px"><span class="brand-badge" style="width:26px;height:26px;font-size:13px">T</span>Tradeframe</a>
+      <div class="foot-links">
+        <a href="/courses/">Courses</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/legal.html">Legal Notice</a>
+      </div>
+    </div>
+    <p class="foot-note">Tradeframe courses are educational content only — not investment, financial or tax advice, and no trade recommendations. Simulations and statistics are illustrative, not a prediction of results. Trading leveraged products carries a high risk of losing money. © 2026 Tradeframe.</p>
+  </div>
+</footer>
+
+<script>
+/* Course 04 labs. Runs once courses.js has booted (TFC is ready). */
+document.addEventListener('tfc:ready',function(){
+  var F=TFC.fmt,D=document;
+  function $$(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s));}
+
+  /* Lesson 1: sparklines, seeded noise scaled to each market's typical range */
+  var sparks=$$('[data-spark]'),series=[],maxVol=0;
+  sparks.forEach(function(s,k){
+    var vol=+s.getAttribute('data-spark'),rnd=TFC.rng(404+k*17),y=0,p=[],lo=0,hi=0;
+    for(var i=0;i<48;i++){y+=rnd()-0.5;p.push(y);lo=Math.min(lo,y);hi=Math.max(hi,y);}
+    var mid=(lo+hi)/2,half=(hi-lo)/2||1;p=p.map(function(v){return (v-mid)/half*vol;});
+    maxVol=Math.max(maxVol,vol);series.push(p);
+  });
+  sparks.forEach(function(s,k){
+    var p=series[k],sc=13/maxVol,d='';
+    p.forEach(function(v,i){d+=(i?'L':'M')+(i/(p.length-1)*100).toFixed(2)+','+(15-v*sc).toFixed(2);});
+    s.setAttribute('viewBox','0 0 100 30');s.setAttribute('preserveAspectRatio','none');
+    s.innerHTML='<line x1="0" x2="100" y1="15" y2="15"/><path d="'+d+'" style="stroke:var('+(s.getAttribute('data-tone')==='b'?'--accent-b':'--accent')+')"/>';
+  });
+
+  /* Lesson 2: market card with a 24h clock (ET) */
+  var AC={
+    stk:{h:[[9.5,16]],day:'6.5h',days:[1,1,1,1,1,0,0],wk:32.5,when:'09:30–16:00 ET, Mon–Fri',lev:'Low',levs:'Cash or modest margin',unit:'1 share',units:'fractions at some brokers',risk:'Overnight gaps around earnings and news.'},
+    etf:{h:[[9.5,16]],day:'6.5h',days:[1,1,1,1,1,0,0],wk:32.5,when:'09:30–16:00 ET, Mon–Fri',lev:'Low',levs:'Same rules as stocks',unit:'1 share',units:'of the whole basket',risk:'Market-wide sell-offs hit every holding at once.'},
+    fx:{h:[[0,24]],day:'24h',days:[1,1,1,1,1,0,.5],wk:120,when:'Sun 17:00 to Fri 17:00 ET',lev:'High',levs:'Small margin per lot',unit:'1,000',units:'units: a micro lot',risk:'High leverage meets surprise rate decisions.'},
+    fut:{h:[[0,17],[18,24]],day:'23h',days:[1,1,1,1,1,0,.5],wk:115,when:'18:00–17:00 ET, 1h daily pause',lev:'High',levs:'Margin is a slice of the contract',unit:'1 contract',units:'micro index = $5 × index',risk:'Leverage, and a contract that expires.'},
+    com:{h:[[0,17],[18,24]],day:'23h',days:[1,1,1,1,1,0,.5],wk:115,when:'Mostly via futures, 18:00–17:00 ET',lev:'High',levs:'Traded through futures margin',unit:'1,000 bbl',units:'one crude oil contract',risk:'Supply shocks and sharp gaps.'},
+    cry:{h:[[0,24]],day:'24h',days:[1,1,1,1,1,1,1],wk:168,when:'24/7, holidays included',lev:'Varies',levs:'From none to extreme',unit:'0.001 BTC',units:'fractions of a coin',risk:'It never closes: big moves while you sleep.'},
+    opt:{h:[[9.5,16]],day:'6.5h',days:[1,1,1,1,1,0,0],wk:32.5,when:'09:30–16:00 ET, Mon–Fri',lev:'Built-in',levs:'Small premium, large exposure',unit:'100 shares',units:'per US stock option',risk:'Time decay shaves value off every day.'}
+  };
+  var NAMES={stk:'Stocks',etf:'ETFs and indices',fx:'Forex',fut:'Futures',com:'Commodities',cry:'Crypto',opt:'Options'};
+  function pt(h,r){var a=h/24*2*Math.PI-Math.PI/2;return [100+r*Math.cos(a),100+r*Math.sin(a)];}
+  function arc(h0,h1,r){
+    if(h1-h0>=24)return '<circle cx="100" cy="100" r="'+r+'" style="fill:none;stroke:url(#acg)" stroke-width="14"/>';
+    var a=pt(h0,r),b=pt(h1,r);
+    return '<path d="M'+a[0].toFixed(2)+','+a[1].toFixed(2)+'A'+r+','+r+' 0 '+(h1-h0>12?1:0)+' 1 '+b[0].toFixed(2)+','+b[1].toFixed(2)+'" style="fill:none;stroke:url(#acg)" stroke-width="14" stroke-linecap="butt"/>';
+  }
+  function ring(c){
+    var s='<svg class="ac-ring" viewBox="0 0 200 200" role="img" aria-label="24-hour clock in New York time: open '+c.when+', '+c.day+' per day."><defs><linearGradient id="acg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-b)"/></linearGradient></defs>';
+    s+='<circle cx="100" cy="100" r="74" style="fill:none;stroke:var(--bg4)" stroke-width="14"/>';
+    c.h.forEach(function(iv){s+=arc(iv[0],iv[1],74);});
+    for(var h=0;h<24;h++){var q=h%6===0,a=pt(h,q?58:61),b=pt(h,64);s+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" style="stroke:var('+(q?'--text3':'--border2')+')" stroke-width="'+(q?1.5:1)+'"/>';}
+    s+='<text x="100" y="11" text-anchor="middle">00</text><text x="197" y="104" text-anchor="end">06</text><text x="100" y="198" text-anchor="middle">12</text><text x="3" y="104">18</text>';
+    s+='<text class="v" x="100" y="104" text-anchor="middle">'+c.day+'</text><text class="s" x="100" y="122" text-anchor="middle">per day · ET</text></svg>';
+    return s;
+  }
+  var DAYL=['M','T','W','T','F','S','S'];
+  TFC.lab('#lab-hours',function(v,ui){
+    var c=AC[v.cls]||AC.stk;
+    ui.root.querySelector('[data-o-ring]').innerHTML=ring(c);
+    ui.root.querySelector('[data-o-days]').innerHTML=c.days.map(function(d,i){return '<span class="'+(d===1?'is-on':d?'is-half':'')+'">'+DAYL[i]+'</span>';}).join('');
+    ui.out('wk',F.n(c.wk,c.wk%1?1:0)+'h');ui.out('when',c.when);
+    ui.out('lev',c.lev);ui.out('levs',c.levs);ui.out('unit',c.unit);ui.out('units',c.units);ui.out('risk',c.risk);
+  });
+
+  /* Lesson 3: stop distance vs typical daily range (scale max 4%) */
+  var wrap=D.querySelector('[data-volwrap]'),tag=D.querySelector('[data-stop-tag]'),rows=$$('#lab-vol [data-r]');
+  TFC.lab('#lab-vol',function(v,ui){
+    var s=v.stop,f=s/4,hit=0;
+    ui.out('stop',F.pct(s,s%1?(s*100%10?2:1):0));
+    rows.forEach(function(li){var r=+li.getAttribute('data-r'),over=r>=s;if(over)hit++;li.style.setProperty('--c',over?'var(--neg)':'var(--accent)');li.querySelector('.ac-stop').style.left=(f*100)+'%';});
+    tag.style.left='calc(74px + (100% - 130px) * '+f+')';
+    var he=ui.el('hit');he.textContent=hit+' of 6';he.className='v '+(hit>=4?'t-neg':hit>=2?'t-b':'t-pos');
+    ui.out('fx',F.n(s/0.5,1)+'×');ui.out('btc',F.n(s/3.5,2)+'×');
+  });
+
+  /* Lesson 4: comparison grid, ratings 1 to 5 */
+  var COLS=[
+    ['Hours','<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'],
+    ['Leverage','<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'],
+    ['Volatility','<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'],
+    ['Liquidity','<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>'],
+    ['Capital','<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'],
+    ['Costs','<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>']
+  ];
+  var MX=[
+    ['stk','Stocks',[2,2,3,3,1,2],'Commission + spread','Small: fractional shares'],
+    ['etf','ETFs',[2,2,2,4,1,1],'Spread + small yearly fee','Small: one share'],
+    ['fx','Forex',[4,5,1,5,1,2],'Spread + overnight swap','Small: micro lots'],
+    ['fut','Futures',[4,4,3,4,4,2],'Commission + exchange fees','Larger: margin per contract'],
+    ['com','Commod.',[4,4,4,3,4,3],'Commission + roll costs','Larger: futures margin'],
+    ['cry','Crypto',[5,3,5,3,1,3],'Trading fees + spread','Small: fractions of a coin'],
+    ['opt','Options',[2,4,5,2,2,4],'Wide spreads + per-contract fee','Medium: premium × 100']
+  ];
+  var mx=D.querySelector('[data-mx]'),ic=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';};
+  var h='<div class="ac-mx-head" aria-hidden="true"><span>Market</span>'+COLS.map(function(c){return '<span title="'+c[0]+'">'+ic(c[1])+'<em>'+c[0]+'</em></span>';}).join('')+'</div>';
+  MX.forEach(function(r,i){
+    var lab=NAMES[r[0]]+': '+COLS.map(function(c,j){return c[0]+' '+r[2][j]+' of 5';}).join(', ');
+    h+='<button type="button" class="ac-mx-row" data-i="'+i+'" aria-pressed="'+(r[0]==='fx')+'" aria-label="'+lab+'"><b>'+r[1]+'</b>'+r[2].map(function(n){var p='';for(var k=0;k<5;k++)p+='<i'+(k<n?' class="on"':'')+'></i>';return '<span class="ac-pips">'+p+'</span>';}).join('')+'</button>';
+  });
+  mx.innerHTML=h;
+  var mrows=$$('.ac-mx-row',mx),det=D.getElementById('lab-mx');
+  function pick(i){
+    mrows.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
+    var r=MX[i];
+    det.querySelector('[data-o="mxn"]').textContent=NAMES[r[0]];
+    det.querySelector('[data-o="mxc"]').textContent=r[3];
+    det.querySelector('[data-o="mxk"]').textContent=r[4];
+  }
+  mrows.forEach(function(b,i){
+    b.addEventListener('click',function(){pick(i);});
+    b.addEventListener('keydown',function(e){var j=e.key==='ArrowDown'?i+1:e.key==='ArrowUp'?i-1:null;if(j==null)return;e.preventDefault();j=(j+mrows.length)%mrows.length;pick(j);mrows[j].focus();});
+  });
+
+  /* Lesson 5: 100 trades split across N markets (waffle) */
+  var waf=D.querySelector('[data-waffle]'),cells='';for(var i=0;i<100;i++)cells+='<i></i>';waf.innerHTML=cells;
+  var dots=$$('i',waf);
+  TFC.lab('#lab-focus',function(v,ui){
+    var n=v.n,base=Math.floor(100/n),rem=100-base*n,per=100/n,sizes=[],g;
+    for(g=0;g<n;g++)sizes.push(base+(g<rem?1:0));
+    var gi=0,cnt=0;
+    dots.forEach(function(d){
+      if(cnt>=sizes[gi]){gi++;cnt=0;}
+      cnt++;
+      d.style.background=gi%2?'var(--accent-b)':'var(--accent)';
+    });
+    ui.out('n',String(n));
+    ui.out('per',(per%1?'≈ ':'')+F.int(per));
+    var ve=ui.el('vs');ve.textContent=F.spct((1/n-1)*100,0);ve.className='v '+(n===1?'t-pos':'t-neg');
+    waf.setAttribute('aria-label','100 trades split across '+n+' market'+(n>1?'s':'')+': '+(per%1?'about ':'')+F.int(per)+' each.');
+  });
+});
+</script>
+<script src="/assets/courses-data.js" defer></script>
+<script src="/assets/courses.js" defer></script>
+<script src="/assets/tf-stats.js" defer></script>
+</body>
+</html>

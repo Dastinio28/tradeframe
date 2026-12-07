@@ -1,0 +1,50 @@
+# ── Dependencies ────────────────────────────────────────────
+node_modules/
+**/node_modules/
+
+# ── Secrets & credentials — NE JAMAIS COMMITER ──────────────
+# Cle privee service-account Google (admin Firestore)
+**/service-account.json
+service-account*.json
+*-service-account.json
+# Secrets billing (Cloudflare API token, Lemon Squeezy webhook secret)
+setup/billing-secrets.json
+billing-secrets.json
+# Env local du Worker Cloudflare
+**/.dev.vars
+.dev.vars
+# Cache credentials Firebase CLI (si jamais copie dans le repo)
+**/firebase-tools.json
+.runtimeconfig.json
+# Fichiers d'env generiques
+.env
+.env.*
+!.env.example
+
+# ── Caches Firebase / Wrangler ─────────────────────────────
+.firebase/
+.wrangler/
+*-debug.log
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# ── Sauvegardes / bruit editeur / OS ──────────────────────
+*.bak
+index.html.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ── Claude Code (garder launch.json, ignorer le local) ────
+.claude/settings.local.json
+
+# ── Garder les exemples suivis ────────────────────────────
+!setup/billing-secrets.example.json
+
+# Journal du collecteur de stockage
+scripts/usage/last-run.log
+
+# Capacitor
+www/

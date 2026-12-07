@@ -1,0 +1,1178 @@
+rules_version = '2';
+
+// Trading journal — one private tree per signed-in user.
+//
+//   users/{uid}                          activeAccountId, onboarded, subscription
+//   users/{uid}/accounts/{accountId}     name, colour, accountType
+//     .../trades/{tradeId}               one document per trade
+//     .../calNotes/{month-YYYY-MM}       one document per month note
+//     .../calNotes/{YYYY}/{MM}/{DD}      day notes (the day key contains "/",
+//                                        so it nests as sub-collections)
+//     .../meta/state                     rules, R value, schedule, checklist…
+//
+// Guarantees:
+//   1. A user only ever touches their own subtree (uid match).
+//   2. Only a confirmed email address may write. An address nobody proved they
+//      own cannot accumulate data here, and it is what makes password recovery
+//      meaningful. Google sign-in arrives already verified.
+//   3. `subscription` on the user doc is a TRUSTED-BACKEND field. The client may
+//      read it but can never create or change it, so Pro cannot be self-granted
+//      from the browser. It is written only by the Admin credential (Cloudflare
+//      Worker / Cloud Function) or from the Firebase console.
+//   4. Writes are only allowed on the exact paths the app writes to, and every
+//      free-text field is size-capped server-side (2026-09-17). The browser is
+//      not the place where "a note is at most 20 000 characters" is decided: a
+//      stolen ID token could otherwise push megabyte documents into the tree
+//      until the project's daily Firestore quota is exhausted for everyone.
+//      Types are checked only where the app guarantees them, so that legacy
+//      documents from the localStorage era still round-trip on edit.
+//
+// Reads and deletes stay open to the owner even while unverified: someone must
+// never be locked away from data they already own, and account erasure (RGPD)
+// has to keep working whatever the state of the mailbox.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function hasVerifiedEmail() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function canWrite(userId) {
+      return isOwner(userId) && hasVerifiedEmail();
+    }
+
+    // "If this field is a string, it must stay under `max` characters."
+    // A non-string legacy value is left alone on purpose — the goal here is a
+    // hard ceiling on storage, not a schema migration that locks old docs.
+    function capped(field, max) {
+      return !(field in request.resource.data)
+             || !(request.resource.data[field] is string)
+             || request.resource.data[field].size() <= max;
+    }
+
+    // Screenshots: a base64 RASTER data URL (2026-11-16: svg+xml and any other
+    // scriptable type refused server-side), ~70 KB after client compression.
+    // 400 000 characters leaves room for legacy uncompressed ones.
+    function imageOk() {
+      return !('image' in request.resource.data)
+             || request.resource.data.image == null
+             || (request.resource.data.image is string
+                 && request.resource.data.image.size() <= 400000
+                 && request.resource.data.image.matches('^data:image/(png|jpeg|jpg|gif|webp|avif|bmp);base64,.*'));
+    }
+
+    function tradeOk() {
+      return capped('asset', 200) && capped('type', 200) && capped('instrument', 200)
+             && capped('dir', 20) && capped('status', 20) && capped('result', 20)
+             && capped('session', 200) && capped('emotion', 500)
+             && capped('date', 40) && capped('exitDate', 40) && capped('time', 20) && capped('dur', 40)
+             && capped('lesson', 20000) && capped('notes', 20000)
+             && imageOk();
+    }
+
+    function accountOk() {
+      return capped('name', 200) && capped('color', 60) && capped('accountType', 60);
+    }
+
+    function noteOk() {
+      return capped('text', 20000) && imageOk();
+    }
+
+    // Course progress (2026-10-06): {slug: {d: bool, t: ms}} for the 10 public
+    // courses — a small map, capped so it cannot grow into a storage sink.
+    function coursesOk() {
+      return !('courses' in request.resource.data)
+             || (request.resource.data.courses is map
+                 && request.resource.data.courses.size() <= 40);
+    }
+
+    // Account preferences (2026-10-06): {key: {v: string|null, t: ms}} — theme,
+    // sidebar sections, dismissed banners, per-account one-shot flags. Rules
+    // cannot iterate a map, so: a map of <= 60 keys, and the two keys that are
+    // not free text (theme, nav) are checked when present. The client
+    // whitelists every other key and caps each value at 2000 chars.
+    function prefsOk() {
+      return !('prefs' in request.resource.data)
+             || (request.resource.data.prefs is map
+                 && request.resource.data.prefs.size() <= 60
+                 && (!('theme' in request.resource.data.prefs)
+                     || (request.resource.data.prefs.theme is map
+                         && request.resource.data.prefs.theme.get('v', null) in ['light', 'dark', null]))
+                 && (!('nav' in request.resource.data.prefs)
+                     || (request.resource.data.prefs.nav is map
+                         && (request.resource.data.prefs.nav.get('v', null) == null
+                             || (request.resource.data.prefs.nav.get('v', null) is string
+                                 && request.resource.data.prefs.nav.get('v', null).size() <= 2000)))));
+    }
+
+    // The user doc itself: subscription must be identical before/after any
+    // client write (create: absent; update: unchanged).
+    match /users/{userId} {
+      allow read:   if isOwner(userId);
+      allow delete: if isOwner(userId);
+      allow create: if canWrite(userId)
+                    && !('subscription' in request.resource.data)
+                    && capped('activeAccountId', 200)
+                    && coursesOk()
+                    && prefsOk();
+      allow update: if canWrite(userId)
+                    && !request.resource.data.diff(resource.data)
+                          .affectedKeys().hasAny(['subscription'])
+                    && capped('activeAccountId', 200)
+                    && coursesOk()
+                    && prefsOk();
+    }
+
+    // Reads and deletes stay recursive over the whole private subtree.
+    match /users/{userId}/{document=**} {
+      allow read:   if isOwner(userId);
+      allow delete: if isOwner(userId);
+    }
+
+    // Writes are enumerated path by path — no recursive write rule, otherwise
+    // it would grant what the validations below are meant to refuse.
+    match /users/{userId}/accounts/{accountId} {
+      allow create, update: if canWrite(userId) && accountOk();
+    }
+
+    match /users/{userId}/accounts/{accountId}/trades/{tradeId} {
+      allow create, update: if canWrite(userId) && tradeOk();
+    }
+
+    // Month notes: calNotes/month-YYYY-MM
+    match /users/{userId}/accounts/{accountId}/calNotes/{noteKey} {
+      allow create, update: if canWrite(userId) && noteOk();
+    }
+
+    // Day notes: the key "YYYY/MM/DD" nests two levels deeper.
+    match /users/{userId}/accounts/{accountId}/calNotes/{year}/{month}/{day} {
+      allow create, update: if canWrite(userId) && noteOk();
+    }
+
+    // The app only ever writes meta/state (2026-09-30: other ids refused, so a
+    // stolen token cannot fan out unbounded 1 MiB side documents here).
+    match /users/{userId}/accounts/{accountId}/meta/{metaDoc} {
+      allow create, update: if canWrite(userId) && metaDoc == 'state';
+    }
+
+    // SnapWeek (another app hosted on this project): the signed-in user's own
+    // photo-app data, one private tree per uid. Owner-only; no email
+    // verification gate. Images live inline as compressed data URLs (Storage is
+    // not provisioned), so each image field is typed and capped below the 1 MiB
+    // document limit. Free-text fields are capped too (2026-09-22): a stolen
+    // token or a scripted account could otherwise spam unbounded bio/caption/
+    // comment text and burn the shared project's daily quota.
+    function swImageOk(field, max) {
+      return !(field in request.resource.data)
+             || request.resource.data[field] == null
+             || request.resource.data[field] == ''
+             || (request.resource.data[field] is string
+                 && request.resource.data[field].size() <= max
+                 && request.resource.data[field].matches('^(data:image/(jpeg|png|webp);base64,|https://).*'));
+    }
+
+    function swTextOk() {
+      return capped('name', 100) && capped('handle', 60) && capped('bio', 2000)
+             && capped('caption', 2000) && capped('text', 2000);
+    }
+
+    // Annuaire public (2026-09-23) : un membre connecte peut chercher les autres
+    // par pseudo ou par nom et ouvrir leur profil. Ecriture par le proprietaire
+    // seulement ; le pseudo est reserve une fois (snapweekHandles).
+    // Durcissement 2026-09-30 : cles autorisees, types et tailles, lien http(s)
+    // seulement, pseudo reellement detenu (snapweekHandles dans le meme lot), et
+    // `hidden` (masquage pose par un administrateur) intouchable par le membre :
+    // ni modifiable, ni contournable en supprimant puis recreant la fiche.
+    function swStr(d, k, max) {
+      return !(k in d) || d[k] == null || (d[k] is string && d[k].size() <= max);
+    }
+    function swNum(d, k) {
+      return !(k in d) || d[k] == null || d[k] is number;
+    }
+    function swLinkOk(links, i) {
+      return links.size() <= i
+             || (links[i] is map
+                 && links[i].keys().hasOnly(['id', 'kind', 'url'])
+                 && swStr(links[i], 'id', 64) && swStr(links[i], 'kind', 20)
+                 && links[i].url is string && links[i].url.size() <= 500
+                 && links[i].url.matches('^https?://[^ ]+$'));
+    }
+    function swLinksOk(d) {
+      return !('links' in d) || d.links == null
+             || (d.links is list && d.links.size() <= 8
+                 && swLinkOk(d.links, 0) && swLinkOk(d.links, 1) && swLinkOk(d.links, 2) && swLinkOk(d.links, 3)
+                 && swLinkOk(d.links, 4) && swLinkOk(d.links, 5) && swLinkOk(d.links, 6) && swLinkOk(d.links, 7));
+    }
+    function swPlaceOk(d) {
+      return !('place' in d) || d.place == null
+             || (d.place is map && d.place.size() <= 12 && swStr(d.place, 'label', 200));
+    }
+    function publicOk(userId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['handle', 'handleLower', 'name', 'nameLower', 'avatar', 'bio', 'league',
+                               'points', 'joinedAt', 'isPrivate', 'place', 'streak', 'bestRank', 'podiums',
+                               'links', 'updatedAt', 'hidden'])
+             && d.handle is string && d.handle.size() >= 1
+             && d.handleLower == d.handle.lower()
+             && d.isPrivate is bool
+             && swImageOk('avatar', 200000)
+             && swStr(d, 'name', 100) && swStr(d, 'nameLower', 100)
+             && swStr(d, 'handle', 60) && swStr(d, 'handleLower', 60)
+             && swStr(d, 'bio', 2000) && swStr(d, 'league', 20)
+             && swNum(d, 'points') && swNum(d, 'joinedAt') && swNum(d, 'streak')
+             && swNum(d, 'bestRank') && swNum(d, 'podiums') && swNum(d, 'updatedAt')
+             && swLinksOk(d) && swPlaceOk(d)
+             && getAfter(/databases/$(database)/documents/snapweekHandles/$(d.handleLower)).data.uid == userId;
+    }
+
+    match /snapweekPublic/{userId} {
+      allow read: if request.auth != null;
+      allow create: if isOwner(userId) && notBanned() && publicOk(userId)
+                    && !('hidden' in request.resource.data);
+      allow update: if isOwner(userId) && notBanned() && publicOk(userId)
+                    && !affected().hasAny(['hidden']);
+      // Fondateurs : suppression d'un compte signale (stats > Reports), meme masque.
+      allow delete: if (isOwner(userId) && resource.data.get('hidden', false) != true) || isFounder();
+    }
+
+    // Un pseudo ne se reserve qu'avec la fiche publique qui le porte, dans le meme lot.
+    function handleBacked(handle) {
+      return getAfter(/databases/$(database)/documents/snapweekPublic/$(request.auth.uid)).data.handleLower == handle;
+    }
+
+    match /snapweekHandles/{handle} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && notBanned()
+                    && handle == handle.lower() && handle.size() <= 60
+                    && request.resource.data.keys().hasOnly(['uid'])
+                    && request.resource.data.uid == request.auth.uid
+                    && handleBacked(handle);
+      allow update: if request.auth != null && notBanned()
+                    && resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid'])
+                    && request.resource.data.uid == request.auth.uid
+                    && handleBacked(handle);
+      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isFounder());
+    }
+
+    // Signalements (durci le 2026-10-19) : un seul par signaleur et par cible. Id =
+    // {signaleur}_{cible}_{acct | id de photo} : le meme couple ne se recree pas (pas de
+    // mise a jour), donc impossible de gonfler le compte d'un membre. Lecture et
+    // suppression : fondateurs (stats > Reports).
+    match /snapweekReports/{reportId} {
+      allow create: if request.auth != null && notBanned()
+                    && request.resource.data.keys().hasOnly(['targetUid', 'reporterUid', 'reason', 'createdAt', 'photoId', 'category'])
+                    && request.resource.data.keys().hasAll(['targetUid', 'reporterUid', 'reason', 'createdAt'])
+                    && request.resource.data.reporterUid == request.auth.uid
+                    && request.resource.data.targetUid is string
+                    && request.resource.data.targetUid.size() <= 128
+                    && request.resource.data.targetUid != request.auth.uid
+                    && swNum(request.resource.data, 'createdAt')
+                    && swStr(request.resource.data, 'photoId', 128)
+                    && swStr(request.resource.data, 'category', 40)
+                    && capped('reason', 500)
+                    && reportId == request.auth.uid + '_' + request.resource.data.targetUid + '_'
+                                   + request.resource.data.get('photoId', 'acct');
+      allow read, delete: if isFounder();
+      allow update: if false;
+    }
+
+    // ---- Couche sociale partagee (2026-09-23) : photos, j'aime, commentaires,
+    // abonnements, notifications entre vrais membres. Les compteurs sont des champs
+    // du document photo ; un client ne peut les bouger que de 1 et seulement avec
+    // le document enfant correspondant dans la meme ecriture (existsAfter).
+    function signedIn() { return request.auth != null; }
+    function affected() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // Amis (2026-09-23) : id du document = paire d'uid triee.
+    function pairOf(x, y) { return x < y ? x + '_' + y : y + '_' + x; }
+    // Comptes prives (2026-09-30) : seul un ami ACCEPTE voit les photos non publiques.
+    // Suivre un compte ne suffit plus (le suivi est instantane, donc ne protegeait rien).
+    function isFriend(other) {
+      let f = /databases/$(database)/documents/snapweekFriends/$(pairOf(request.auth.uid, other));
+      return exists(f) && get(f).data.status == 'accepted';
+    }
+
+    // Anti-spam des publications (2026-09-30) : regle produit = 1 photo par jour et
+    // 7 par semaine de theme (cote client). Cote serveur, un document compteur par
+    // membre (snapweekPostQuota/{uid}) avance de 1 dans le MEME lot que chaque
+    // creation de photo partagee : au plus 2 par jour UTC et 9 par semaine UTC
+    // (lundi-dimanche), marge pour le decalage horaire et une republication apres
+    // suppression. Jour et semaine calcules sur l'heure serveur.
+    function swDay() { return math.floor(request.time.toMillis() / 86400000); }
+    function swWeek() { return math.floor((request.time.toMillis() + 259200000) / 604800000); }
+    function quotaPath(uid) { return /databases/$(database)/documents/snapweekPostQuota/$(uid); }
+
+    match /snapweekPhotos/{photoId} {
+      function likePath() {
+        return /databases/$(database)/documents/snapweekPhotos/$(photoId)/likes/$(request.auth.uid);
+      }
+      function savePath() {
+        return /databases/$(database)/documents/snapweekPhotos/$(photoId)/saves/$(request.auth.uid);
+      }
+      function photoPath() { return /databases/$(database)/documents/snapweekPhotos/$(photoId); }
+      function viewPath() {
+        return /databases/$(database)/documents/snapweekPhotos/$(photoId)/views/$(request.auth.uid);
+      }
+      function count(k) { return resource.data.get(k, 0); }
+      function step(k, path) {
+        return affected().hasOnly([k])
+               && ((existsAfter(path) && !exists(path) && request.resource.data[k] == count(k) + 1)
+                   || (!existsAfter(path) && exists(path)
+                       && request.resource.data[k] == count(k) - 1 && request.resource.data[k] >= 0));
+      }
+      // Compteur de commentaires (2026-09-30) : chaque pas de +/-1 nomme le commentaire
+      // cree ou supprime dans le meme lot (`lastCommentId`), sinon il etait gonflable a volonte.
+      function commentStep() {
+        let c = /databases/$(database)/documents/snapweekPhotos/$(photoId)/comments/$(request.resource.data.lastCommentId);
+        return affected().hasOnly(['commentCount', 'lastCommentId'])
+               && request.resource.data.lastCommentId is string
+               && request.resource.data.lastCommentId.size() <= 128
+               && ((existsAfter(c) && !exists(c) && request.resource.data.commentCount == count('commentCount') + 1)
+                   || (!existsAfter(c) && exists(c)
+                       && request.resource.data.commentCount == count('commentCount') - 1
+                       && request.resource.data.commentCount >= 0));
+      }
+      // Vues : une par membre et par photo (document views/{uid} cree dans le meme lot).
+      function viewStep() {
+        return affected().hasOnly(['views'])
+               && existsAfter(viewPath()) && !exists(viewPath())
+               && request.resource.data.views == count('views') + 1;
+      }
+      function photoOk() {
+        let d = request.resource.data;
+        return d.ownerUid == request.auth.uid
+               && d.isPublic is bool
+               && swImageOk('image', 850000)
+               && capped('caption', 2000)
+               && swStr(d, 'weekId', 20) && swStr(d, 'themeId', 60) && swStr(d, 'filter', 40)
+               && swStr(d, 'tone', 40) && swStr(d, 'camera', 120) && swStr(d, 'lens', 120)
+               && (!('tags' in d) || d.tags == null || (d.tags is list && d.tags.size() <= 30))
+               && swPlaceOk(d);
+      }
+      // Compteurs et moderation (`removed`) : jamais poses ni changes par le proprietaire ;
+      // la semaine d'une photo publiee ne change plus (pas de report dans une autre course).
+      function reserved() { return ['likeCount', 'commentCount', 'saveCount', 'views', 'removed', 'lastCommentId']; }
+      function canSee(p) {
+        return p.isPublic == true || p.ownerUid == request.auth.uid || isFounder() || isFriend(p.ownerUid);
+      }
+      // Un non-ami ne touche pas aux compteurs d'une photo privee, sauf pour retirer
+      // ce qu'il y avait mis avant (ancien j'aime d'un abonne).
+      function seesOrUndoes(k) {
+        return canSee(resource.data) || request.resource.data.get(k, 0) < count(k);
+      }
+      // Creation : le compteur du membre avance de 1 dans ce lot et nomme cette photo.
+      function quotaBumped() {
+        let q = quotaPath(request.auth.uid);
+        return getAfter(q).data.photoId == photoId
+               && getAfter(q).data.total == (exists(q) ? get(q).data.total : 0) + 1;
+      }
+      // Un compteur enfant (j'aime, enregistrement) ne bouge qu'avec son document, et inversement.
+      function counterMoves(path, k, delta) {
+        return getAfter(path).data.get(k, 0) == get(path).data.get(k, 0) + delta;
+      }
+
+      allow read: if signedIn() && canSee(resource.data);
+      allow create: if signedIn() && notBanned() && photoOk()
+                    && !request.resource.data.keys().hasAny(reserved())
+                    && quotaBumped();
+      allow update: if signedIn() && (
+                       (resource.data.ownerUid == request.auth.uid && notBanned() && photoOk()
+                        && !affected().hasAny(reserved())
+                        && (!('weekId' in resource.data) || request.resource.data.get('weekId', null) == resource.data.weekId))
+                       || (step('likeCount', likePath()) && seesOrUndoes('likeCount'))
+                       || (step('saveCount', savePath()) && seesOrUndoes('saveCount'))
+                       || (commentStep() && seesOrUndoes('commentCount'))
+                       || (viewStep() && canSee(resource.data))
+                       // Fondateurs : remettent le compteur de j'aime a la baisse apres la
+                       // suppression d'un compte (jamais a la hausse).
+                       || (isFounder() && affected().hasOnly(['likeCount'])
+                           && request.resource.data.likeCount >= 0
+                           && request.resource.data.likeCount <= count('likeCount')));
+      allow delete: if signedIn() && (resource.data.ownerUid == request.auth.uid || isFounder());
+
+      // Sous-collections d'une photo privee : memes lecteurs que la photo.
+      function photoVisible() { return exists(photoPath()) && canSee(get(photoPath()).data); }
+
+      match /likes/{likerUid} {
+        allow read: if signedIn() && photoVisible();
+        allow create: if signedIn() && notBanned() && likerUid == request.auth.uid
+                      && request.resource.data.keys().hasOnly(['createdAt'])
+                      && counterMoves(photoPath(), 'likeCount', 1);
+        allow delete: if signedIn()
+                      && ((likerUid == request.auth.uid
+                           && (!exists(photoPath()) || !existsAfter(photoPath())
+                               || counterMoves(photoPath(), 'likeCount', -1)))
+                          || isFounder());
+      }
+      match /saves/{saverUid} {
+        allow read: if signedIn() && saverUid == request.auth.uid;
+        allow create: if signedIn() && saverUid == request.auth.uid
+                      && request.resource.data.keys().hasOnly(['createdAt'])
+                      && counterMoves(photoPath(), 'saveCount', 1);
+        allow delete: if signedIn() && saverUid == request.auth.uid
+                      && (!exists(photoPath()) || !existsAfter(photoPath())
+                          || counterMoves(photoPath(), 'saveCount', -1));
+      }
+      match /views/{viewerUid} {
+        allow read: if signedIn() && viewerUid == request.auth.uid;
+        allow create: if signedIn() && viewerUid == request.auth.uid
+                      && request.resource.data.keys().hasOnly(['createdAt'])
+                      && counterMoves(photoPath(), 'views', 1);
+      }
+      match /comments/{commentId} {
+        function commentPath() {
+          return /databases/$(database)/documents/snapweekPhotos/$(photoId)/comments/$(commentId);
+        }
+        function likeStep() {
+          let p = /databases/$(database)/documents/snapweekPhotos/$(photoId)/comments/$(commentId)/likes/$(request.auth.uid);
+          return affected().hasOnly(['likeCount'])
+                 && ((existsAfter(p) && !exists(p) && request.resource.data.likeCount == resource.data.get('likeCount', 0) + 1)
+                     || (!existsAfter(p) && exists(p)
+                         && request.resource.data.likeCount == resource.data.get('likeCount', 0) - 1
+                         && request.resource.data.likeCount >= 0));
+        }
+        // Cadence (2026-09-30) : chaque commentaire passe par la porte du membre
+        // (snapweekCommentGate/{uid}), datee de l'heure serveur et nommant ce
+        // commentaire ; la porte ne se rouvre qu'apres 5 s (12 commentaires/min au plus).
+        function gatePath() { return /databases/$(database)/documents/snapweekCommentGate/$(request.auth.uid); }
+        allow read: if signedIn() && photoVisible();
+        allow create: if signedIn() && notBanned()
+                      && getAfter(gatePath()).data.ref == photoId + '/' + commentId
+                      && getAfter(gatePath()).data.at == request.time
+                      && request.resource.data.authorUid == request.auth.uid
+                      && request.resource.data.keys().hasOnly(['authorUid', 'text', 'parentId', 'createdAt'])
+                      && request.resource.data.text is string
+                      && request.resource.data.text.size() >= 1
+                      && capped('text', 500)
+                      && swStr(request.resource.data, 'parentId', 128)
+                      && swNum(request.resource.data, 'createdAt')
+                      && get(photoPath()).data.get('commentsOff', false) != true
+                      && canSee(get(photoPath()).data)
+                      && counterMoves(photoPath(), 'commentCount', 1);
+        allow update: if signedIn() && likeStep();
+        // Photo disparue : le commentaire orphelin se nettoie. Sinon auteur ou proprietaire,
+        // et le compteur descend dans le meme lot (sauf s'il est deja a zero).
+        allow delete: if signedIn()
+                      && (!exists(photoPath()) || isFounder()
+                          || ((resource.data.authorUid == request.auth.uid
+                               || get(photoPath()).data.ownerUid == request.auth.uid)
+                              && (get(photoPath()).data.get('commentCount', 0) <= 0
+                                  || !existsAfter(photoPath())
+                                  || counterMoves(photoPath(), 'commentCount', -1))));
+        match /likes/{likerUid} {
+          allow read: if signedIn() && photoVisible();
+          allow create: if signedIn() && likerUid == request.auth.uid
+                        && request.resource.data.keys().hasOnly(['createdAt'])
+                        && counterMoves(commentPath(), 'likeCount', 1);
+          allow delete: if signedIn() && likerUid == request.auth.uid
+                        && (!exists(commentPath()) || !existsAfter(commentPath())
+                            || counterMoves(commentPath(), 'likeCount', -1));
+        }
+      }
+    }
+
+    // Compteur de publications (voir swDay/swWeek). Pas de suppression : on ne remet
+    // pas son quota a zero. Contient seulement des nombres et l'id de la derniere photo.
+    function quotaOk(uid, old) {
+      let d = request.resource.data;
+      let wk = swWeek();
+      let dy = swDay();
+      let p = /databases/$(database)/documents/snapweekPhotos/$(d.photoId);
+      return isOwner(uid)
+             && d.keys().hasOnly(['week', 'weekCount', 'day', 'dayCount', 'total', 'photoId'])
+             && d.keys().hasAll(['week', 'weekCount', 'day', 'dayCount', 'total', 'photoId'])
+             && d.week == wk && d.day == dy
+             && d.weekCount == (old.get('week', -1) == wk ? old.get('weekCount', 0) : 0) + 1
+             && d.dayCount == (old.get('day', -1) == dy ? old.get('dayCount', 0) : 0) + 1
+             && d.weekCount <= 9 && d.dayCount <= 2
+             && d.total == old.get('total', 0) + 1
+             && d.photoId is string && d.photoId.size() >= 1 && d.photoId.size() <= 128
+             && !exists(p) && existsAfter(p)
+             && getAfter(p).data.ownerUid == uid;
+    }
+    match /snapweekPostQuota/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if notBanned() && quotaOk(uid, {});
+      allow update: if notBanned() && quotaOk(uid, resource.data);
+      allow delete: if false;
+    }
+
+    // Porte des commentaires (voir /comments) : heure serveur, 5 s entre deux passages.
+    match /snapweekCommentGate/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && notBanned()
+                            && request.resource.data.keys().hasOnly(['at', 'ref'])
+                            && request.resource.data.at == request.time
+                            && request.resource.data.ref is string
+                            && request.resource.data.ref.size() <= 300
+                            && (resource == null || request.time > resource.data.at + duration.value(5, 's'));
+      // Effacable (suppression de compte), mais seulement porte rouverte : sinon
+      // effacer puis recreer contournerait les 5 s.
+      allow delete: if isOwner(uid) && request.time > resource.data.at + duration.value(5, 's');
+    }
+
+    match /snapweekHighlights/{highlightId} {
+      function highlightOk() {
+        let d = request.resource.data;
+        return d.ownerUid == request.auth.uid
+               && d.isPublic is bool
+               && swImageOk('image', 850000)
+               && capped('caption', 200)
+               && swNum(d, 'order') && swNum(d, 'width') && swNum(d, 'height')
+               && swNum(d, 'createdAt') && swNum(d, 'updatedAt');
+      }
+      allow read: if signedIn() && (resource.data.isPublic == true || resource.data.ownerUid == request.auth.uid
+                                    || isFounder() || isFriend(resource.data.ownerUid));
+      // Id = {uid}_{id local} ; la modification reste reservee au proprietaire en place
+      // (avant le 2026-09-30, n'importe quel membre pouvait reecrire la vitrine d'un autre).
+      allow create: if signedIn() && notBanned() && highlightOk()
+                    && highlightId.matches(request.auth.uid + '_.+');
+      allow update: if signedIn() && notBanned() && resource.data.ownerUid == request.auth.uid && highlightOk();
+      allow delete: if signedIn() && (resource.data.ownerUid == request.auth.uid || isFounder());
+    }
+
+    match /snapweekFollows/{edgeId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && notBanned()
+                    && request.resource.data.keys().hasOnly(['followerUid', 'followingUid', 'createdAt'])
+                    && request.resource.data.followerUid == request.auth.uid
+                    && request.resource.data.followingUid is string
+                    && request.resource.data.followingUid != request.auth.uid
+                    && swNum(request.resource.data, 'createdAt')
+                    && edgeId == request.auth.uid + '_' + request.resource.data.followingUid;
+      allow delete: if signedIn() && (resource.data.followerUid == request.auth.uid || isFounder());
+    }
+
+    match /snapweekNotifs/{recipientUid}/items/{itemId} {
+      allow create: if signedIn() && notBanned()
+                    && recipientUid != request.auth.uid
+                    && request.resource.data.keys().hasOnly(['type', 'actorUid', 'photoId', 'createdAt'])
+                    && request.resource.data.actorUid == request.auth.uid
+                    && request.resource.data.type in ['like', 'comment', 'reply', 'follow', 'friend_request', 'friend_accept']
+                    && swStr(request.resource.data, 'photoId', 128)
+                    && swNum(request.resource.data, 'createdAt');
+      allow read, delete: if signedIn() && recipientUid == request.auth.uid;
+    }
+
+    // Amis (2026-09-23) : on demande en ami quelqu'un qu'on suit deja ; seul le
+    // destinataire accepte ; l'un ou l'autre met fin a l'amitie. Id = paire triee (pairOf).
+
+    match /snapweekFriends/{pairId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn() && notBanned()
+                    && request.resource.data.keys().hasOnly(['members', 'requester', 'target', 'status', 'createdAt'])
+                    && request.resource.data.requester == request.auth.uid
+                    && request.resource.data.target != request.auth.uid
+                    && request.resource.data.status == 'pending'
+                    && pairId == pairOf(request.auth.uid, request.resource.data.target)
+                    && request.resource.data.members.hasOnly([request.auth.uid, request.resource.data.target])
+                    && request.resource.data.members.size() == 2
+                    && request.resource.data.members.hasAll([request.auth.uid, request.resource.data.target])
+                    && exists(/databases/$(database)/documents/snapweekFollows/$(request.auth.uid + '_' + request.resource.data.target));
+      allow update: if signedIn()
+                    && resource.data.target == request.auth.uid
+                    && resource.data.status == 'pending'
+                    && affected().hasOnly(['status', 'acceptedAt'])
+                    && request.resource.data.status == 'accepted';
+      allow delete: if signedIn() && request.auth.uid in resource.data.members;
+    }
+
+    // Journal des j'aime par membre : sert a montrer « aime par un ami » sous une photo.
+    match /snapweekLikes/{likeId} {
+      allow read: if signedIn()
+                  && (isFounder() || resource.data.uid == request.auth.uid
+                      || get(/databases/$(database)/documents/snapweekFriends/$(pairOf(request.auth.uid, resource.data.uid))).data.status == 'accepted');
+      allow create: if signedIn() && notBanned()
+                    && request.resource.data.keys().hasOnly(['uid', 'photoId', 'createdAt'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.photoId is string
+                    && request.resource.data.photoId.size() <= 128
+                    && swNum(request.resource.data, 'createdAt')
+                    && likeId == request.auth.uid + '_' + request.resource.data.photoId;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isFounder());
+    }
+
+    // Idees de la communaute (page « Why SnapWeek », 2026-09-27). Id = {uid}_{jour UTC}_{1..3} :
+    // au plus 3 idees par membre et par jour. Le compteur `votes` ne bouge que de +/-1,
+    // dans le meme lot que le document de vote du membre (une voix par membre et par idee).
+    function ideaDay() { return string((request.time.toMillis() - request.time.toMillis() % 86400000) / 86400000); }
+    function ideaPath(ideaId) { return /databases/$(database)/documents/snapweekIdeas/$(ideaId); }
+    function votePath(ideaId) { return /databases/$(database)/documents/snapweekIdeas/$(ideaId)/votes/$(request.auth.uid); }
+
+    match /snapweekIdeas/{ideaId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && notBanned()
+                    && request.resource.data.keys().hasOnly(['authorUid', 'authorName', 'text', 'createdAt', 'votes'])
+                    && request.resource.data.keys().hasAll(['authorUid', 'authorName', 'text', 'createdAt', 'votes'])
+                    && request.resource.data.authorUid == request.auth.uid
+                    && ideaId.matches(request.auth.uid + '_' + ideaDay() + '_[1-3]')
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() >= 20
+                    && request.resource.data.text.size() <= 500
+                    && request.resource.data.authorName is string
+                    && request.resource.data.authorName.size() >= 1
+                    && request.resource.data.authorName.size() <= 60
+                    && request.resource.data.createdAt is int
+                    && request.resource.data.createdAt > request.time.toMillis() - 300000
+                    && request.resource.data.createdAt < request.time.toMillis() + 300000
+                    && request.resource.data.votes == 0;
+      allow update: if signedIn()
+                    && affected().hasOnly(['votes'])
+                    && ((request.resource.data.votes == resource.data.votes + 1
+                         && !exists(votePath(ideaId)) && existsAfter(votePath(ideaId)))
+                     || (request.resource.data.votes == resource.data.votes - 1
+                         && exists(votePath(ideaId)) && !existsAfter(votePath(ideaId))));
+      allow delete: if signedIn() && (resource.data.authorUid == request.auth.uid || isFounder());
+
+      match /votes/{voterUid} {
+        allow read: if signedIn() && voterUid == request.auth.uid;
+        allow create: if signedIn()
+                      && voterUid == request.auth.uid
+                      && request.resource.data.keys().hasOnly(['createdAt'])
+                      && getAfter(ideaPath(ideaId)).data.votes == get(ideaPath(ideaId)).data.votes + 1;
+        allow delete: if signedIn()
+                      && voterUid == request.auth.uid
+                      && getAfter(ideaPath(ideaId)).data.votes == get(ideaPath(ideaId)).data.votes - 1;
+      }
+    }
+
+    // Suppression de compte (RGPD, 2026-09-24) : un membre retrouve ses propres
+    // commentaires sur toutes les photos (requete collectionGroup). Lecture seule,
+    // limitee aux documents dont il est l'auteur ; n'elargit aucun autre droit.
+    match /{path=**}/comments/{commentId} {
+      allow read: if request.auth != null && (resource.data.authorUid == request.auth.uid || isFounder());
+    }
+
+    // Les photos d'un compte public se lisent par tout membre connecte.
+    match /snapweek/{userId}/photos/{photoId} {
+      allow read: if request.auth != null
+                  && get(/databases/$(database)/documents/snapweekPublic/$(userId)).data.isPrivate == false;
+    }
+
+    // Fondateurs : lisent et effacent le contenu public d'un compte supprime pour abus.
+    match /snapweek/{userId}/{coll}/{docId} {
+      allow read, delete: if isFounder()
+                          && coll in ['photos', 'highlights', 'profile', 'comments', 'likes', 'commentLikes'];
+    }
+
+    // Membres que JE bloque (2026-10-25, politique UGC de Google Play) :
+    // snapweek/{moi}/blocks/{uid du membre bloque}. Strictement privee : seul le
+    // proprietaire la lit, l'ecrit et la supprime ; le membre bloque n'en sait rien.
+    // Forme figee (pseudo, nom, dates), id = compte autre que le sien. La regle generique
+    // ci-dessous exclut ce sous-arbre en ecriture pour que cette forme s'impose.
+    match /snapweek/{userId}/blocks/{blockedUid} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && notBanned()
+                            && blockedUid != userId
+                            && blockedUid.size() >= 1 && blockedUid.size() <= 128
+                            && request.resource.data.keys().hasOnly(['handle', 'name', 'createdAt', 'updatedAt'])
+                            && swStr(request.resource.data, 'handle', 60)
+                            && swStr(request.resource.data, 'name', 100)
+                            && swNum(request.resource.data, 'createdAt')
+                            && swNum(request.resource.data, 'updatedAt');
+    }
+
+    match /snapweek/{userId}/{document=**} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && notBanned()
+                            && document[0] != 'blocks'
+                            && swImageOk('image', 850000)
+                            && swImageOk('avatar', 200000)
+                            && swTextOk();
+    }
+
+    // Fondateurs SnapWeek (2026-09-28) : seuls eux lisent le tableau de bord /stats,
+    // la liste des inscrits et la liste des fondateurs.
+    // 1) Adresses EXACTES deja inscrites dans Firebase Auth (verifie le 2026-09-28) :
+    //    un email deja pris ne peut pas etre reenregistre par un tiers, donc pas
+    //    besoin d'email_verified. Ne jamais ajouter ici une adresse non encore inscrite.
+    // 2) Sinon adresse verifiee : regex gmail/outlook (avec +suffixe) ou fondateur ajoute.
+    //    La verification est obligatoire (sinon n'importe qui creerait un compte mot
+    //    de passe non verifie a une adresse +pirate).
+    function tokenEmail() { return request.auth.token.get('email', '').lower(); }
+    function isFounder() {
+      return request.auth != null
+             && (tokenEmail() in ['owner@example.org',
+                                  'owner@example.com']
+                 || (request.auth.token.get('email_verified', false) == true
+                     && (tokenEmail().matches('^dastan[.]ozsvathpourmirza([+][^@]*)?@(gmail|outlook)[.]com$')
+                         || exists(/databases/$(database)/documents/snapweekFounders/$(tokenEmail())))));
+    }
+
+    match /snapweekFounders/{email} {
+      allow read, delete: if isFounder();
+      allow create: if isFounder()
+                    && email == email.lower()
+                    && request.resource.data.keys().hasOnly(['addedBy', 'addedAt'])
+                    && request.resource.data.addedBy == tokenEmail()
+                    && request.resource.data.addedAt is timestamp;
+      allow update: if false;
+    }
+
+    // Origine d'une inscription (2026-10-19) : code de lien d'influenceur (?ref=), 32 car.
+    // [a-z0-9._-] au plus (le point : pseudos des liens de parrainage u-<pseudo>). Ecrit une seule fois, a la creation de la fiche d'inscrit.
+    function refCodeOk(code) { return code is string && code.matches('^[a-z0-9._-]{1,32}$'); }
+    function refSourceOk(d) { return !('refSource' in d) || refCodeOk(d.refSource); }
+
+    // Inscrits SnapWeek : chaque membre ecrit sa propre fiche une fois, a l'inscription.
+    // Personne ne la modifie ; seuls les fondateurs la lisent. Durci le 2026-09-30 :
+    // tailles plafonnees, date du serveur, et le membre efface sa fiche quand il
+    // supprime son compte (RGPD).
+    match /snapweekSignups/{uid} {
+      allow create: if request.auth != null
+                    && request.auth.uid == uid
+                    && request.resource.data.email == request.auth.token.email
+                    && request.resource.data.keys().hasOnly(['email', 'createdAt', 'provider', 'handle', 'displayName', 'source', 'refSource'])
+                    && request.resource.data.source == 'live'
+                    && refSourceOk(request.resource.data)
+                    && request.resource.data.createdAt == request.time
+                    && swStr(request.resource.data, 'provider', 40)
+                    && swStr(request.resource.data, 'handle', 60)
+                    && swStr(request.resource.data, 'displayName', 100);
+      allow get, list: if isFounder();
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow update: if false;
+    }
+
+    // Frequentation SnapWeek (2026-09-28) : compteurs anonymes agreges, un document
+    // par jour Europe/Paris (YYYY-MM-DD). Lecture reservee aux fondateurs (/stats).
+    // Ecriture par n'importe qui, vitrine comprise (API REST, sans compte), mais
+    // seulement par increment : chaque champ reste egal ou avance de 1, jamais
+    // d'autre cle, jamais de suppression. Un transform `increment` sur un document
+    // absent arrive ici comme un create dont les valeurs valent 1.
+    function statKeys() {
+      return ['landingViews', 'landingVisitors', 'appViews', 'appVisitors',
+              'signups', 'posts', 'landingMobile', 'landingDesktop',
+              'refGoogle', 'refInstagram', 'refDirect', 'refOther',
+              'ctaJoin', 'ctaGuest'];
+    }
+    // `before` = valeur precedente du champ (0 si absent ou document neuf).
+    function statStep(k, before) {
+      return !(k in request.resource.data)
+             || (request.resource.data[k] is int
+                 && (request.resource.data[k] == before || request.resource.data[k] == before + 1));
+    }
+    function statsOk(old) {
+      return request.resource.data.keys().hasOnly(statKeys())
+             && statStep('landingViews', old.get('landingViews', 0))
+             && statStep('landingVisitors', old.get('landingVisitors', 0))
+             && statStep('appViews', old.get('appViews', 0))
+             && statStep('appVisitors', old.get('appVisitors', 0))
+             && statStep('signups', old.get('signups', 0))
+             && statStep('posts', old.get('posts', 0))
+             && statStep('landingMobile', old.get('landingMobile', 0))
+             && statStep('landingDesktop', old.get('landingDesktop', 0))
+             && statStep('refGoogle', old.get('refGoogle', 0))
+             && statStep('refInstagram', old.get('refInstagram', 0))
+             && statStep('refDirect', old.get('refDirect', 0))
+             && statStep('refOther', old.get('refOther', 0))
+             && statStep('ctaJoin', old.get('ctaJoin', 0))
+             && statStep('ctaGuest', old.get('ctaGuest', 0));
+    }
+
+    match /snapweekStats/{day} {
+      allow read: if isFounder();
+      // Meme borne de jour que tradeframeStats (tfStatDayOk, 2026-09-30).
+      allow create: if tfStatDayOk(day) && statsOk({});
+      allow update: if tfStatDayOk(day) && statsOk(resource.data);
+      allow delete: if false;
+    }
+
+    // Inscriptions par lien (2026-10-19) : un document par code `?ref=`, un compteur
+    // `signups` qui n'avance que de +1 et seulement dans le MEME lot que la creation
+    // de la fiche d'inscrit portant ce code (une fois par compte). Lecture : fondateurs.
+    function refBacked(code) {
+      return request.auth != null
+             && !exists(/databases/$(database)/documents/snapweekSignups/$(request.auth.uid))
+             && getAfter(/databases/$(database)/documents/snapweekSignups/$(request.auth.uid)).data.get('refSource', '') == code;
+    }
+    match /snapweekRefStats/{code} {
+      allow read: if isFounder();
+      allow create: if refCodeOk(code) && refBacked(code)
+                    && request.resource.data.keys().hasOnly(['signups'])
+                    && request.resource.data.signups == 1;
+      allow update: if refCodeOk(code) && refBacked(code)
+                    && request.resource.data.keys().hasOnly(['signups'])
+                    && request.resource.data.signups == resource.data.signups + 1;
+      allow delete: if false;
+    }
+
+    // Badge « Guest curator » (2026-10-19) : public (tout membre connecte le lit pour
+    // l'afficher), mais ECRIT par les seuls fondateurs. Un membre ne peut pas se
+    // l'attribuer : aucune ecriture sur snapweekPublic ne le porte. curatorWeeks =
+    // semaines (ex. 2026-W43) ; la liste vide n'est pas ecrite, on supprime le document.
+    function badgeOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['curatorWeeks', 'handle', 'updatedAt'])
+             && d.curatorWeeks is list && d.curatorWeeks.size() >= 1 && d.curatorWeeks.size() <= 60
+             && d.curatorWeeks.join(',').matches('^[0-9]{4}-W[0-9]{2}(,[0-9]{4}-W[0-9]{2})*$')
+             && swStr(d, 'handle', 60)
+             && d.updatedAt == request.time;
+    }
+    match /snapweekBadges/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if isFounder() && badgeOk();
+      allow delete: if isFounder();
+    }
+
+    // ---- Themes, Theme chooser, parrainage, comptes bannis (2026-10-19) ----------------
+
+    // Compte banni (snapweekBans/{uid}, ecrit par les fondateurs) : plus aucune ecriture.
+    function notBanned() {
+      return !exists(/databases/$(database)/documents/snapweekBans/$(request.auth.uid));
+    }
+
+    // Semaine ISO "YYYY-Www" -> lundi 00:00 UTC en ms. Le lundi de la semaine 1 est celui
+    // de la semaine du 4 janvier ; 1970-01-01 etait un jeudi (d'ou le +3 : lundi = 0).
+    function weekStartUtc(weekId) {
+      let j4 = timestamp.date(int(weekId[0:4]), 1, 4).toMillis();
+      return j4 - ((math.floor(j4 / 86400000) + 3) % 7) * 86400000
+             + (int(weekId[6:8]) - 1) * 604800000;
+    }
+    function weekIdOk(weekId) {
+      return weekId.matches('^20[0-9]{2}-W(0[1-9]|[1-4][0-9]|5[0-3])$');
+    }
+    // Debut de semaine tel que l'app le compte pour les delais : lundi 00:00 a Paris
+    // (UTC+1 l'hiver, UTC+2 l'ete), jamais deja passe, 200 jours au plus devant nous.
+    function weekStartOk(weekId, ms) {
+      return weekIdOk(weekId) && ms is int
+             && (ms == weekStartUtc(weekId) - 3600000 || ms == weekStartUtc(weekId) - 7200000)
+             && ms > request.time.toMillis()
+             && ms < request.time.toMillis() + 17280000000;
+    }
+    function snapPath(col, id) { return /databases/$(database)/documents/$(col)/$(id); }
+
+    // Theme de la semaine choisi (founders) ou valide (proposition d'un Theme chooser).
+    // Lecture ouverte, y compris la vitrine (REST sans compte). Ecriture : fondateurs.
+    match /snapweekThemes/{weekId} {
+      allow read: if true;
+      allow create, update: if isFounder() && weekIdOk(weekId)
+                            && request.resource.data.keys().hasOnly(['title', 'desc', 'source', 'by', 'uid', 'updatedAt'])
+                            && request.resource.data.keys().hasAll(['title', 'desc', 'source', 'updatedAt'])
+                            && request.resource.data.title is string
+                            && request.resource.data.title.size() >= 2 && request.resource.data.title.size() <= 40
+                            && request.resource.data.desc is string && request.resource.data.desc.size() <= 200
+                            && request.resource.data.source in ['founder', 'chooser']
+                            && swStr(request.resource.data, 'by', 60) && swStr(request.resource.data, 'uid', 128)
+                            && request.resource.data.updatedAt == request.time;
+      allow delete: if isFounder();
+    }
+
+    // Creneaux : UN document par semaine (id = semaine), cree une seule fois = la semaine
+    // est prise. Pose par un fondateur (attribution du badge) ou par le membre qui utilise
+    // un droit de parrainage (meme lot que le droit). Jamais modifie.
+    match /snapweekThemeSlots/{weekId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && notBanned()
+                    && request.resource.data.keys().hasOnly(['uid', 'kind', 'rightId', 'weekStartMs', 'handle', 'createdAt'])
+                    && request.resource.data.keys().hasAll(['uid', 'kind', 'weekStartMs', 'createdAt'])
+                    && request.resource.data.uid is string && request.resource.data.uid.size() <= 128
+                    && swStr(request.resource.data, 'handle', 60)
+                    && request.resource.data.createdAt == request.time
+                    && weekStartOk(weekId, request.resource.data.weekStartMs)
+                    && ((isFounder() && request.resource.data.kind == 'founder'
+                         && !('rightId' in request.resource.data))
+                        || (request.resource.data.kind == 'referral'
+                            && request.resource.data.uid == request.auth.uid
+                            && request.resource.data.rightId is string
+                            && existsAfter(snapPath('snapweekThemeRights', request.resource.data.rightId))
+                            && getAfter(snapPath('snapweekThemeRights', request.resource.data.rightId)).data.uid == request.auth.uid
+                            && getAfter(snapPath('snapweekThemeRights', request.resource.data.rightId)).data.weekId == weekId));
+      allow update: if false;
+      allow delete: if isFounder();
+    }
+
+    // Droits « Theme chooser » gagnes par parrainage : id = {uid}_{n}, n-ieme tranche de 5
+    // filleuls valides (snapweekRefCount). Cree avec son creneau ; le droit peut etre
+    // reporte UNE fois (delai passe sans theme valide) vers une autre semaine libre.
+    match /snapweekThemeRights/{rightId} {
+      allow get: if isOwner(resource.data.uid) || isFounder();
+      allow list: if isFounder() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null && notBanned()
+                    && request.resource.data.keys().hasOnly(['uid', 'n', 'weekId', 'rolled', 'createdAt'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 200
+                    && rightId == request.auth.uid + '_' + string(request.resource.data.n)
+                    && request.resource.data.rolled == false
+                    && request.resource.data.createdAt == request.time
+                    && exists(snapPath('snapweekRefCount', request.auth.uid))
+                    && get(snapPath('snapweekRefCount', request.auth.uid)).data.count >= 5 * request.resource.data.n
+                    && (request.resource.data.n == 1
+                        || exists(snapPath('snapweekThemeRights', request.auth.uid + '_' + string(request.resource.data.n - 1))))
+                    && existsAfter(snapPath('snapweekThemeSlots', request.resource.data.weekId))
+                    && getAfter(snapPath('snapweekThemeSlots', request.resource.data.weekId)).data.rightId == rightId
+                    && getAfter(snapPath('snapweekThemeSlots', request.resource.data.weekId)).data.uid == request.auth.uid;
+      // Report unique : le delai de l'ancienne semaine est passe, aucun theme n'y a ete valide.
+      allow update: if request.auth != null && notBanned()
+                    && resource.data.uid == request.auth.uid
+                    && resource.data.rolled == false
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['weekId', 'rolled'])
+                    && request.resource.data.rolled == true
+                    && request.resource.data.weekId != resource.data.weekId
+                    && get(snapPath('snapweekThemeSlots', resource.data.weekId)).data.weekStartMs <= request.time.toMillis()
+                    && !(exists(snapPath('snapweekThemes', resource.data.weekId))
+                         && get(snapPath('snapweekThemes', resource.data.weekId)).data.get('uid', '') == request.auth.uid)
+                    && existsAfter(snapPath('snapweekThemeSlots', request.resource.data.weekId))
+                    && getAfter(snapPath('snapweekThemeSlots', request.resource.data.weekId)).data.rightId == rightId
+                    && getAfter(snapPath('snapweekThemeSlots', request.resource.data.weekId)).data.uid == request.auth.uid;
+      allow delete: if isFounder();
+    }
+
+    // Propositions de theme (id = semaine). Le detenteur du creneau ecrit (titre <= 40 car.,
+    // statut pending) tant que le debut de la semaine n'est pas passe (veille incluse) ;
+    // un fondateur valide ou rejette. Une proposition validee ne se reecrit plus.
+    match /snapweekThemeProposals/{weekId} {
+      allow get: if request.auth != null && (resource.data.uid == request.auth.uid || isFounder());
+      allow list: if isFounder();
+      allow create, update: if request.auth != null && notBanned() && weekIdOk(weekId)
+                            && exists(snapPath('snapweekThemeSlots', weekId))
+                            && get(snapPath('snapweekThemeSlots', weekId)).data.uid == request.auth.uid
+                            && get(snapPath('snapweekThemeSlots', weekId)).data.weekStartMs > request.time.toMillis()
+                            && request.resource.data.keys().hasOnly(['uid', 'handle', 'title', 'desc', 'status', 'updatedAt'])
+                            && request.resource.data.uid == request.auth.uid
+                            && request.resource.data.status == 'pending'
+                            && request.resource.data.title is string
+                            && request.resource.data.title.size() >= 2 && request.resource.data.title.size() <= 40
+                            && request.resource.data.desc is string && request.resource.data.desc.size() <= 140
+                            && swStr(request.resource.data, 'handle', 60)
+                            && request.resource.data.updatedAt == request.time
+                            && (resource == null || resource.data.status != 'approved');
+      allow update: if isFounder()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reason', 'reviewedAt'])
+                    && request.resource.data.status in ['approved', 'rejected']
+                    && swStr(request.resource.data, 'reason', 200)
+                    && request.resource.data.reviewedAt == request.time;
+      allow delete: if isFounder();
+    }
+
+    // Parrainage (2026-10-19). Le filleul ecrit UNE fois son parrain (`snapweekReferrals/
+    // {filleul}`, jamais modifiable) puis, quand il est valide, bascule `validated` et fait
+    // avancer le compteur du parrain (`snapweekRefCount/{parrain}`) dans le MEME lot.
+    // Un filleul compte seulement si : compte neuf (fiche d'inscrit datee du serveur, moins de
+    // 14 jours) arrive par le lien u-<pseudo> du parrain (code ecrit sur cette fiche a la
+    // creation du compte), parrain != lui-meme, adresse email verifiee ET une photo reelle
+    // publiee, encore en ligne, sous 30 jours. Un seul parrain par uid, un seul +1 par filleul.
+    function signupPath(uid) { return snapPath('snapweekSignups', uid); }
+    match /snapweekReferrals/{refereeUid} {
+      allow get: if isOwner(refereeUid) || isFounder();
+      allow list: if isFounder();
+      allow create: if isOwner(refereeUid) && notBanned()
+                    && request.resource.data.keys().hasOnly(['referrerUid', 'referrerHandle', 'validated', 'createdAt'])
+                    && request.resource.data.validated == false
+                    && request.resource.data.createdAt == request.time
+                    && request.resource.data.referrerUid is string
+                    && request.resource.data.referrerUid != refereeUid
+                    && request.resource.data.referrerHandle is string
+                    && request.resource.data.referrerHandle.size() >= 1 && request.resource.data.referrerHandle.size() <= 24
+                    && get(snapPath('snapweekHandles', request.resource.data.referrerHandle)).data.uid == request.resource.data.referrerUid
+                    && exists(signupPath(refereeUid))
+                    && get(signupPath(refereeUid)).data.get('refSource', '') == 'u-' + request.resource.data.referrerHandle
+                    && get(signupPath(refereeUid)).data.createdAt > request.time - duration.value(14, 'd');
+      allow update: if isOwner(refereeUid) && notBanned()
+                    && resource.data.validated == false
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['validated', 'validatedAt'])
+                    && request.resource.data.validated == true
+                    && request.resource.data.validatedAt == request.time
+                    && request.auth.token.get('email_verified', false) == true
+                    && get(signupPath(refereeUid)).data.createdAt > request.time - duration.value(30, 'd')
+                    && exists(snapPath('snapweekPostQuota', refereeUid))
+                    && exists(snapPath('snapweekPhotos', get(snapPath('snapweekPostQuota', refereeUid)).data.photoId))
+                    && get(snapPath('snapweekPhotos', get(snapPath('snapweekPostQuota', refereeUid)).data.photoId)).data.ownerUid == refereeUid
+                    && existsAfter(snapPath('snapweekRefCount', resource.data.referrerUid))
+                    && getAfter(snapPath('snapweekRefCount', resource.data.referrerUid)).data.count
+                       == (exists(snapPath('snapweekRefCount', resource.data.referrerUid))
+                           ? get(snapPath('snapweekRefCount', resource.data.referrerUid)).data.count : 0) + 1;
+      allow delete: if isFounder();
+    }
+
+    match /snapweekRefCount/{referrerUid} {
+      allow get: if isOwner(referrerUid) || isFounder();
+      allow list: if isFounder();
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['count', 'handle'])
+                    && request.resource.data.count == 1
+                    && refCountBacked(referrerUid);
+      allow update: if request.auth != null && request.resource.data.keys().hasOnly(['count', 'handle'])
+                    && request.resource.data.count == resource.data.count + 1
+                    && request.resource.data.handle == resource.data.handle
+                    && refCountBacked(referrerUid);
+      allow delete: if isFounder();
+    }
+    // Le +1 n'existe qu'avec la bascule `validated` du filleul qui l'appelle, dans le meme lot.
+    function refCountBacked(referrerUid) {
+      let r = snapPath('snapweekReferrals', request.auth.uid);
+      return exists(r) && get(r).data.validated == false
+             && getAfter(r).data.validated == true
+             && get(r).data.referrerUid == referrerUid
+             && request.resource.data.handle == get(r).data.referrerHandle;
+    }
+
+    // Comptes supprimes pour abus (stats > Reports) : le document coupe toute ecriture du
+    // uid (notBanned) et liste les comptes Firebase Auth a effacer (scripts/delete-auth-users.mjs).
+    match /snapweekBans/{uid} {
+      allow get: if isOwner(uid) || isFounder();
+      allow list: if isFounder();
+      allow create, update: if isFounder()
+                            && request.resource.data.keys().hasOnly(['handle', 'reason', 'bannedBy', 'bannedAt', 'reports'])
+                            && request.resource.data.keys().hasAll(['bannedBy', 'bannedAt'])
+                            && swStr(request.resource.data, 'handle', 60)
+                            && swStr(request.resource.data, 'reason', 300)
+                            && swNum(request.resource.data, 'reports')
+                            && request.resource.data.bannedAt == request.time;
+      allow delete: if isFounder();
+    }
+
+    // Activite (2026-10-19) : un document par membre, ecrit par lui au plus une fois par
+    // jour a l'ouverture de l'app (jours Europe/Paris, 14 derniers). Sert a compter les
+    // actifs UNIQUES sur 7 jours glissants. Lecture : le membre lui-meme et les
+    // fondateurs ; aucune donnee privee (ni email, ni contenu).
+    function activityOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['lastDay', 'lastActiveAt', 'days', 'source'])
+             && d.lastDay is string && tfStatDayOk(d.lastDay)
+             && d.lastActiveAt == request.time
+             && d.days is list && d.days.size() >= 1 && d.days.size() <= 14
+             && d.days.join(',').size() <= 150
+             && swStr(d, 'source', 20);
+    }
+    match /snapweekActivity/{uid} {
+      allow get: if isOwner(uid) || isFounder();
+      allow list: if isFounder();
+      allow create, update: if isOwner(uid) && activityOk();
+      allow delete: if isOwner(uid);
+    }
+
+    // Frequentation Tradeframe (2026-09-28) : meme contrat que snapweekStats, collection
+    // separee. Compteurs anonymes agreges, un document par jour Europe/Paris
+    // (YYYY-MM-DD). Ecriture par n'importe qui (pages publiques en REST sans compte,
+    // app.html via le SDK) mais seulement par pas de +1 sur les champs listes, jamais
+    // d'autre cle, jamais de suppression. Lecture reservee au compte proprietaire,
+    // adresse du jeton verifiee (tableau de bord tradeframe.web.app/stats).
+    function tfStatKeys() {
+      return ['landingViews', 'landingVisits', 'landingVisitors', 'landingMobile', 'landingDesktop',
+              'refSearch', 'refSocial', 'refDirect', 'refOther', 'ctaApp',
+              'appOpens', 'appVisitors', 'signups', 'firstTrades', 'trades', 'imports', 'installs'];
+    }
+    // Le champ reste egal ou avance de 1 (valeur precedente = 0 si absente).
+    function tfStatStep(k, old) {
+      return !(k in request.resource.data)
+             || (request.resource.data[k] is int
+                 && (request.resource.data[k] == old.get(k, 0)
+                     || request.resource.data[k] == old.get(k, 0) + 1));
+    }
+    function tfStatsOk(old) {
+      return request.resource.data.keys().hasOnly(tfStatKeys())
+             && tfStatStep('landingViews', old)
+             && tfStatStep('landingVisits', old)
+             && tfStatStep('landingVisitors', old)
+             && tfStatStep('landingMobile', old)
+             && tfStatStep('landingDesktop', old)
+             && tfStatStep('refSearch', old)
+             && tfStatStep('refSocial', old)
+             && tfStatStep('refDirect', old)
+             && tfStatStep('refOther', old)
+             && tfStatStep('ctaApp', old)
+             && tfStatStep('appOpens', old)
+             && tfStatStep('appVisitors', old)
+             && tfStatStep('signups', old)
+             && tfStatStep('firstTrades', old)
+             && tfStatStep('trades', old)
+             && tfStatStep('imports', old)
+             && tfStatStep('installs', old);
+    }
+    function tfStatsOwner() {
+      return request.auth != null
+             && request.auth.token.get('email_verified', false) == true
+             && request.auth.token.get('email', '').lower().matches('^dastan[.]ozsvathpourmirza([+][^@]*)?@(gmail[.]com|outlook[.]com)$');
+    }
+
+    // Jour du document (2026-09-30) : date calendaire reelle ET a +/- 2 jours de
+    // l'heure serveur. Sans cette borne, un script anonyme pouvait creer un
+    // document par jour de 2000 a 2099 (~36 000 docs) et remplir le tableau de bord.
+    // Les ecritures du collecteur (compte de service) ne passent pas par ces regles.
+    function tfStatDayOk(day) {
+      return day.matches('^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+             && timestamp.date(int(day[0:4]), int(day[5:7]), int(day[8:10])) > request.time - duration.value(2, 'd')
+             && timestamp.date(int(day[0:4]), int(day[5:7]), int(day[8:10])) < request.time + duration.value(2, 'd');
+    }
+
+    match /tradeframeStats/{day} {
+      allow read: if tfStatsOwner();
+      allow create: if tfStatDayOk(day) && tfStatsOk({});
+      allow update: if tfStatDayOk(day) && tfStatsOk(resource.data);
+      allow delete: if false;
+    }
+
+    // Espaces de stockage restants (2026-09-29) : un seul document `current`, ecrit
+    // par le collecteur scripts/usage/collect-usage.mjs (compte de service, IAM,
+    // hors regles). Lecture par le proprietaire Tradeframe ou un fondateur SnapWeek
+    // (panneau « Stockage » des deux tableaux de bord /stats). Aucune ecriture client.
+    match /opsUsage/{doc} {
+      allow read: if tfStatsOwner() || isFounder();
+      allow write: if false;
+    }
+
+    // Inscrits Tradeframe (2026-09-29) : une fiche par compte (e-mail, dates,
+    // methode de connexion, offre, nombre de trades) + `_sync` (horodatage),
+    // ecrites par scripts/usage/sync-users.mjs (compte de service, IAM, hors
+    // regles). Section « Inscrits » de /stats : lecture proprietaire seul.
+    match /tradeframeUsers/{uid} {
+      allow read: if tfStatsOwner();
+      allow write: if false;
+    }
+
+    // Redemption / promo codes: only the trusted backend (Admin credential,
+    // which bypasses these rules) ever reads or writes them.
+    match /codes/{code} {
+      allow read, write: if false;
+    }
+
+    // Idempotency ledger for payment webhooks — trusted backend only.
+    match /billingEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // Per-user redeem attempt counters — trusted backend only.
+    match /redeemAttempts/{uid} {
+      allow read, write: if false;
+    }
+
+    // Referral claims (2026-09-20): "friend X signed up through referrer Y's
+    // link". The document id IS the friend's uid, so a friend can be claimed
+    // exactly once, ever. There is no backend to trust, so the rules carry the
+    // whole proof:
+    //   • only the friend writes it, with a verified email;
+    //   • a claim is only accepted while the friend has NO user document yet —
+    //     i.e. before their first write — which is what "a new account" means;
+    //   • the referrer must be a real account and cannot be the friend;
+    //   • the timestamp is the server's (request.time), so a referrer cannot
+    //     back-date claims to stack months.
+    // The referrer reads their own claims (query where referrer == uid) and Pro
+    // is derived from them in the app. Claims are create-only: the friend may
+    // delete theirs (erasure), nobody can edit one.
+    match /referralClaims/{claimerUid} {
+      allow read:   if request.auth != null
+                    && (request.auth.uid == claimerUid
+                        || resource.data.referrer == request.auth.uid);
+      allow create: if request.auth != null
+                    && request.auth.uid == claimerUid
+                    && hasVerifiedEmail()
+                    && request.resource.data.keys().hasAll(['referrer', 'createdAt'])
+                    && request.resource.data.keys().hasOnly(['referrer', 'createdAt'])
+                    && request.resource.data.referrer is string
+                    && request.resource.data.referrer.size() >= 20
+                    && request.resource.data.referrer.size() <= 40
+                    && request.resource.data.referrer != claimerUid
+                    && request.resource.data.createdAt == request.time
+                    && !exists(/databases/$(database)/documents/users/$(claimerUid))
+                    && exists(/databases/$(database)/documents/users/$(request.resource.data.referrer));
+      allow update: if false;
+      allow delete: if request.auth != null && request.auth.uid == claimerUid;
+    }
+  }
+}

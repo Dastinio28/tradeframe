@@ -1,0 +1,46 @@
+User-agent: *
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+User-agent: CCBot
+Allow: /
+Disallow: /stats
+Disallow: /courses/
+
+Sitemap: https://tradeframe.web.app/sitemap.xml

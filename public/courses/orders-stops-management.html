@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(!localStorage.getItem("tf_cloud_uid"))location.replace("/app.html#courses")}catch(e){location.replace("/app.html#courses")}</script>
+<meta name="robots" content="noindex,nofollow">
+<script type="importmap">{"integrity":{"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js":"sha384-stTNz2qNbq7DNZ/YGSW5tO9xP6QJJfI4FWVs8ua/u1eqMw9QYxdFg859xCkme49a","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js":"sha384-xc1TV9O0/6B1UfdVv335cLLPR5z0/W7C/tHMVb0Io3DzsB2qscQnsXnZgVh/+kdU","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js":"sha384-mr45ONjFgd7GUimISmrEP4jMaKhbf2j/wb50swz+5/wVp7Oh6QSDbkxxa7y+YgF0","https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js":"sha384-qCiaskHigbAxo3zE6GaxVXn+HD1J+O19Qxe3qFTVvqYGk3rNdsN+muOaV7TQSi4p"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Orders, Stops &amp; Trade Management — Free Trading Course — Tradeframe</title>
+<meta name="description" content="A free 7-minute visual course: market, limit and stop orders, slippage, stop placement, bracket orders, trailing stops and scaling out, all interactive.">
+<meta name="application-name" content="Tradeframe">
+<meta name="theme-color" content="#0d0f15">
+<script>(function(){try{var t=localStorage.getItem('tf_theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(t==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#f4f6f9');}}catch(e){}})();document.documentElement.classList.add('js');</script>
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tradeframe.web.app/courses/orders-stops-management.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tradeframe">
+<meta property="og:title" content="Orders, Stops &amp; Trade Management — Free Trading Course — Tradeframe">
+<meta property="og:description" content="A free 7-minute visual course: market, limit and stop orders, slippage, stop placement, bracket orders, trailing stops and scaling out, all interactive.">
+<meta property="og:url" content="https://tradeframe.web.app/courses/orders-stops-management.html">
+<meta property="og:image" content="https://tradeframe.web.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orders, Stops &amp; Trade Management — Free Trading Course — Tradeframe">
+<meta name="twitter:description" content="A free 7-minute visual course: market, limit and stop orders, slippage, stop placement, bracket orders, trailing stops and scaling out, all interactive.">
+<meta name="twitter:image" content="https://tradeframe.web.app/assets/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png?v=3">
+<link rel="shortcut icon" href="/favicon.ico?v=3">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/courses.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://tradeframe.web.app/courses/orders-stops-management.html#course","url":"https://tradeframe.web.app/courses/orders-stops-management.html","name":"Orders, Stops & Trade Management","description":"A free 7-minute visual course: market, limit and stop orders, slippage, stop placement, bracket orders, trailing stops and scaling out, all interactive.","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Intermediate","timeRequired":"PT7M","teaches":["Market, limit, stop and stop-limit orders","Slippage and its cost in R","Stop placement behind structure","Bracket and OCO orders","Trailing stops","Scaling out of a position"],"image":"https://tradeframe.web.app/assets/og-image.png","provider":{"@type":"Organization","@id":"https://tradeframe.web.app/#organization","name":"Tradeframe","url":"https://tradeframe.web.app/"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT7M"}}]}
+</script>
+<style>
+/* Course 07 only. Tokens only. */
+.os-ctrls{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:16px}
+.os-3 .crs-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.os-3 .crs-readout.is-hero{grid-column:1/-1}
+</style>
+</head>
+<body class="crs-page" data-course="orders-stops-management">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal"><span class="brand-badge">T</span>Tradeframe</a>
+    <a class="nav-back" href="/app.html#courses" data-app-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>All courses</span></a>
+  </div>
+</nav>
+
+<main>
+<header class="crs-hero">
+  <div class="wrap crs-hero-grid">
+    <div>
+      <div class="fp-crumb"><a href="/courses/">Courses</a> / Orders, Stops &amp; Trade Management</div>
+      <div class="crs-meta">
+        <span class="crs-chip is-accent">Course 07</span>
+        <span class="crs-chip">Execution</span>
+        <span class="crs-chip">Intermediate</span>
+        <span class="crs-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7 min</span>
+        <span class="crs-chip is-done" data-done-chip hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Completed</span>
+      </div>
+      <h1>Orders, Stops &amp; Trade Management</h1>
+      <p class="crs-promise">From the click to the exit: pick the right order, put the stop where the idea fails, and manage the winner without giving it all back.</p>
+      <div class="crs-actions">
+        <a class="btn btn-primary btn-lg" href="#lesson-1">Start lesson 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <button type="button" class="btn btn-ghost btn-lg crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+      </div>
+    </div>
+    <div class="crs-cover-frame" data-reveal="fade">
+      <div data-course-cover></div>
+    </div>
+  </div>
+</header>
+
+<div class="crs-rail" data-rail>
+  <div class="wrap crs-rail-inner">
+    <div class="crs-rail-now" data-rail-now="Orders, Stops &amp; Trade Management"><b>Course</b><span>Orders, Stops &amp; Trade Management</span></div>
+    <ol class="crs-steps" data-rail-steps aria-label="Lessons"></ol>
+  </div>
+  <div class="crs-progress" aria-hidden="true"><i data-rail-bar></i></div>
+</div>
+
+<!-- IN 30 SECONDS -->
+<section class="crs-section" aria-labelledby="tldr-h">
+  <div class="wrap">
+    <div class="crs-section-head">
+      <div class="crs-kick">In 30 seconds</div>
+      <h2 id="tldr-h">Four numbers worth remembering.</h2>
+    </div>
+    <div class="crs-tldr">
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+        <span class="crs-tl-v t-grad">4</span>
+        <span class="crs-tl-l">Order types: market, limit, stop, stop-limit.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
+        <span class="crs-tl-v t-neg">−0.08R</span>
+        <span class="crs-tl-l">Cost of 2 cents slippage per side on a 50-cent stop.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <span class="crs-tl-v t-pos">+2.65R</span>
+        <span class="crs-tl-l">Kept by a trailing stop in our example. No trail: −1R.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M6 16H5a4 4 0 1 1 0-8h1"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+        <span class="crs-tl-v t-b">OCO</span>
+        <span class="crs-tl-l">Stop and target linked: when one fills, the other is cancelled.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="wrap crs-lesson" id="lesson-1" data-step="Order types" aria-labelledby="l1-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 01</div>
+    <h2 id="l1-h">Every order trades price for certainty.</h2>
+    <p class="crs-lede">A market order guarantees the fill, not the price. A limit order guarantees the price, <b>not the fill</b>.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-orders" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Where each order sits</span><span class="crs-live">Interactive</span></div>
+      <div class="os-ctrls">
+        <div class="crs-seg" data-seg="side" aria-label="Side">
+          <button type="button" data-value="buy" aria-pressed="true">Buy</button>
+          <button type="button" data-value="sell" aria-pressed="false">Sell</button>
+        </div>
+        <div class="crs-seg" data-seg="type" aria-label="Order type">
+          <button type="button" data-value="mkt" aria-pressed="false">Market</button>
+          <button type="button" data-value="lmt" aria-pressed="true">Limit</button>
+          <button type="button" data-value="stp" aria-pressed="false">Stop</button>
+          <button type="button" data-value="stl" aria-pressed="false">Stop-limit</button>
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">Used to</span><span class="v" data-o="use">Buy a dip</span><span class="s" data-o="uses">Waits below the price</span></div>
+        <div class="crs-readout"><span class="l">Fill sure?</span><span class="v" data-o="fill">No</span><span class="s" data-o="fills">only if price reaches it</span></div>
+        <div class="crs-readout"><span class="l">Price sure?</span><span class="v" data-o="px">Yes</span><span class="s" data-o="pxs">99.50 or better</span></div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Price chart with the selected order level."></div>
+      <div class="crs-legend" style="margin-top:10px"><span><i style="--c:var(--accent)"></i>Price so far</span><span><i class="is-dash"></i>One possible path</span><span><i class="is-box" style="--c:color-mix(in srgb,var(--accent-b) 40%,transparent)"></i>Where it fills</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="wrap crs-lesson" id="lesson-2" data-step="Slippage" aria-labelledby="l2-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 02</div>
+    <h2 id="l2-h">The price you click is not the price you get.</h2>
+    <p class="crs-lede">Slippage is small per trade and large per year. Tight stops make every cent count <b>more</b>.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-slip" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Slippage vs a +0.20R edge</span><span class="crs-live">Drag the sliders</span></div>
+      <div class="crs-lab-controls">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l2-slip">Slippage per side</label><output data-o="slip" for="l2-slip">2¢</output></div>
+          <input class="crs-range" id="l2-slip" name="slip" type="range" min="0" max="5" step="0.5" value="2">
+        </div>
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l2-stop">Stop distance</label><output data-o="stop" for="l2-stop">$0.50</output></div>
+          <input class="crs-range" id="l2-stop" name="stop" type="range" min="0.25" max="2" step="0.05" value="0.5" data-fmt="usd2">
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">Edge left</span><span class="v t-pos" data-o="net">+0.12R</span><span class="s">per trade, after slippage</span></div>
+        <div class="crs-readout"><span class="l">Cost per trade</span><span class="v t-neg" data-o="cost">−0.08R</span><span class="s">entry + exit</span></div>
+        <div class="crs-readout"><span class="l">Over 100 trades</span><span class="v" data-o="h100">+12R</span><span class="s" data-o="h100s">instead of +20R</span></div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Edge per trade after slippage."></div>
+      <p class="crs-note">Illustrative strategy with a +0.20R edge before costs, on a share price.</p>
+    </div>
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Why: a 300-share market buy walks the book</span></div>
+      <ul class="crs-bars is-all-on" style="--crs-bar-l:56px;--crs-bar-v:92px" aria-label="Ask side of the order book: 100 shares at 100.02 all filled, 150 at 100.03 all filled, 50 of 250 at 100.05 filled. Average fill 100.03.">
+        <li class="crs-bar" style="--c:var(--accent)"><span>100.02</span><span class="crs-bar-track"><i style="--v:.4"></i></span><b>100 of 100</b></li>
+        <li class="crs-bar" style="--c:var(--accent)"><span>100.03</span><span class="crs-bar-track"><i style="--v:.6"></i></span><b>150 of 150</b></li>
+        <li class="crs-bar" style="--c:var(--accent-b)"><span>100.05</span><span class="crs-bar-track"><i style="--v:.2"></i></span><b>50 of 250</b></li>
+      </ul>
+      <div class="crs-divider"></div>
+      <div class="crs-stat">
+        <span class="crs-stat-v">100.02</span>
+        <span class="crs-stat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        <span class="crs-stat-v t-neg">100.03</span>
+        <span class="crs-stat-l">Best ask vs average fill: one cent worse on every share.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="wrap crs-lesson" id="lesson-3" data-step="Stop placement" aria-labelledby="l3-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 03</div>
+    <h2 id="l3-h">Put the stop where the idea is wrong.</h2>
+    <p class="crs-lede">Below the swing low, plus a small buffer. A fixed 1% stop sits <b>inside the noise</b> and gets taken out first.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>Structure sets the stop. The stop sets the size.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel os-3" id="lab-stop" data-reveal>
+      <div class="crs-panel-head">
+        <span class="crs-label">Same entry, two stops</span>
+        <div class="crs-seg" data-seg="kind" aria-label="Stop method">
+          <button type="button" data-value="struct" aria-pressed="true">Behind structure</button>
+          <button type="button" data-value="fixed" aria-pressed="false">Fixed 1%</button>
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">Result</span><span class="v t-pos" data-o="res">+2.50R</span><span class="s" data-o="ress">Survived the retest, exit at 104.00</span></div>
+        <div class="crs-readout"><span class="l">Stop</span><span class="v" data-o="stp">98.40</span><span class="s" data-o="stps">swing low 98.60 − 0.20</span></div>
+        <div class="crs-readout"><span class="l">Distance</span><span class="v" data-o="dist">1.6%</span><span class="s">from the 100.00 entry</span></div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Candles with an entry at 100 and the selected stop."></div>
+      <p class="crs-note">Same dollar risk either way: the wider stop just means a smaller position. Illustrative path.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="wrap crs-lesson" id="lesson-4" data-step="Brackets" aria-labelledby="l4-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 04</div>
+    <h2 id="l4-h">Send the exit with the entry.</h2>
+    <p class="crs-lede">A bracket attaches a stop and a target the moment you fill. They are linked: <b>one cancels the other</b>.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-oco" data-reveal>
+      <div class="crs-panel-head">
+        <span class="crs-label">Bracket order, 1R risk, 2R target</span>
+        <div class="crs-seg" data-seg="out" aria-label="Outcome">
+          <button type="button" data-value="tp" aria-pressed="true">Target hit</button>
+          <button type="button" data-value="sl" aria-pressed="false">Stop hit</button>
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">Result</span><span class="v t-pos" data-o="r">+2.00R</span><span class="s" data-o="rs">Target filled at 104.00</span></div>
+        <div class="crs-readout"><span class="l">Filled</span><span class="v" data-o="f">Target</span><span class="s">first level reached</span></div>
+        <div class="crs-readout"><span class="l">Cancelled</span><span class="v" data-o="c">Stop</span><span class="s">automatically</span></div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Bracket order chart."></div>
+    </div>
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">What the broker does for you</span></div>
+      <ol class="crs-flow">
+        <li><span class="crs-flow-n"></span><div><h3>Entry fills <span class="crs-flow-tag">100.00</span></h3><p>The bracket activates at once.</p></div></li>
+        <li class="is-b"><span class="crs-flow-n"></span><div><h3>Stop and target go live <span class="crs-flow-tag">OCO</span></h3><p>Both rest on the server, even if you close the app.</p></div></li>
+        <li class="is-pos"><span class="crs-flow-n"></span><div><h3>One fills, one is cancelled <span class="crs-flow-tag">flat</span></h3><p>No orphan order left behind.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="wrap crs-lesson" id="lesson-5" data-step="Trailing stop" aria-labelledby="l5-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 05</div>
+    <h2 id="l5-h">Let the stop climb behind the trend.</h2>
+    <p class="crs-lede">Each new higher low lifts the stop. When the trend breaks, you exit with <b>+2.65R</b> instead of riding it back to −1R.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-trail" data-reveal>
+      <div class="crs-panel-head">
+        <span class="crs-label">Replay a long trade</span>
+        <div class="crs-seg" data-seg="mode" aria-label="Stop management">
+          <button type="button" data-value="trail" aria-pressed="true">Trail swing lows</button>
+          <button type="button" data-value="fixed" aria-pressed="false">Never move it</button>
+        </div>
+      </div>
+      <div class="crs-lab-controls">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l5-t">Candles</label><output data-o="t" for="l5-t">36 / 36</output></div>
+          <input class="crs-range" id="l5-t" name="t" type="range" min="3" max="35" step="1" value="35">
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l" data-o="kl">Result</span><span class="v t-pos" data-o="k">+2.65R</span><span class="s" data-o="ks">Exited at 105.30</span></div>
+        <div class="crs-readout"><span class="l">Stop</span><span class="v" data-o="st">105.30</span><span class="s" data-o="sts">raised 3 times</span></div>
+        <div class="crs-readout"><span class="l">Locked in</span><span class="v" data-o="lk">+2.65R</span><span class="s">if the stop is hit</span></div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Candles with a trailing stop."></div>
+      <div class="crs-legend" style="margin-top:10px"><span><i style="--c:var(--accent-b)"></i>Stop level</span><span><i class="is-dash"></i>Entry 100.00</span></div>
+      <p class="crs-note">Entry 100.00, first stop 98.00 (1R = 2.00). The stop moves 0.20 below each higher low once price breaks the previous high. Illustrative path.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="wrap crs-lesson" id="lesson-6" data-step="Scaling out" aria-labelledby="l6-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 06</div>
+    <h2 id="l6-h">Scaling out trades big wins for smoother ones.</h2>
+    <p class="crs-lede">Bank half at <b>1R</b> and move the stop to entry. You give up some upside and soften the reversals.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>Choose the exit plan before entry, then journal how it performs.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-scale" data-reveal>
+      <div class="crs-panel-head">
+        <span class="crs-label">Same trade, two exit plans</span>
+        <div class="crs-seg" data-seg="sc" aria-label="Scenario">
+          <button type="button" data-value="0" aria-pressed="true">Runs to 3R</button>
+          <button type="button" data-value="1" aria-pressed="false">Fades at 1.5R</button>
+          <button type="button" data-value="2" aria-pressed="false">Stopped</button>
+        </div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Result of each exit plan in the selected scenario."></div>
+      <div class="crs-divider"></div>
+      <div class="crs-table-wrap">
+        <table class="crs-table">
+          <thead><tr><th scope="col">Scenario</th><th scope="col" class="num">All in, all out</th><th scope="col" class="num">Half at 1R</th></tr></thead>
+          <tbody>
+            <tr data-sc="0" class="is-hi"><td>Runs to 3R</td><td class="num">+3.00R</td><td class="num">+2.00R</td></tr>
+            <tr data-sc="1"><td>Fades at 1.5R</td><td class="num">−1.00R</td><td class="num">+0.50R</td></tr>
+            <tr data-sc="2"><td>Stopped</td><td class="num">−1.00R</td><td class="num">−1.00R</td></tr>
+            <tr><td><b>Each once</b></td><td class="num">+1.00R</td><td class="num">+1.50R</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="crs-note">All in, all out: target 3R. Half at 1R: rest targets 3R with the stop at entry. Change how often each case happens and the winner changes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="wrap crs-lesson" id="quiz" data-step="Check yourself" data-step-kind="quiz" aria-labelledby="quiz-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Check yourself</div>
+    <h2 id="quiz-h">Three questions to finish.</h2>
+    <p class="crs-lede">Get all three right and the course is marked complete. Wrong answers explain why, and you can retry.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-quiz" data-quiz>
+      <script type="application/json">{"pass":3,"questions":[
+        {"q":"Price is 50.00. You want to buy only if it dips to 49.50. Which order?","options":["Buy stop at 49.50","Buy limit at 49.50","Market order now"],"answer":1,"why":"A buy limit waits below the price and fills at 49.50 or better. A buy stop sits above the price."},
+        {"q":"Entry 100, stop 98. You sell half at 102 (1R) and the rest is stopped at entry. Result?","options":["+0.5R","+1R","0R"],"answer":0,"why":"Half the position makes 1R (+0.5R), the other half makes 0R: +0.5R in total."},
+        {"q":"On a long trade, where does a structure-based stop go?","options":["1% below entry, every time","Just under the entry price","Below the swing low, plus a buffer"],"answer":2,"why":"The idea is wrong only if the swing low breaks, so the stop goes just beyond it."}
+      ]}</script>
+      <noscript><p class="crs-note">Enable JavaScript to take the quiz.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="crs-section" aria-labelledby="apply-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="crs-apply" data-reveal>
+      <div>
+        <div class="crs-kick">Apply it in Tradeframe</div>
+        <h2 id="apply-h">Log the partials, not just the trade.</h2>
+        <p>Record each partial close on the same position, then see what your exit plan really earns in R.</p>
+        <div class="crs-actions">
+          <a class="btn btn-primary" href="/app.html#add">See scale in / out<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="btn btn-ghost" href="/app.html#add">Plan entry, stop, target</a>
+        </div>
+      </div>
+      <div class="crs-apply-mock" aria-label="Example of an open position with a partial close at 1R, the stop moved to entry and half the position still running" role="img">
+        <div class="mk-head"><span class="crs-label">GBPUSD · open position</span><span class="badge blong">LONG</span></div>
+        <div class="mk-row"><span>Partial close · 50% at +1R</span><b class="pos">+$100</b></div>
+        <div class="mk-row"><span>Stop moved to</span><b>Entry · 1.2650</b></div>
+        <div class="mk-row"><span>Remaining</span><b>50% · trailing</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="crs-section" aria-labelledby="next-h" style="padding-top:8px">
+  <div class="wrap">
+    <div class="crs-section-head"><div class="crs-kick">Keep going</div><h2 id="next-h">Next in the series.</h2></div>
+    <nav class="crs-pager" data-course-pager aria-label="Previous and next course"><a class="crs-pg is-next" href="/courses/trading-psychology.html"><span><small>Next · Course 08</small><b>Trading Psychology</b></span></a></nav>
+    <div class="crs-end">
+      <a class="btn btn-ghost" href="/courses/" data-app-back><span>All courses</span></a>
+      <button type="button" class="btn btn-ghost crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+    </div>
+    <p class="crs-disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Educational content only — not investment advice. Prices and paths are illustrative; order behaviour varies by broker and market. Trading leveraged products carries a high risk of losing money.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal" style="font-size:15px"><span class="brand-badge" style="width:26px;height:26px;font-size:13px">T</span>Tradeframe</a>
+      <div class="foot-links">
+        <a href="/courses/">Courses</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/legal.html">Legal Notice</a>
+      </div>
+    </div>
+    <p class="foot-note">Tradeframe courses are educational content only — not investment, financial or tax advice, and no trade recommendations. Simulations and statistics are illustrative, not a prediction of results. Trading leveraged products carries a high risk of losing money. © 2026 Tradeframe.</p>
+  </div>
+</footer>
+
+<script>
+/* Course 07 labs. Runs once courses.js has booted (TFC is ready). */
+document.addEventListener('tfc:ready',function(){
+  var F=TFC.fmt,D=document;
+  function p2(v){return F.n(v,2);}
+  function tone(el,v){el.className='v '+(v>1e-9?'t-pos':v<-1e-9?'t-neg':'');}
+
+  /* Illustrative candles from swing points (seeded); k scales noise to the price. */
+  function fromSwings(sw,seed,k){
+    k=k||1;var r=TFC.rng(seed),C=[],prev=null,s,j;
+    function isHigh(s){return s+1<sw.length?sw[s+1][1]<sw[s][1]:sw[s-1][1]<sw[s][1];}
+    for(s=0;s<sw.length;s++){
+      var i0=sw[s][0],y0=sw[s][1];
+      if(s===0){var hi0=isHigh(0),o0=y0+(hi0?-1.6:1.6)*k,c0=y0+(hi0?-0.9:0.9)*k;C.push([i0,o0,hi0?y0:Math.max(o0,c0)+0.5*k,hi0?Math.min(o0,c0)-0.5*k:y0,c0]);prev=c0;}
+      if(s+1>=sw.length)break;
+      var i1=sw[s+1][0],y1=sw[s+1][1],up=y1>y0;
+      for(j=i0+1;j<=i1;j++){
+        var f=(j-i0)/(i1-i0),o=prev,c,h,l;
+        if(j===i1)c=y1+(up?-(0.8+r()*0.8):(0.8+r()*0.8))*k;
+        else c=y0+(y1-y0)*f+(r()-0.5)*1.6*k;
+        h=Math.max(o,c)+(0.3+r()*1.1)*k;l=Math.min(o,c)-(0.3+r()*1.1)*k;
+        if(j===i1){if(up)h=y1;else l=y1;}
+        C.push([j,o,h,l,c]);prev=c;
+      }
+    }
+    sw.forEach(function(p,s){var hi=isHigh(s);C.forEach(function(q){if(q[0]===p[0]||Math.abs(q[0]-p[0])>3)return;
+      if(hi){q[2]=Math.max(Math.min(q[2],p[1]-0.4*k),Math.max(q[1],q[4]));}else{q[3]=Math.min(Math.max(q[3],p[1]+0.4*k),Math.min(q[1],q[4]));}});});
+    return C;
+  }
+
+  /* Lesson 1: order ladder */
+  var PAST=[[0,100.18],[0.5,100.06],[1,100.14],[1.5,99.98],[2,99.88],[2.5,100.05],[3,99.84],[3.5,99.93],[4,100.08],[4.5,99.97],[5,100]];
+  var ORD={
+    mkt:{use:['Get in now','Get out now'],uses:'Fills at once, at the best quote',fill:'Yes',fills:'at once',px:'No',pxs:['≈ 100.01, the ask','≈ 99.99, the bid']},
+    lmt:{use:['Buy a dip','Take profit'],uses:['Waits below the price','Waits above the price'],fill:'No',fills:'only if price reaches it',px:'Yes',pxs:['99.50 or better','100.50 or better']},
+    stp:{use:['Join a breakout','Stop a long'],uses:['Triggers above the price','Triggers below the price'],fill:'Yes',fills:'once triggered',px:'No',pxs:['market once 100.50 trades','market once 99.50 trades']},
+    stl:{use:['Breakout, capped','Stop, with a floor'],uses:['Stop 100.50, limit 100.70','Stop 99.50, limit 99.30'],fill:'No',fills:'only inside the window',px:'Yes',pxs:['no worse than 100.70','no worse than 99.30']}
+  };
+  function pick(a,i){return typeof a==='string'?a:a[i];}
+  TFC.lab('#lab-orders',function(v,ui){
+    var buy=v.side!=='sell',i=buy?0:1,o=ORD[v.type]||ORD.lmt,m=function(y){return buy?y:200-y;},L=[],name=(buy?'Buy ':'Sell ')+{mkt:'market',lmt:'limit',stp:'stop',stl:'stop-limit'}[v.type];
+    ui.out('use',pick(o.use,i));ui.out('fills',o.fills);ui.out('uses',pick(o.uses,i));ui.out('pxs',pick(o.pxs,i));
+    var fe=ui.el('fill');fe.textContent=o.fill;fe.className='v '+(o.fill==='Yes'?'t-pos':'t-neg');
+    var pe=ui.el('px');pe.textContent=o.px;pe.className='v '+(o.px==='Yes'?'t-pos':'t-neg');
+    function path(pts){return pts.map(function(p){return [p[0],m(p[1])];});}
+    if(v.type==='mkt'){
+      L.push({t:'dot',x:5.5,y:m(100.01),tone:'b',r:5,label:(buy?'Filled ≈ 100.01':'Filled ≈ 99.99'),lp:'r',pill:true});
+    }else if(v.type==='lmt'){
+      L.push({t:'zone',x0:5,x1:10,y0:m(99.5),y1:m(98.6),tone:'b',op:0.1});
+      L.push({t:'hline',y:m(99.5),x0:0,tone:'b',dash:false,w:1.5,label:name+' '+p2(m(99.5)),labelPos:'start',labelBelow:!buy});
+      L.push({t:'line',pts:path([[5,100],[6,99.8],[7,99.5],[8,99.75],[9,100.1],[10,100.3]]),tone:'text3',dash:'4 5',w:1.6});
+      L.push({t:'dot',x:7,y:m(99.5),tone:'b',r:5,label:'Filled '+p2(m(99.5)),lp:buy?'b':'t',pill:true});
+    }else if(v.type==='stp'){
+      L.push({t:'zone',x0:5,x1:10,y0:m(100.5),y1:m(101.4),tone:'b',op:0.1});
+      L.push({t:'hline',y:m(100.5),x0:0,tone:'b',dash:false,w:1.5,label:name+' '+p2(m(100.5)),labelPos:'start',labelBelow:!buy});
+      L.push({t:'line',pts:path([[5,100],[6,100.2],[7,100.5],[8,100.85],[9,100.7],[10,101]]),tone:'text3',dash:'4 5',w:1.6});
+      L.push({t:'dot',x:7.15,y:m(100.56),tone:'b',r:5,label:'Triggered, fills '+p2(m(100.56)),lp:buy?'r':'r',labelDy:buy?16:-16,pill:true});
+    }else{
+      L.push({t:'zone',x0:5,x1:10,y0:m(100.5),y1:m(100.7),tone:'b',op:0.16});
+      L.push({t:'hline',y:m(100.5),x0:0,tone:'b',dash:false,w:1.5,label:'Stop '+p2(m(100.5)),labelPos:'start',labelBelow:buy});
+      L.push({t:'hline',y:m(100.7),x0:0,tone:'b',w:1.2,label:'Limit '+p2(m(100.7)),labelPos:'start',labelBelow:!buy});
+      L.push({t:'line',pts:path([[5,100],[6,100.25],[7,100.5],[8,100.62],[9,100.9],[10,101.1]]),tone:'text3',dash:'4 5',w:1.6});
+      L.push({t:'dot',x:8,y:m(100.62),tone:'b',r:5,label:'Filled '+p2(m(100.62)),lp:'r',labelDy:buy?18:-18,pill:true});
+    }
+    L.push({t:'hline',y:100,tone:'text3',dash:'2 4',w:1});
+    L.push({t:'line',pts:PAST,tone:'a',w:2.5,curve:true});
+    L.push({t:'dot',x:5,y:100,tone:'a',r:5});
+    ui.draw('[data-o-chart]',{h:280,hs:250,x:[0,10],y:[98.6,101.4],pad:{l:52,r:14,t:10,b:12},baseline:false,hover:false,
+      yTicks:[{v:99,l:'99.00'},{v:99.5,l:'99.50'},{v:100,l:'Now'},{v:100.5,l:'100.50'},{v:101,l:'101.00'}],
+      aria:name+' order with price at 100.00: '+pick(o.uses,i)+'. Fill guaranteed: '+o.fill+'. Price guaranteed: '+o.px+' ('+pick(o.pxs,i)+').',layers:L});
+  });
+
+  /* Lesson 2: slippage vs edge (+0.20R before costs) */
+  var EDGE=0.2;
+  TFC.lab('#lab-slip',function(v,ui){
+    var s=v.slip/100,st=v.stop,cost=2*s/st,net=EDGE-cost,be=EDGE*st/2*100;
+    ui.out('slip',F.n(v.slip,v.slip%1?1:0)+'¢');
+    var ne=ui.el('net');ne.textContent=F.r(net,2);tone(ne,net);
+    var ce=ui.el('cost');ce.textContent=F.r(-cost,2);ce.className='v '+(cost>0?'t-neg':'');
+    ui.out('h100',F.r(net*100,0));ui.out('h100s','instead of '+F.r(EDGE*100,0));tone(ui.el('h100'),net);
+    var pts=[];for(var x=0;x<=5.0001;x+=0.25)pts.push([x,Math.max(-0.3,EDGE-2*x/100/st)]);
+    var L=[{t:'zone',y0:-0.3,y1:0,tone:'neg',op:0.07,label:'Edge gone'},
+      {t:'hline',y:EDGE,tone:'text3',label:'Before costs +0.20R',labelPos:'start'},
+      {t:'line',pts:pts,tone:'grad',w:2.5,name:'Edge left',fmt:'r2'}];
+    if(be<=5)L.push({t:'vline',x:be,y0:-0.3,y1:0.25,tone:'neg',label:'Break-even '+F.n(be,1)+'¢',labelLeft:be>2.5,labelTone:'neg'});
+    L.push({t:'dot',x:v.slip,y:Math.max(-0.3,net),tone:'a',r:6,label:F.r(net,2),lp:'t',pill:true});
+    ui.draw('[data-o-chart]',{h:250,hs:220,x:[0,5],y:[-0.3,0.25],pad:{l:52,r:14,t:12},
+      yTicks:[-0.2,-0.1,0,0.1,0.2],yFmt:'r1',xTicks:[0,1,2,3,4,5],xFmt:function(x){return F.n(x,0)+'¢';},xTitle:'Slippage per side',tipX:'{x} per side',
+      aria:'With a '+F.usd(st,2)+' stop, '+F.n(v.slip,1)+' cents of slippage per side costs '+F.r(cost,2)+' per trade, leaving '+F.r(net,2)+'. Break-even slippage: '+F.n(be,1)+' cents.',layers:L});
+  });
+
+  /* Lesson 3: stop placement */
+  var SP=fromSwings([[0,95.8],[4,99.8],[8,98.6],[11,100.6],[13,98.8],[22,104.4]],71,0.25);
+  TFC.lab('#lab-stop',function(v,ui){
+    var str=v.kind!=='fixed',stop=str?98.4:99,L=[],shown=str?SP:SP.filter(function(c){return c[0]<=13;});
+    var re=ui.el('res');re.textContent=str?'+2.50R':'−1.00R';re.className='v '+(str?'t-pos':'t-neg');
+    ui.out('ress',str?'Survived the retest, exit at 104.00':'Wicked out at 99.00, then price rallied');
+    ui.out('stp',p2(stop));ui.out('stps',str?'swing low 98.60 − 0.20':'entry − 1%');ui.out('dist',str?'1.6%':'1.0%');
+    L.push({t:'zone',x0:10,x1:26.5,y0:95.4,y1:stop,tone:'neg',op:0.06});
+    if(!str)L.push({t:'candles',pts:SP.filter(function(c){return c[0]>13;}),up:'text3',down:'text3',bw:0.62});
+    L.push({t:'candles',pts:shown,bw:0.62});
+    L.push({t:'hline',y:100,x0:10,tone:'text3',label:'Entry 100.00',labelPos:'end'});
+    L.push({t:'hline',y:stop,x0:10,tone:'neg',dash:false,w:1.5,label:'Stop '+p2(stop),labelPos:'end',labelBelow:str});
+    L.push({t:'dot',x:8,y:98.6,tone:'b',r:4.5,label:'Swing low',lp:'b'});
+    L.push({t:'dot',x:10,y:100,tone:'a',r:5});
+    if(str)L.push({t:'dot',x:22,y:104,tone:'pos',r:5,label:'Exit +2.50R',lp:'t',pill:true});
+    else L.push({t:'dot',x:13,y:99,tone:'neg',r:5,label:'Stopped −1R',lp:'r',labelDy:22,pill:true});
+    ui.draw('[data-o-chart]',{h:280,hs:250,x:[-1,26.5],y:[95.4,106],pad:{l:44,r:12,t:10,b:10},yTicks:[96,98,100,102,104,106],yFmt:'n0',baseline:false,hover:false,
+      aria:str?'Stop at 98.40 below the 98.60 swing low: the retest low of 98.80 does not reach it, and the trade exits at 104.00 for +2.50R.':'Stop at 99.00, 1% under the entry: the retest low of 98.80 hits it for −1R, then price rallies to 104.40 without you.',layers:L});
+  });
+
+  /* Lesson 4: bracket (OCO) */
+  TFC.lab('#lab-oco',function(v,ui){
+    var tp=v.out!=='sl',L=[];
+    var r=ui.el('r');r.textContent=tp?'+2.00R':'−1.00R';r.className='v '+(tp?'t-pos':'t-neg');
+    ui.out('rs',tp?'Target filled at 104.00':'Stop filled at 98.00');ui.out('f',tp?'Target':'Stop');ui.out('c',tp?'Stop':'Target');
+    L.push({t:'zone',x0:3,x1:10,y0:100,y1:104,tone:'pos',op:tp?0.1:0.04});
+    L.push({t:'zone',x0:3,x1:10,y0:98,y1:100,tone:'neg',op:tp?0.04:0.1});
+    L.push({t:'hline',y:104,x0:3,tone:tp?'pos':'text3',dash:tp?false:'4 5',w:1.5,label:tp?'Target 104.00 · filled':'Target · cancelled',labelPos:'end'});
+    L.push({t:'hline',y:98,x0:3,tone:tp?'text3':'neg',dash:tp?'4 5':false,w:1.5,label:tp?'Stop · cancelled':'Stop 98.00 · filled',labelPos:'end',labelBelow:true});
+    L.push({t:'hline',y:100,x0:3,tone:'text3',dash:'2 4',w:1});
+    L.push({t:'line',pts:[[0,99.2],[1,99.7],[2,99.4],[3,100]],tone:'text3',w:2});
+    L.push({t:'line',pts:tp?[[3,100],[4,100.8],[5,100.4],[6,101.9],[7,101.5],[8,103],[9,104]]:[[3,100],[4,100.7],[5,100.2],[6,99.3],[7,99.6],[8,98]],tone:'a',w:2.5});
+    L.push({t:'dot',x:3,y:100,tone:'a',r:5,label:'Entry 100.00',lp:'t',labelDy:-4});
+    L.push({t:'dot',x:tp?9:8,y:tp?104:98,tone:tp?'pos':'neg',r:6});
+    L.push({t:'text',x:9.9,y:102,text:'+2R',anchor:'end',tone:'pos',mono:true});
+    L.push({t:'text',x:9.9,y:99,text:'−1R',anchor:'end',tone:'neg',mono:true});
+    ui.draw('[data-o-chart]',{h:260,hs:230,x:[0,10],y:[97,105],pad:{l:44,r:12,t:10,b:10},yTicks:[98,100,102,104],yFmt:'n0',baseline:false,hover:false,
+      aria:'Bracket: entry 100, stop 98 (−1R), target 104 (+2R). '+(tp?'Price reaches 104: the target fills and the stop is cancelled, +2R.':'Price falls to 98: the stop fills and the target is cancelled, −1R.'),layers:L});
+  });
+
+  /* Lesson 5: trailing stop replay */
+  var TR=[[0,98.6],[5,102.4],[8,101.0],[13,104.6],[16,103.0],[21,107.4],[24,105.5],[28,109.0],[35,97.4]];
+  var TC=fromSwings(TR,72,0.3),LOWS=[[8,101.0,102.4],[16,103.0,104.6],[24,105.5,107.4]],EV=[];
+  LOWS.forEach(function(l){for(var i=0;i<TC.length;i++){if(TC[i][0]>l[0]&&TC[i][2]>l[2]){EV.push([TC[i][0],l[1]-0.2]);break;}}});
+  function stopAt(t,trail){var s=98;if(trail)EV.forEach(function(e){if(e[0]<t)s=e[1];});return s;}
+  function exitOf(trail){for(var i=0;i<TC.length;i++){var q=TC[i];if(q[0]<=2)continue;var s=stopAt(q[0],trail);if(q[3]<=s)return [q[0],s];}return null;}
+  TFC.lab('#lab-trail',function(v,ui){
+    var trail=v.mode!=='fixed',t=v.t,ex=exitOf(trail),done=ex&&ex[0]<=t,end=done?ex[0]:t;
+    var shown=TC.filter(function(q){return q[0]<=t;});
+    var cur=done?ex[1]:stopAt(t+1,trail),lk=(cur-100)/2,raised=trail?EV.filter(function(e){return e[0]<Math.min(t+1,end+1);}).length:0;
+    ui.out('t',(t+1)+' / 36');
+    if(done){ui.out('kl','Result');var k=ui.el('k');k.textContent=F.r((ex[1]-100)/2,2);tone(k,ex[1]-100);ui.out('ks','Exited at '+p2(ex[1]));}
+    else{ui.out('kl','Open P&L');var k2=ui.el('k'),op=(shown[shown.length-1][4]-100)/2;k2.textContent=F.r(op,2);tone(k2,op);ui.out('ks','close '+p2(shown[shown.length-1][4]));}
+    ui.out('st',p2(cur));ui.out('sts',trail?(raised?'raised '+raised+' time'+(raised>1?'s':''):'not raised yet'):'never moved');
+    var le=ui.el('lk');le.textContent=F.r(lk,2);tone(le,lk);
+    var sp=[[2,98]];if(trail)EV.forEach(function(e){if(e[0]<end){sp.push([e[0]+0.5,stopAt(e[0],true)]);sp.push([e[0]+0.5,e[1]]);}});
+    sp.push([end+0.5,stopAt(end,trail)]);
+    var L=[{t:'hline',y:100,tone:'text3',dash:'4 5',w:1},{t:'candles',pts:shown,bw:0.62},{t:'line',pts:sp,tone:'b',w:2.2}];
+    if(done)L.push({t:'dot',x:ex[0],y:ex[1],tone:ex[1]>100?'pos':'neg',r:5.5,label:'Exit '+F.r((ex[1]-100)/2,2),lp:'l',labelDy:24,pill:true});
+    L.push({t:'dot',x:2,y:100,tone:'a',r:4.5});
+    ui.draw('[data-o-chart]',{h:290,hs:250,x:[-1,36],y:[96.5,110],pad:{l:40,r:12,t:10,b:10},yTicks:[98,100,102,104,106,108,110],yFmt:'n0',baseline:false,hover:false,
+      aria:(trail?'Trailing stop':'Fixed stop')+', candle '+(t+1)+' of 36: stop at '+p2(cur)+(done?', exited at '+p2(ex[1])+' for '+F.r((ex[1]-100)/2,2):'')+'.',layers:L});
+  });
+
+  /* Lesson 6: scaling out */
+  var SC=[[3,2],[-1,0.5],[-1,-1]],rows=Array.prototype.slice.call(D.querySelectorAll('#lab-scale tr[data-sc]'));
+  TFC.lab('#lab-scale',function(v,ui){
+    var k=+v.sc||0,a=SC[k][0],b=SC[k][1];
+    rows.forEach(function(r){r.classList.toggle('is-hi',+r.getAttribute('data-sc')===k);});
+    ui.draw('[data-o-chart]',{h:230,hs:210,x:[-0.6,1.6],y:[-1.5,3.5],pad:{l:44,r:12,t:16},yTicks:[-1,0,1,2,3],yFmt:'r0',
+      xTicks:[{v:0,l:'All in, all out'},{v:1,l:'Half at 1R'}],hover:false,
+      aria:'Scenario: all in, all out '+F.r(a,2)+'; half at 1R '+F.r(b,2)+'.',
+      layers:[{t:'bars',pts:[[0,a],[1,b]],tone:'auto',fmt:'r2',bw:0.5,maxW:96}]});
+  });
+});
+</script>
+<script src="/assets/courses-data.js" defer></script>
+<script src="/assets/courses.js" defer></script>
+<script src="/assets/tf-stats.js" defer></script>
+</body>
+</html>

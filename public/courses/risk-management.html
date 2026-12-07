@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(!localStorage.getItem("tf_cloud_uid"))location.replace("/app.html#courses")}catch(e){location.replace("/app.html#courses")}</script>
+<meta name="robots" content="noindex,nofollow">
+<script type="importmap">{"integrity":{"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js":"sha384-stTNz2qNbq7DNZ/YGSW5tO9xP6QJJfI4FWVs8ua/u1eqMw9QYxdFg859xCkme49a","https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js":"sha384-xc1TV9O0/6B1UfdVv335cLLPR5z0/W7C/tHMVb0Io3DzsB2qscQnsXnZgVh/+kdU","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js":"sha384-mr45ONjFgd7GUimISmrEP4jMaKhbf2j/wb50swz+5/wVp7Oh6QSDbkxxa7y+YgF0","https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js":"sha384-qCiaskHigbAxo3zE6GaxVXn+HD1J+O19Qxe3qFTVvqYGk3rNdsN+muOaV7TQSi4p"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Risk Management 101 — Free Trading Course — Tradeframe</title>
+<meta name="description" content="A free 6-minute visual course: risk per trade, the math of drawdowns, losing streaks, risk of ruin and daily loss limits, with interactive calculators.">
+<meta name="application-name" content="Tradeframe">
+<meta name="theme-color" content="#0d0f15">
+<script>(function(){try{var t=localStorage.getItem('tf_theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(t==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#f4f6f9');}}catch(e){}})();document.documentElement.classList.add('js');</script>
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tradeframe.web.app/courses/risk-management.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tradeframe">
+<meta property="og:title" content="Risk Management 101 — Free Trading Course — Tradeframe">
+<meta property="og:description" content="A free 6-minute visual course: risk per trade, the math of drawdowns, losing streaks, risk of ruin and daily loss limits, with interactive calculators.">
+<meta property="og:url" content="https://tradeframe.web.app/courses/risk-management.html">
+<meta property="og:image" content="https://tradeframe.web.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Risk Management 101 — Free Trading Course — Tradeframe">
+<meta name="twitter:description" content="A free 6-minute visual course: risk per trade, the math of drawdowns, losing streaks, risk of ruin and daily loss limits, with interactive calculators.">
+<meta name="twitter:image" content="https://tradeframe.web.app/assets/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png?v=3">
+<link rel="shortcut icon" href="/favicon.ico?v=3">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/courses.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://tradeframe.web.app/courses/risk-management.html#course","url":"https://tradeframe.web.app/courses/risk-management.html","name":"Risk Management 101","description":"A free 6-minute visual course: risk per trade, the math of drawdowns, losing streaks, risk of ruin and daily loss limits, with interactive calculators.","inLanguage":"en","isAccessibleForFree":true,"educationalLevel":"Beginner","timeRequired":"PT6M","teaches":["Risk per trade","Drawdown recovery math","Losing streak probability","Risk of ruin","Daily loss limits"],"image":"https://tradeframe.web.app/assets/og-image.png","provider":{"@type":"Organization","@id":"https://tradeframe.web.app/#organization","name":"Tradeframe","url":"https://tradeframe.web.app/"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT6M"}}]}
+</script>
+</head>
+<body class="crs-page" data-course="risk-management">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal"><span class="brand-badge">T</span>Tradeframe</a>
+    <a class="nav-back" href="/app.html#courses" data-app-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>All courses</span></a>
+  </div>
+</nav>
+
+<main>
+<header class="crs-hero">
+  <div class="wrap crs-hero-grid">
+    <div>
+      <div class="fp-crumb"><a href="/courses/">Courses</a> / Risk Management 101</div>
+      <div class="crs-meta">
+        <span class="crs-chip is-accent">Course 01</span>
+        <span class="crs-chip">Risk</span>
+        <span class="crs-chip">Beginner</span>
+        <span class="crs-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6 min</span>
+        <span class="crs-chip is-done" data-done-chip hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Completed</span>
+      </div>
+      <h1>Risk Management 101</h1>
+      <p class="crs-promise">Survive first. Five visual lessons on how much to risk, why drawdowns hurt more than they look, and the rules that keep you in the game.</p>
+      <div class="crs-actions">
+        <a class="btn btn-primary btn-lg" href="#lesson-1">Start lesson 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <button type="button" class="btn btn-ghost btn-lg crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+      </div>
+    </div>
+    <div class="crs-cover-frame" data-reveal="fade">
+      <div data-course-cover></div>
+    </div>
+  </div>
+</header>
+
+<div class="crs-rail" data-rail>
+  <div class="wrap crs-rail-inner">
+    <div class="crs-rail-now" data-rail-now="Risk Management 101"><b>Course</b><span>Risk Management 101</span></div>
+    <ol class="crs-steps" data-rail-steps aria-label="Lessons"></ol>
+  </div>
+  <div class="crs-progress" aria-hidden="true"><i data-rail-bar></i></div>
+</div>
+
+<!-- IN 30 SECONDS -->
+<section class="crs-section" aria-labelledby="tldr-h">
+  <div class="wrap">
+    <div class="crs-section-head">
+      <div class="crs-kick">In 30 seconds</div>
+      <h2 id="tldr-h">Four numbers worth remembering.</h2>
+    </div>
+    <div class="crs-tldr">
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+        <span class="crs-tl-v t-grad">1%</span>
+        <span class="crs-tl-l">Max risk per trade while you learn.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
+        <span class="crs-tl-v t-neg">+100%</span>
+        <span class="crs-tl-l">Gain needed to recover a −50% drawdown.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <span class="crs-tl-v">81%</span>
+        <span class="crs-tl-l">Odds of 5+ losses in a row in 100 trades at a 50% win rate.</span>
+      </div>
+      <div class="crs-tl" data-reveal>
+        <span class="crs-tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+        <span class="crs-tl-v t-b">−3R</span>
+        <span class="crs-tl-l">A daily stop ends the day before tilt does.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="wrap crs-lesson" id="lesson-1" data-step="Risk per trade" aria-labelledby="l1-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 01</div>
+    <h2 id="l1-h">Decide the loss before the trade.</h2>
+    <p class="crs-lede">Your stop sets the price. Your risk % sets the damage. At <b>1%</b>, it takes <b>23 straight losses</b> to lose a fifth of the account.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>Risk 0.5–1% per trade until 100+ journaled trades prove an edge.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-risk" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Risk per trade calculator</span><span class="crs-live">Interactive</span></div>
+      <div class="crs-lab-controls">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l1-acct">Account size</label><output data-o="acct" for="l1-acct">$10,000</output></div>
+          <input class="crs-range" id="l1-acct" name="acct" type="range" min="1000" max="100000" step="1000" value="10000" data-fmt="usd0">
+          <div class="crs-range-ends" aria-hidden="true"><span>$1k</span><span>$100k</span></div>
+        </div>
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l1-risk">Risk per trade</label><output data-o="risk" for="l1-risk">1%</output></div>
+          <input class="crs-range" id="l1-risk" name="risk" type="range" min="0.25" max="10" step="0.25" value="1">
+          <div class="crs-range-ends" aria-hidden="true"><span>0.25%</span><span>10%</span></div>
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">Lost per stop-out</span><span class="v" data-o="usd">$100</span><span class="s"><span class="mk-status" data-o="status">Conservative</span></span></div>
+        <div class="crs-readout"><span class="l">Losses to −20%</span><span class="v" data-o="n20">23</span><span class="s">in a row</span></div>
+        <div class="crs-readout"><span class="l">Losses to −50%</span><span class="v" data-o="n50">69</span><span class="s">in a row</span></div>
+      </div>
+      <div class="crs-divider"></div>
+      <div class="crs-panel-head"><span class="crs-label">Losing streak that costs 20% of the account</span></div>
+      <ul class="crs-bars" style="--crs-bar-l:52px;--crs-bar-v:84px" aria-label="Consecutive losses needed to reach a 20% drawdown, by risk per trade">
+        <li class="crs-bar" data-risk="0.5" style="--c:var(--accent)"><span>0.5%</span><span class="crs-bar-track"><i style="--v:1"></i></span><b>45 losses</b></li>
+        <li class="crs-bar" data-risk="1" style="--c:var(--accent)"><span>1%</span><span class="crs-bar-track"><i style="--v:.511"></i></span><b>23 losses</b></li>
+        <li class="crs-bar" data-risk="2" style="--c:var(--accent-b)"><span>2%</span><span class="crs-bar-track"><i style="--v:.267"></i></span><b>12 losses</b></li>
+        <li class="crs-bar" data-risk="5" style="--c:var(--neg)"><span>5%</span><span class="crs-bar-track"><i style="--v:.111"></i></span><b>5 losses</b></li>
+        <li class="crs-bar" data-risk="10" style="--c:var(--neg)"><span>10%</span><span class="crs-bar-track"><i style="--v:.067"></i></span><b>3 losses</b></li>
+      </ul>
+      <p class="crs-note">Risk is a % of the current balance, so each loss is a little smaller than the last.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="wrap crs-lesson" id="lesson-2" data-step="Drawdown math" aria-labelledby="l2-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 02</div>
+    <h2 id="l2-h">Losses compound against you.</h2>
+    <p class="crs-lede">Lose 50% and you need <b>+100%</b> just to get back to even. The deeper the hole, the steeper the climb out.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-dd" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Recovery calculator</span><span class="crs-live">Drag the slider</span></div>
+      <div class="crs-lab-controls">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l2-dd">Drawdown</label><output data-o="dd" for="l2-dd">−30%</output></div>
+          <input class="crs-range" id="l2-dd" name="dd" type="range" min="1" max="80" step="1" value="30">
+        </div>
+        <div class="crs-readouts" style="margin:0" aria-live="polite">
+          <div class="crs-readout is-hero"><span class="l">Gain to break even</span><span class="v t-neg" data-o="gain">+42.9%</span></div>
+        </div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Curve of the gain needed to recover from a drawdown: −10% needs +11.1%, −20% needs +25%, −50% needs +100%, −75% needs +300%."></div>
+      <div class="crs-legend" style="margin-top:10px"><span><i style="--c:var(--accent)"></i>Gain needed</span><span><i class="is-dash"></i>If losses were symmetric</span></div>
+    </div>
+    <div class="crs-panel" data-reveal>
+      <div class="crs-stat">
+        <span class="crs-stat-v t-neg">−50%</span>
+        <span class="crs-stat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        <span class="crs-stat-v t-grad">+100%</span>
+        <span class="crs-stat-l">$10,000 → $5,000 → back to $10,000 means doubling what is left.</span>
+      </div>
+      <div class="crs-divider"></div>
+      <div class="crs-table-wrap">
+        <table class="crs-table">
+          <thead><tr><th scope="col">Drawdown</th><th scope="col" class="num">Gain to recover</th><th scope="col" class="num">At +2% / month</th></tr></thead>
+          <tbody>
+            <tr><td>−10%</td><td class="num">+11.1%</td><td class="num">≈ 5 months</td></tr>
+            <tr><td>−20%</td><td class="num">+25.0%</td><td class="num">≈ 11 months</td></tr>
+            <tr class="is-hi"><td>−50%</td><td class="num">+100%</td><td class="num">≈ 35 months</td></tr>
+            <tr><td>−75%</td><td class="num">+300%</td><td class="num">≈ 70 months</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="wrap crs-lesson" id="lesson-3" data-step="Losing streaks" aria-labelledby="l3-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 03</div>
+    <h2 id="l3-h">Losing streaks are normal.</h2>
+    <p class="crs-lede">Even a coin flip strings losses together. Size every trade for the streak you <b>will</b> hit, not the average you hope for.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-streak" data-reveal>
+      <div class="crs-panel-head">
+        <span class="crs-label">Chance of a losing streak in 100 trades</span>
+        <div class="crs-seg" data-seg="wr" aria-label="Win rate">
+          <button type="button" data-value="50" aria-pressed="true">50% win</button>
+          <button type="button" data-value="40" aria-pressed="false">40% win</button>
+        </div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Probability of at least one losing streak of a given length within 100 trades."></div>
+      <div class="crs-divider"></div>
+      <div class="crs-panel-head"><span class="crs-label">The same 10-loss streak, two sizes</span><div class="crs-legend"><span><i style="--c:var(--accent)"></i>1% risk</span><span><i style="--c:var(--accent-b)"></i>5% risk</span></div></div>
+      <div class="crs-chart" data-chart><script type="application/json">{"h":220,"hs":200,"x":[0,10],"y":[55,100],"pad":{"l":44,"r":16},"yFmt":"pct0","yTicks":[60,70,80,90,100],"xTicks":[0,2,4,6,8,10],"xTitle":"Losses in a row","tipX":"After {x} losses","aria":"Account balance through 10 straight losses: at 1% risk it ends at 90.4% (−9.6%), at 5% risk at 59.9% (−40.1%).","layers":[{"t":"zone","y0":55,"y1":80,"tone":"neg","op":0.06,"label":"Below −20%"},{"t":"line","name":"1% risk","fmt":"pct1","tone":"a","w":2.5,"dots":true,"pts":[[0,100],[1,99],[2,98.01],[3,97.03],[4,96.06],[5,95.1],[6,94.15],[7,93.21],[8,92.27],[9,91.35],[10,90.44]],"label":"−9.6%"},{"t":"line","name":"5% risk","fmt":"pct1","tone":"b","w":2.5,"dots":true,"pts":[[0,100],[1,95],[2,90.25],[3,85.74],[4,81.45],[5,77.38],[6,73.51],[7,69.83],[8,66.34],[9,63.02],[10,59.87]],"label":"−40.1%","labelDy":20}]}</script></div>
+    </div>
+    <div class="crs-vs" data-reveal>
+      <div class="crs-vs-card is-do">
+        <div class="crs-vs-head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></i>After 5 losses: do</div>
+        <ul><li>Keep the same % risk</li><li>Check each loss followed the plan</li><li>Take a short break</li></ul>
+      </div>
+      <div class="crs-vs-card is-dont">
+        <div class="crs-vs-head"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></i>After 5 losses: don't</div>
+        <ul><li>Double size to "win it back"</li><li>Drop your stop to avoid a 6th loss</li><li>Switch strategy mid-streak</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="wrap crs-lesson" id="lesson-4" data-step="Risk of ruin" aria-labelledby="l4-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 04</div>
+    <h2 id="l4-h">Same edge, different fate.</h2>
+    <p class="crs-lede">A winning strategy can still blow up. Push the risk slider and watch the odds of losing <b>half the account</b> climb, even with a positive edge.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" id="lab-ruin" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Risk of ruin simulator</span><span class="crs-live">1,000 runs · 200 trades</span></div>
+      <div class="crs-lab-controls">
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l4-wr">Win rate</label><output data-o="wr" for="l4-wr">45%</output></div>
+          <input class="crs-range" id="l4-wr" name="wr" type="range" min="25" max="75" step="1" value="45" data-fmt="pct0">
+        </div>
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l4-rr">Reward : risk</label><output data-o="rr" for="l4-rr">1.5R</output></div>
+          <input class="crs-range" id="l4-rr" name="rr" type="range" min="0.5" max="4" step="0.1" value="1.5">
+        </div>
+        <div class="crs-ctrl">
+          <div class="crs-ctrl-h"><label for="l4-risk">Risk per trade</label><output data-o="risk" for="l4-risk">2%</output></div>
+          <input class="crs-range" id="l4-risk" name="risk" type="range" min="0.5" max="10" step="0.5" value="2">
+        </div>
+      </div>
+      <div class="crs-readouts" aria-live="polite">
+        <div class="crs-readout is-hero"><span class="l">Lose half the account</span><span class="v" data-o="ruin">—</span><span class="s">of runs hit −50%</span></div>
+        <div class="crs-readout"><span class="l">Edge per trade</span><span class="v" data-o="exp">—</span><span class="s">expectancy</span></div>
+        <div class="crs-readout"><span class="l">Median run</span><span class="v" data-o="med">—</span><span class="s">after 200 trades</span></div>
+      </div>
+      <div class="crs-chart" data-o-chart aria-label="Fan chart of 1,000 simulated account paths over 200 trades."></div>
+      <div class="crs-legend" style="margin-top:10px"><span><i style="--c:var(--accent)"></i>Median</span><span><i class="is-box" style="--c:color-mix(in srgb,var(--accent) 40%,transparent)"></i>Middle 50%</span><span><i class="is-box" style="--c:color-mix(in srgb,var(--accent) 16%,transparent)"></i>90% of runs</span><span><i class="is-dash" style="--c:var(--neg)"></i>Half the account</span></div>
+      <p class="crs-note">Seeded simulation: the same inputs always give the same result. Illustrative only, not a forecast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="wrap crs-lesson" id="lesson-5" data-step="Loss limits" aria-labelledby="l5-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Lesson 05</div>
+    <h2 id="l5-h">Set circuit breakers before the open.</h2>
+    <p class="crs-lede">Accounts rarely die in one trade. They die in one bad day. A daily loss limit ends the session while the damage is still small.</p>
+    <div class="crs-rule">
+      <span class="crs-rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+      <div><small>Rule of thumb</small><p>Write your limits down before the session. Never move them during it.</p></div>
+    </div>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">One trading day, in R</span><div class="crs-legend"><span><i style="--c:var(--accent)"></i>Taken</span><span><i class="is-dash"></i>Skipped</span></div></div>
+      <div class="crs-chart" data-chart><script type="application/json">{"h":260,"hs":250,"x":[0,9],"y":[-6,2],"pad":{"l":40,"r":16,"t":18},"yFmt":"r0","yTicks":[-6,-4,-2,0,2],"xTicks":[{"v":1,"l":"1"},{"v":2,"l":"2"},{"v":3,"l":"3"},{"v":4,"l":"4"},{"v":5,"l":"5"},{"v":6,"l":"6"},{"v":7,"l":"7"},{"v":8,"l":"8"},{"v":9,"l":"9"}],"xTitle":"Trades today","tipX":"After trade {x}","aria":"Intraday P&L in R: up to +1R, then four losses reach the −3R daily stop at trade 6. Three skipped revenge trades would have pushed the day to −5.4R.","layers":[{"t":"zone","y0":-6,"y1":-3,"tone":"neg","op":0.07},{"t":"hline","y":-3,"tone":"neg","label":"Daily stop −3R","labelPos":"start"},{"t":"line","tone":"text3","dash":"4 5","w":2,"pts":[[6,-3],[7,-4.2],[8,-3.6],[9,-5.4]]},{"t":"text","x":7.6,"y":-4.95,"text":"Revenge trades","anchor":"middle","tone":"text3","hide":"sm"},{"t":"line","name":"P&L today","fmt":"r1","tone":"grad","w":2.5,"dots":true,"pts":[[0,0],[1,1],[2,0.4],[3,-0.6],[4,-1.6],[5,-2.2],[6,-3]]},{"t":"dot","x":6,"y":-3,"tone":"neg","r":6,"label":"Stop. Done for today.","lp":"l","labelDy":22,"pill":true}]}</script></div>
+    </div>
+    <div class="crs-panel" data-reveal>
+      <div class="crs-panel-head"><span class="crs-label">Circuit breakers, in order</span></div>
+      <ol class="crs-flow">
+        <li class="is-b"><span class="crs-flow-n"></span><div><h3>3 losses in a row <span class="crs-flow-tag">pause 15 min</span></h3><p>Step away. Re-read the plan before the next entry.</p></div></li>
+        <li class="is-neg"><span class="crs-flow-n"></span><div><h3>Daily loss limit <span class="crs-flow-tag">−3R</span></h3><p>Platform closed for the day. No "one more".</p></div></li>
+        <li class="is-neg"><span class="crs-flow-n"></span><div><h3>Weekly loss limit <span class="crs-flow-tag">−5%</span></h3><p>Trade next week at half size.</p></div></li>
+        <li class="is-neg"><span class="crs-flow-n"></span><div><h3>Max drawdown <span class="crs-flow-tag">−10% from peak</span></h3><p>Stop live trading. Review the journal until you find the leak.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="wrap crs-lesson" id="quiz" data-step="Check yourself" data-step-kind="quiz" aria-labelledby="quiz-h">
+  <div class="crs-lesson-text">
+    <div class="crs-kick">Check yourself</div>
+    <h2 id="quiz-h">Three questions to finish.</h2>
+    <p class="crs-lede">Get all three right and the course is marked complete. Wrong answers explain why, and you can retry.</p>
+  </div>
+  <div class="crs-lesson-visual">
+    <div class="crs-quiz" data-quiz>
+      <script type="application/json">{"pass":3,"questions":[
+        {"q":"Your account is $20,000 and you risk 1% per trade. What does a full stop-out cost?","options":["$20","$200","$2,000"],"answer":1,"why":"1% of $20,000 is $200. Size the position so the stop costs exactly that."},
+        {"q":"Your account is down 50%. What gain brings it back to break-even?","options":["+50%","+75%","+100%"],"answer":2,"why":"Half the capital has to double: $5,000 back to $10,000 is +100%."},
+        {"q":"You hit your daily loss limit at 11:00. What now?","options":["Double size to win it back","Stop trading for the day","Switch to another market"],"answer":1,"why":"The limit only works if it ends the session. Tomorrow starts at zero."}
+      ]}</script>
+      <noscript><p class="crs-note">Enable JavaScript to take the quiz.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="crs-section" aria-labelledby="apply-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="crs-apply" data-reveal>
+      <div>
+        <div class="crs-kick">Apply it in Tradeframe</div>
+        <h2 id="apply-h">Let the journal watch your limits.</h2>
+        <p>Set a max loss per day, a max number of trades and a max losing streak. Tradeframe shows live status against each rule as you log trades.</p>
+        <div class="crs-actions">
+          <a class="btn btn-primary" href="/app.html#risk">See risk rules<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="btn btn-ghost" href="/app.html#risk">Track trades in R</a>
+        </div>
+      </div>
+      <div class="crs-apply-mock" aria-label="Example of Tradeframe risk rules with live status" role="img">
+        <div class="mk-head"><span class="crs-label">Risk rules · today</span><span class="mk-status warn">1 near limit</span></div>
+        <div class="mk-gauge"><div class="mk-gauge-h"><span>Max loss per day</span><span><b>$240</b><em>/ $300</em></span></div><div class="mk-track"><i class="warn" style="width:80%"></i></div></div>
+        <div class="mk-gauge"><div class="mk-gauge-h"><span>Max trades per day</span><span><b>3</b><em>/ 5</em></span></div><div class="mk-track"><i style="width:60%"></i></div></div>
+        <div class="mk-gauge"><div class="mk-gauge-h"><span>Max consecutive losses</span><span><b>2</b><em>/ 3</em></span></div><div class="mk-track"><i style="width:66.7%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="crs-section" aria-labelledby="next-h" style="padding-top:8px">
+  <div class="wrap">
+    <div class="crs-section-head"><div class="crs-kick">Keep going</div><h2 id="next-h">Next in the series.</h2></div>
+    <nav class="crs-pager" data-course-pager aria-label="Previous and next course"><a class="crs-pg is-next" href="/courses/position-sizing.html"><span><small>Next · Course 02</small><b>Position Sizing</b></span></a></nav>
+    <div class="crs-end">
+      <a class="btn btn-ghost" href="/courses/" data-app-back><span>All courses</span></a>
+      <button type="button" class="btn btn-ghost crs-done" data-course-done-toggle aria-pressed="false"><svg class="crs-done-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><svg class="crs-done-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-done-label>Mark as complete</span></button>
+    </div>
+    <p class="crs-disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Educational content only — not investment advice. Figures are illustrative math, not a prediction of results. Trading leveraged products carries a high risk of losing money.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <a class="brand" href="/app.html#courses" aria-label="Tradeframe, back to journal" style="font-size:15px"><span class="brand-badge" style="width:26px;height:26px;font-size:13px">T</span>Tradeframe</a>
+      <div class="foot-links">
+        <a href="/courses/">Courses</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/legal.html">Legal Notice</a>
+      </div>
+    </div>
+    <p class="foot-note">Tradeframe courses are educational content only — not investment, financial or tax advice, and no trade recommendations. Simulations and statistics are illustrative, not a prediction of results. Trading leveraged products carries a high risk of losing money. © 2026 Tradeframe.</p>
+  </div>
+</footer>
+
+<script>
+/* Course-specific labs. Runs once courses.js has booted (TFC is ready). */
+document.addEventListener('tfc:ready',function(){
+  var F=TFC.fmt;
+  function pctSmart(v){return F.pct(v,(Math.round(v*100)%100===0)?0:(Math.round(v*100)%10===0?1:2));}
+
+  /* Lesson 1: risk per trade */
+  TFC.lab('#lab-risk',function(v,ui){
+    var r=v.risk/100;
+    ui.out('risk',pctSmart(v.risk));
+    ui.out('usd',F.usd(v.acct*r,0));
+    ui.out('n20',F.int(Math.ceil(Math.log(0.8)/Math.log(1-r))));
+    ui.out('n50',F.int(Math.ceil(Math.log(0.5)/Math.log(1-r))));
+    var st=ui.el('status'),lvl=v.risk<=1?['','Conservative']:v.risk<=2?['','Moderate']:v.risk<=5?['warn','Aggressive']:['bad','Account-killer'];
+    st.className='mk-status'+(lvl[0]?' '+lvl[0]:'');st.textContent=lvl[1];
+    document.querySelectorAll('#lab-risk [data-risk]').forEach(function(row){row.classList.toggle('is-hi',Math.abs(+row.getAttribute('data-risk')-v.risk)<1e-9);});
+  });
+
+  /* Lesson 2: drawdown recovery curve */
+  var ddPts=[];for(var i=0;i<=80;i+=2)ddPts.push([i,100/(100-i)*100-100]);
+  TFC.lab('#lab-dd',function(v,ui){
+    var d=v.dd,g=100/(100-d)*100-100;
+    ui.out('dd',F.pct(-d,0));ui.out('gain',F.spct(g,1));
+    ui.draw('[data-o-chart]',{h:280,hs:240,x:[0,80],y:[0,400],pad:{l:46,r:12},
+      xFmt:function(x){return F.pct(-x,0);},tipX:'Drawdown {x}',
+      xTicks:[{v:0,l:'0%'},{v:20,l:'−20%'},{v:40,l:'−40%'},{v:60,l:'−60%'},{v:80,l:'−80%'}],
+      yTicks:[{v:0,l:'0%'},{v:100,l:'+100%'},{v:200,l:'+200%'},{v:300,l:'+300%'},{v:400,l:'+400%'}],
+      aria:'Gain needed to recover from a drawdown. Selected: '+F.pct(-d,0)+' needs '+F.spct(g,1)+'.',
+      layers:[
+        {t:'zone',x0:50,x1:80,tone:'neg',op:0.07,label:'Deep water'},
+        {t:'line',pts:[[0,0],[80,80]],tone:'text3',dash:'4 5',w:1.5},
+        {t:'line',pts:ddPts,tone:'grad',w:3,curve:true,area:true,name:'Gain needed',fmt:'spct1'},
+        {t:'dot',x:d,y:g,tone:'a',r:6,label:F.pct(-d,0)+' needs '+F.spct(g,1),lp:d>46?'l':'t',pill:true}
+      ]});
+  });
+
+  /* Lesson 3: P(at least one run of >= N losses in T trades), exact DP */
+  function streakProb(T,N,pl){
+    var s=[1],hit=0,k,t;for(k=1;k<N;k++)s.push(0);
+    for(t=0;t<T;t++){var n=[];for(k=0;k<N;k++)n.push(0);
+      for(k=0;k<N;k++){if(!s[k])continue;n[0]+=s[k]*(1-pl);if(k+1>=N)hit+=s[k]*pl;else n[k+1]+=s[k]*pl;}
+      s=n;}
+    return hit;
+  }
+  TFC.lab('#lab-streak',function(v,ui){
+    var pl=1-v.wr/100,pts=[];
+    for(var N=4;N<=10;N++)pts.push([N,streakProb(100,N,pl)*100]);
+    ui.draw('[data-o-chart]',{h:220,hs:200,x:[3.4,10.6],y:[0,100],pad:{l:40,r:8,t:22},yFmt:'pct0',
+      yTicks:[0,25,50,75,100],xTicks:pts.map(function(p){return {v:p[0],l:p[0]+'+'};}),
+      xTitle:'Losses in a row',tipX:'{x}+ losses in a row',
+      aria:'At a '+v.wr+'% win rate, chance of a losing streak within 100 trades: '+pts.map(function(p){return p[0]+'+ losses '+F.pct(p[1],1);}).join(', ')+'.',
+      layers:[{t:'bars',pts:pts,tone:'a',fmt:'pct0',hi:1,name:'Chance',bw:0.6}]});
+  });
+
+  /* Lesson 4: seeded Monte Carlo, 1,000 runs x 200 trades */
+  TFC.lab('#lab-ruin',function(v,ui){
+    var w=v.wr/100,rr=v.rr,r=v.risk/100,RUNS=1000,N=200,STEP=4,K=N/STEP+1;
+    ui.out('rr',F.n(rr,1)+'R');ui.out('risk',pctSmart(v.risk));
+    var rnd=TFC.rng(20261005),snaps=[],k,i,t;
+    for(k=0;k<K;k++)snaps.push(new Float64Array(RUNS));
+    var ruined=0,win=1+r*rr,loss=1-r;
+    for(i=0;i<RUNS;i++){
+      var e=1,hit=false;snaps[0][i]=1;
+      for(t=1;t<=N;t++){e*=rnd()<w?win:loss;if(e<=0.5)hit=true;if(t%STEP===0)snaps[t/STEP][i]=e;}
+      if(hit)ruined++;
+    }
+    var q=function(a,p){return a[Math.min(a.length-1,Math.floor(p*a.length))];};
+    var P5=[],P25=[],P50=[],P75=[],P95=[],lo=1,hi=1;
+    for(k=0;k<K;k++){var a=snaps[k].sort(),x=k*STEP;
+      P5.push([x,q(a,.05)]);P25.push([x,q(a,.25)]);P50.push([x,q(a,.5)]);P75.push([x,q(a,.75)]);P95.push([x,q(a,.95)]);
+      lo=Math.min(lo,q(a,.05));hi=Math.max(hi,q(a,.95));}
+    var y0=Math.max(1/64,Math.min(0.25,Math.pow(2,Math.floor(Math.log2(lo))))),y1=Math.min(1024,Math.max(4,Math.pow(2,Math.ceil(Math.log2(hi)))));
+    function cl(arr){return arr.map(function(p){return [p[0],Math.max(y0,Math.min(y1,p[1]))];});}
+    var ticks=[],e2=Math.log2(y0),e3=Math.log2(y1),stepE=Math.max(1,Math.ceil((e3-e2)/6));
+    for(var ex=Math.ceil(e2);ex<=e3;ex+=1){if((ex%stepE)===0)ticks.push(Math.pow(2,ex));}
+    if(ticks.indexOf(1)<0)ticks.push(1);
+    function lab(m){return m===1?'Start':m<1?F.pct((m-1)*100,0):'×'+F.n(m,0);}
+    var pr=ruined/RUNS*100,E=w*rr-(1-w),med=P50[K-1][1];
+    var re=ui.el('ruin');re.textContent=F.pct(pr,pr>0&&pr<1?1:0);re.className='v '+(pr>=20?'t-neg':pr>=5?'t-b':'t-pos');
+    var ee=ui.el('exp');ee.textContent=F.r(E,2);ee.className='v '+(E>0?'t-pos':'t-neg');
+    var me=ui.el('med');me.textContent=F.spct((med-1)*100,0);me.className='v '+(med>=1?'t-pos':'t-neg');
+    var mf=function(m){return F.spct((m-1)*100,0);};
+    ui.draw('[data-o-chart]',{h:280,hs:240,x:[0,200],y:[y0,y1],ylog:true,pad:{l:50,r:12},
+      yTicks:ticks.map(function(m){return {v:m,l:lab(m)};}),xTicks:[0,50,100,150,200],xTitle:'Trades',tipX:'After {x} trades',
+      aria:'1,000 simulated runs of 200 trades at '+v.wr+'% win rate, '+F.n(rr,1)+'R reward and '+pctSmart(v.risk)+' risk: '+F.pct(pr,1)+' of runs lose half the account; median run '+mf(med)+'.',
+      layers:[
+        {t:'band',lo:cl(P5),hi:cl(P95),tone:'a',op:0.12},
+        {t:'band',lo:cl(P25),hi:cl(P75),tone:'a',op:0.22},
+        {t:'hline',y:1,tone:'text3',dash:'2 4',w:1},
+        {t:'hline',y:0.5,tone:'neg',label:'Half the account lost',labelPos:'end',labelBelow:true},
+        {t:'line',pts:cl(P95),tone:'a',w:1,op:0.5,name:'Best 5%',fmt:mf},
+        {t:'line',pts:cl(P50),tone:'grad',w:2.5,name:'Median',fmt:mf},
+        {t:'line',pts:cl(P5),tone:'a',w:1,op:0.5,name:'Worst 5%',fmt:mf}
+      ]});
+  });
+});
+</script>
+<script src="/assets/courses-data.js" defer></script>
+<script src="/assets/courses.js" defer></script>
+<script src="/assets/tf-stats.js" defer></script>
+</body>
+</html>
